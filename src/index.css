@@ -70,38 +70,34 @@ h1, h2, h3, h4, h5, h6, p, span, a, button, input, select, textarea, label {
   will-change: opacity, transform;
 }
 
+/* Service Cards Sticky Stacking (Jitter-free pure CSS on desktop & mobile) */
+.service-sticky-card {
+  position: -webkit-sticky;
+  position: sticky;
+  top: calc(5rem + 0.75rem + var(--card-offset-mobile, 0px));
+  z-index: var(--card-z, 10);
+  background-color: #ffffff;
+  will-change: auto;
+}
+
+@media (min-width: 640px) {
+  .service-sticky-card {
+    top: calc(5rem + 1.25rem + var(--card-offset-desktop, 0px));
+  }
+}
+
 /* Respect prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
   .dropdown-panel-linear,
   .dropdown-panel-linear.is-open,
   .reveal-linear,
   .reveal-linear.is-revealed,
-  .hero-carousel-slide,
-  .editorial-stack-card {
+  .hero-carousel-slide {
     transition: none !important;
     transform: none !important;
     opacity: 1 !important;
     max-height: none !important;
     visibility: visible !important;
-  }
-}
-
-/* Editorial Stacking Cards: Active on BOTH Desktop and Mobile */
-.editorial-stack-card {
-  position: sticky;
-  top: var(--mobile-top, 5.25rem);
-  will-change: transform;
-}
-
-@media (min-width: 640px) {
-  .editorial-stack-card {
-    top: var(--tablet-top, 6rem);
-  }
-}
-
-@media (min-width: 1024px) {
-  .editorial-stack-card {
-    top: var(--desktop-top, 7rem);
   }
 }
 

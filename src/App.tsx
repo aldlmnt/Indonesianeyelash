@@ -13,6 +13,7 @@ import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
 import { ResultsPage } from './pages/ResultsPage';
 import { TutorialPage } from './pages/TutorialPage';
+import { QualityDetailPage } from './pages/QualityDetailPage';
 import { InquiryModal } from './components/inquiry/InquiryModal';
 import { CategoryFilterType } from './types';
 import { LanguageProvider } from './i18n/LanguageContext';
@@ -56,6 +57,21 @@ function AppContent() {
         setCurrentPage('tutorial');
         setSelectedTutorial('magnetic');
         setSelectedCategory('magnetic');
+        setSelectedProductId(null);
+        return;
+      }
+
+      // Dedicated Quality & Product Development route
+      if (
+        pathname === '/services/quality-development' ||
+        pathname === '/quality-development' ||
+        pathname === '/quality-product-development' ||
+        hash === 'services/quality-development' ||
+        hash === 'quality-development' ||
+        hash === 'quality-product-development'
+      ) {
+        setCurrentPage('quality-development');
+        setSelectedTutorial(null);
         setSelectedProductId(null);
         return;
       }
@@ -143,6 +159,12 @@ function AppContent() {
       setCurrentPage('product-detail');
       window.history.pushState({}, '', `/#product/${extra}`);
       window.location.hash = `product/${extra}`;
+    } else if (page === 'quality-development' || page === 'services/quality-development') {
+      setSelectedTutorial(null);
+      setSelectedProductId(null);
+      setCurrentPage('quality-development');
+      window.history.pushState({}, '', '#services/quality-development');
+      window.location.hash = 'services/quality-development';
     } else {
       setSelectedTutorial(null);
       setSelectedProductId(null);
@@ -215,6 +237,13 @@ function AppContent() {
           <AboutPage
             onNavigate={handleNavigate}
             onOpenInquiry={() => handleOpenInquiry()}
+          />
+        )}
+
+        {currentPage === 'quality-development' && (
+          <QualityDetailPage
+            onNavigate={handleNavigate}
+            onOpenInquiry={handleOpenInquiry}
           />
         )}
 

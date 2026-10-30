@@ -159,7 +159,7 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     'home.cards.moq.cta': 'Inquire About Production',
     'home.cards.quality.title': 'Quality & Product Development',
     'home.cards.quality.desc': 'Carefully managed product development focused on consistent product quality.',
-    'home.cards.quality.cta': 'Request Free Samples',
+    'home.cards.quality.cta': 'LEARN MORE',
 
     // Section D: Our Product Categories
     'categories.kicker': 'Product Showcase',
@@ -450,6 +450,30 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     'tutorial.magnetic.step5.desc': 'Allow the magnets or magnetic components to connect as intended by the product design. Avoid pulling or pressing unnecessarily.',
     'tutorial.magnetic.step6.title': 'Check the Fit',
     'tutorial.magnetic.step6.desc': 'Check the alignment and comfort of the lashes. Follow the manufacturer\'s instructions for adjustment, wear, and removal.',
+
+    // Quality & Product Development Detail Page
+    'quality.breadcrumb.home': 'Home',
+    'quality.breadcrumb.services': 'Services',
+    'quality.breadcrumb.current': 'Quality & Product Development',
+    'quality.backToHome': 'Back to Home',
+    'quality.title': 'Quality & Product Development',
+    'quality.subtitle': 'Carefully managed product development focused on consistent product quality.',
+    'quality.section.explanation': 'Quality-Focused Product Development',
+    'quality.p1': 'At Sentra Digimarket, product development is guided by strict quality standards and close collaboration with our clients. We work with you to understand your product concept, target market, and specific quality expectations.',
+    'quality.p2': 'From selecting the right materials and defining curl profiles to refining band flexibility and weight, each product is developed with attention to detail. Our team ensures that design concepts are translated into practical, production-ready specifications.',
+    'quality.p3': 'Throughout the development process, samples and prototypes are evaluated to confirm appearance, durability, and comfort before full-scale manufacturing begins. This structured approach helps ensure consistent results across every production batch.',
+    'quality.focus.title': 'Key Focus Areas',
+    'quality.focus1.title': 'Product Specification',
+    'quality.focus1.desc': 'Detailed definition of product dimensions, curl types, material selection, and band construction.',
+    'quality.focus2.title': 'Sample Evaluation',
+    'quality.focus2.desc': 'Iterative prototyping and sample testing to verify design accuracy, comfort, and performance.',
+    'quality.focus3.title': 'Quality Inspection',
+    'quality.focus3.desc': 'Multi-stage inspections during production to ensure consistency and maintain product standards.',
+    'quality.focus4.title': 'Product Customization',
+    'quality.focus4.desc': 'Flexible adaptation of designs, packaging, and branding elements to match your brand requirements.',
+    'quality.cta.title': "Let's Develop Your Beauty Products",
+    'quality.cta.text': 'Have a product concept or specific quality requirements? Contact our team to discuss your project.',
+    'quality.cta.button': 'DISCUSS YOUR PROJECT',
   },
   ID: {
     // Navigation
@@ -609,7 +633,7 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     'home.cards.moq.cta': 'Tanya Produksi',
     'home.cards.quality.title': 'Kualitas & Pengembangan Produk',
     'home.cards.quality.desc': 'Pengembangan produk terkelola dengan cermat yang berfokus pada kualitas produk yang konsisten.',
-    'home.cards.quality.cta': 'Minta Sampel Gratis',
+    'home.cards.quality.cta': 'PELAJARI LEBIH LANJUT',
 
     // Section D: Our Product Categories
     'categories.kicker': 'Koleksi Produk',
@@ -900,5 +924,29 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     'tutorial.magnetic.step5.desc': 'Biarkan magnet atau komponen magnetik saling menempel sesuai rancangan produk. Hindari menarik atau menekan secara berlebihan.',
     'tutorial.magnetic.step6.title': 'Periksa Kerapian & Kenyamanan',
     'tutorial.magnetic.step6.desc': 'Periksa keselarasan posisi dan kenyamanan bulu mata. Ikuti petunjuk produsen untuk penyesuaian, durasi pemakaian, dan cara pelepasan.',
+
+    // Halaman Detail Kualitas & Pengembangan Produk
+    'quality.breadcrumb.home': 'Beranda',
+    'quality.breadcrumb.services': 'Layanan',
+    'quality.breadcrumb.current': 'Kualitas & Pengembangan Produk',
+    'quality.backToHome': 'Kembali ke Beranda',
+    'quality.title': 'Kualitas & Pengembangan Produk',
+    'quality.subtitle': 'Pengembangan produk terkelola dengan cermat yang berfokus pada kualitas produk yang konsisten.',
+    'quality.section.explanation': 'Pengembangan Produk Berfokus pada Kualitas',
+    'quality.p1': 'Di Sentra Digimarket, pengembangan produk dipandu oleh standar kualitas yang ketat dan kolaborasi erat dengan klien kami. Kami bekerja sama dengan Anda untuk memahami konsep produk, target pasar, dan ekspektasi kualitas spesifik Anda.',
+    'quality.p2': 'Mulai dari pemilihan material yang tepat dan penentuan profil kelengkungan hingga penyempurnaan fleksibilitas pita dan bobot, setiap produk dikembangkan dengan perhatian pada setiap detail. Tim kami memastikan bahwa konsep desain diterjemahkan ke dalam spesifikasi yang praktis dan siap diproduksi.',
+    'quality.p3': 'Sepanjang proses pengembangan, sampel dan prototipe dievaluasi untuk memastikan tampilan, daya tahan, dan kenyamanan sebelum manufaktur skala penuh dimulai. Pendekatan terstruktur ini membantu memastikan hasil yang konsisten di setiap batch produksi.',
+    'quality.focus.title': 'Area Fokus Utama',
+    'quality.focus1.title': 'Spesifikasi Produk',
+    'quality.focus1.desc': 'Penetapan detail dimensi produk, tipe kelengkungan, pemilihan material, dan konstruksi pita.',
+    'quality.focus2.title': 'Evaluasi Sampel',
+    'quality.focus2.desc': 'Pembuatan prototipe dan pengujian sampel secara berulang untuk memverifikasi akurasi desain, kenyamanan, dan performa.',
+    'quality.focus3.title': 'Inspeksi Kualitas',
+    'quality.focus3.desc': 'Inspeksi multi-tahap selama produksi untuk memastikan konsistensi dan menjaga standar produk.',
+    'quality.focus4.title': 'Kustomisasi Produk',
+    'quality.focus4.desc': 'Adaptasi fleksibel dari desain, kemasan, dan elemen branding agar sesuai dengan kebutuhan brand Anda.',
+    'quality.cta.title': 'Mari Kembangkan Produk Kecantikan Anda',
+    'quality.cta.text': 'Memiliki konsep produk atau persyaratan kualitas tertentu? Hubungi tim kami untuk mendiskusikan proyek Anda.',
+    'quality.cta.button': 'DISKUSIKAN PROYEK ANDA',
   },
 };

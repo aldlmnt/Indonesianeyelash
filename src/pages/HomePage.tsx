@@ -180,10 +180,10 @@ export const HomePage: React.FC<HomePageProps> = ({
       title: t('home.cards.quality.title'),
       description: t('home.cards.quality.desc'),
       ctaText: t('home.cards.quality.cta'),
-      onCtaClick: () => onOpenInquiry('Free Product Sample Evaluation Request'),
+      onCtaClick: () => onNavigate('quality-development'),
       image: 'https://res.cloudinary.com/apexk0bo/image/upload/v1793263351/WhatsApp_Image_2026-10-29_at_15.39.48_1.jpg',
       imageAlt: 'Skilled artisan eyelash craftsmanship and rigorous quality inspection',
-      imageCaption: 'Handcrafted precision · Multi-stage QC · Free evaluation samples',
+      imageCaption: 'Handcrafted precision · Multi-stage QC · Custom specifications',
       icon: Award,
     },
   ];
@@ -315,14 +315,14 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* =========================================================================
-          STACKING CARDS ON SCROLL INTERACTION
-          Layered scrolling experience where 5 large content cards progressively
-          overlap and stack on top of one another using pure CSS position: sticky:
-          - Card 1: About Indonesian Eyelash
-          - Card 2: OEM Manufacturing
-          - Card 3: ODM Solutions
-          - Card 4: Private Label
-          - Card 5: Why Choose Indonesian Eyelash
+          SERVICE CAPABILITIES SECTION
+          Clean, vertical card sequence in standard document flow.
+          5 large editorial panels with consistent sizing, padding, and spacing:
+          - Card 1: OEM Manufacturing
+          - Card 2: ODM Solutions
+          - Card 3: Private Label
+          - Card 4: Flexible MOQ & Production
+          - Card 5: Quality & Product Development
          ========================================================================= */}
       <section className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Lead / Kicker */}
@@ -338,34 +338,29 @@ export const HomePage: React.FC<HomePageProps> = ({
           </p>
         </div>
 
-        {/* Vertical Stacking Sequence (Consistent Editorial Panels) */}
+        {/* Sticky Stacking Cards Interaction (Desktop & Mobile) */}
         <div className="relative">
           {stackingCards.map((card, index) => {
             const Icon = card.icon;
             const isLast = index === stackingCards.length - 1;
-            const mobileTop = `calc(5.25rem + ${index * 10}px)`;
-            const tabletTop = `calc(6rem + ${index * 12}px)`;
-            const desktopTop = `calc(7rem + ${index * 16}px)`;
-            const zIndexValue = (index + 1) * 10;
 
             return (
               <div
                 key={card.id}
-                className={`editorial-stack-card bg-white border border-stone-200/90 rounded-2xl sm:rounded-3xl p-5 sm:p-8 lg:p-10 shadow-[0_-4px_24px_rgba(0,0,0,0.05),0_12px_30px_rgba(0,0,0,0.08)] transition-all ${
-                  isLast ? 'mb-16 sm:mb-20' : 'mb-24 sm:mb-32 lg:mb-44'
-                }`}
                 style={{
-                  ['--mobile-top' as string]: mobileTop,
-                  ['--tablet-top' as string]: tabletTop,
-                  ['--desktop-top' as string]: desktopTop,
-                  zIndex: zIndexValue,
-                }}
+                  '--card-offset-mobile': `${index * 12}px`,
+                  '--card-offset-desktop': `${index * 16}px`,
+                  '--card-z': 10 + index,
+                } as React.CSSProperties}
+                className={`service-sticky-card bg-white border border-stone-200/90 rounded-2xl sm:rounded-3xl p-5 sm:p-8 lg:p-10 shadow-md hover:shadow-lg transition-shadow ${
+                  isLast ? 'mb-0' : 'mb-12 sm:mb-16 lg:mb-20'
+                }`}
               >
                 {/* Unified Card Frame: Identical desktop dimensions & column proportions */}
-                <div className="lg:h-[380px] xl:h-[390px] flex flex-col justify-between">
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-stretch h-full">
+                <div className="flex flex-col justify-between">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-stretch">
                     {/* Left Column: Icon + Kicker, Prominent Heading, Brief Description, and Desktop CTA */}
-                    <div className="lg:col-span-6 flex flex-col justify-between py-1 space-y-4 lg:space-y-0">
+                    <div className="lg:col-span-6 flex flex-col justify-between py-1 space-y-4 lg:space-y-6">
                       <div className="space-y-3 sm:space-y-4">
                         {/* Decorative Icon & Tag */}
                         <div className="flex items-center gap-2.5">
@@ -404,8 +399,8 @@ export const HomePage: React.FC<HomePageProps> = ({
                     </div>
 
                     {/* Right Column: One Relevant Image Filling Designated Area Neatly */}
-                    <div className="lg:col-span-6 h-full min-h-[200px] sm:min-h-[240px] lg:min-h-0">
-                      <div className="relative rounded-xl overflow-hidden border border-stone-200/80 bg-stone-100 shadow-xs h-full w-full aspect-[16/10] sm:aspect-[16/9] lg:aspect-auto">
+                    <div className="lg:col-span-6">
+                      <div className="relative rounded-xl overflow-hidden border border-stone-200/80 bg-stone-100 shadow-xs w-full aspect-[16/10] sm:aspect-[16/9] lg:h-[280px] xl:h-[300px]">
                         <img
                           src={card.image}
                           alt={card.imageAlt}
