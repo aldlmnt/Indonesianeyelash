@@ -128,7 +128,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       title: t('home.cards.oem.title'),
       description: t('home.cards.oem.desc'),
       ctaText: t('home.cards.oem.cta'),
-      onCtaClick: () => onOpenInquiry('OEM Contract Manufacturing Inquiry'),
+      onCtaClick: () => onNavigate('services/oem'),
       image: 'https://res.cloudinary.com/apexk0bo/image/upload/v1793259214/Kedip_Magnetic_Lashes_in_Bloom.png',
       imageAlt: 'OEM false eyelash manufacturing and curl precision',
       imageCaption: 'Client-specified curl curvatures, band engineering & volume density',
@@ -141,7 +141,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       title: t('home.cards.odm.title'),
       description: t('home.cards.odm.desc'),
       ctaText: t('home.cards.odm.cta'),
-      onCtaClick: () => onOpenInquiry('ODM Turnkey Solutions Inquiry'),
+      onCtaClick: () => onNavigate('services/odm'),
       image: 'https://res.cloudinary.com/apexk0bo/image/upload/v1793345475/Gemini_Generated_Image_u4w124u4w124u4w1.jpg',
       imageAlt: 'ODM turnkey eyelash innovations and trending designs',
       imageCaption: 'Ready-to-market silhouettes & trend-setting lash designs',
@@ -154,7 +154,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       title: t('home.cards.privateLabel.title'),
       description: t('home.cards.privateLabel.desc'),
       ctaText: t('home.cards.privateLabel.cta'),
-      onCtaClick: () => onOpenInquiry('Private Label Packaging Inquiry'),
+      onCtaClick: () => onNavigate('services/private-label'),
       image: 'https://res.cloudinary.com/apexk0bo/image/upload/v1793345477/Set_Bulu_Mata_Magnetis_Premium.png',
       imageAlt: 'Custom private label eyelash packaging and bespoke branding',
       imageCaption: 'Custom packaging palettes, logo foil stamping & barcoding',
@@ -167,7 +167,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       title: t('home.cards.moq.title'),
       description: t('home.cards.moq.desc'),
       ctaText: t('home.cards.moq.cta'),
-      onCtaClick: () => onOpenInquiry('100 Units MOQ Production Inquiry'),
+      onCtaClick: () => onNavigate('services/moq-production'),
       image: 'https://res.cloudinary.com/apexk0bo/image/upload/v1793345476/Gemini_Generated_Image_31l1x931l1x931l1.jpg',
       imageAlt: 'Flexible false eyelash production lines and low MOQ fulfillment',
       imageCaption: 'Low 100 MOQ · Scalable factory capacity · Scheduled timelines',
@@ -180,7 +180,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       title: t('home.cards.quality.title'),
       description: t('home.cards.quality.desc'),
       ctaText: t('home.cards.quality.cta'),
-      onCtaClick: () => onNavigate('quality-development'),
+      onCtaClick: () => onNavigate('services/quality-development'),
       image: 'https://res.cloudinary.com/apexk0bo/image/upload/v1793263351/WhatsApp_Image_2026-10-29_at_15.39.48_1.jpg',
       imageAlt: 'Skilled artisan eyelash craftsmanship and rigorous quality inspection',
       imageCaption: 'Handcrafted precision · Multi-stage QC · Custom specifications',
@@ -389,10 +389,9 @@ export const HomePage: React.FC<HomePageProps> = ({
                           <button
                             type="button"
                             onClick={card.onCtaClick}
-                            className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-white bg-stone-900 hover:bg-stone-800 rounded-md transition-colors cursor-pointer shadow-xs active:bg-stone-950"
+                            className="min-h-[44px] inline-flex items-center justify-center px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-white bg-stone-900 hover:bg-stone-800 rounded-md transition-colors cursor-pointer shadow-xs active:bg-stone-950 text-center"
                           >
                             <span>{card.ctaText}</span>
-                            <ArrowRight className="w-3.5 h-3.5" />
                           </button>
                         </div>
                       )}
@@ -426,10 +425,9 @@ export const HomePage: React.FC<HomePageProps> = ({
                       <button
                         type="button"
                         onClick={card.onCtaClick}
-                        className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-white bg-stone-900 hover:bg-stone-800 rounded-md transition-colors cursor-pointer shadow-xs active:bg-stone-950"
+                        className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-white bg-stone-900 hover:bg-stone-800 rounded-md transition-colors cursor-pointer shadow-xs active:bg-stone-950 text-center"
                       >
                         <span>{card.ctaText}</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
                       </button>
                     </div>
                   )}

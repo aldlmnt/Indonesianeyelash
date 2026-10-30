@@ -14,6 +14,7 @@ import { ContactPage } from './pages/ContactPage';
 import { ResultsPage } from './pages/ResultsPage';
 import { TutorialPage } from './pages/TutorialPage';
 import { QualityDetailPage } from './pages/QualityDetailPage';
+import { ServiceDetailPage, ServiceType } from './pages/ServiceDetailPage';
 import { InquiryModal } from './components/inquiry/InquiryModal';
 import { CategoryFilterType } from './types';
 import { LanguageProvider } from './i18n/LanguageContext';
@@ -23,6 +24,7 @@ function AppContent() {
   const [selectedCategory, setSelectedCategory] = useState<CategoryFilterType>('all');
   const [selectedProductId, setSelectedProductId] = useState<string | null>(null);
   const [selectedTutorial, setSelectedTutorial] = useState<'cluster' | 'magnetic' | null>(null);
+  const [selectedService, setSelectedService] = useState<ServiceType | null>(null);
 
   // Inquiry Modal State
   const [inquiryModalOpen, setInquiryModalOpen] = useState(false);
@@ -61,16 +63,27 @@ function AppContent() {
         return;
       }
 
-      // Dedicated Quality & Product Development route
-      if (
-        pathname === '/services/quality-development' ||
-        pathname === '/quality-development' ||
-        pathname === '/quality-product-development' ||
-        hash === 'services/quality-development' ||
-        hash === 'quality-development' ||
-        hash === 'quality-product-development'
-      ) {
-        setCurrentPage('quality-development');
+      // Dedicated Service Detail routes (OEM, ODM, Private Label, Flexible MOQ, Quality)
+      const serviceRoutes: { [key: string]: ServiceType } = {
+        'services/oem': 'oem',
+        'oem': 'oem',
+        'services/odm': 'odm',
+        'odm': 'odm',
+        'services/private-label': 'private-label',
+        'private-label': 'private-label',
+        'services/moq-production': 'moq-production',
+        'moq-production': 'moq-production',
+        'services/quality-development': 'quality-development',
+        'quality-development': 'quality-development',
+        'quality-product-development': 'quality-development',
+      };
+
+      const matchedService =
+        serviceRoutes[pathname.replace(/^\//, '')] || serviceRoutes[hash];
+
+      if (matchedService) {
+        setCurrentPage('service-detail');
+        setSelectedService(matchedService);
         setSelectedTutorial(null);
         setSelectedProductId(null);
         return;
@@ -81,10 +94,12 @@ function AppContent() {
         setCurrentPage('home');
         setSelectedTutorial(null);
         setSelectedProductId(null);
+        setSelectedService(null);
       } else if (hash === 'products') {
         setCurrentPage('products');
         setSelectedTutorial(null);
         setSelectedProductId(null);
+        setSelectedService(null);
       } else if (hash.startsWith('products/')) {
         const cat = hash.split('/')[1] as CategoryFilterType;
         if (['all', 'cluster', 'magnetic', 'regular', 'eyeliner-magnetic'].includes(cat)) {
@@ -93,25 +108,30 @@ function AppContent() {
         setCurrentPage('products');
         setSelectedTutorial(null);
         setSelectedProductId(null);
+        setSelectedService(null);
       } else if (hash.startsWith('product/')) {
         const prodId = hash.split('/')[1];
         if (prodId) {
           setSelectedProductId(prodId);
           setSelectedTutorial(null);
+          setSelectedService(null);
           setCurrentPage('product-detail');
         }
       } else if (hash === 'about') {
         setCurrentPage('about');
         setSelectedTutorial(null);
         setSelectedProductId(null);
+        setSelectedService(null);
       } else if (hash === 'results') {
         setCurrentPage('results');
         setSelectedTutorial(null);
         setSelectedProductId(null);
+        setSelectedService(null);
       } else if (hash === 'contact') {
         setCurrentPage('contact');
         setSelectedTutorial(null);
         setSelectedProductId(null);
+        setSelectedService(null);
       }
     };
 
@@ -156,18 +176,32 @@ function AppContent() {
     } else if (page === 'product-detail' && extra) {
       setSelectedTutorial(null);
       setSelectedProductId(extra);
+      setSelectedService(null);
       setCurrentPage('product-detail');
       window.history.pushState({}, '', `/#product/${extra}`);
       window.location.hash = `product/${extra}`;
-    } else if (page === 'quality-development' || page === 'services/quality-development') {
+    } else if (page === 'service-detail' || page.startsWith('service') || page.startsWith('services/')) {
+      const sId = (extra || (page.startsWith('services/') ? page.split('/')[1] : (page.startsWith('service-') ? page.replace('service-', '') : page))) as ServiceType;
+      const validService: ServiceType = ['oem', 'odm', 'private-label', 'moq-production', 'quality-development'].includes(sId)
+        ? sId
+        : 'quality-development';
       setSelectedTutorial(null);
       setSelectedProductId(null);
-      setCurrentPage('quality-development');
+      setSelectedService(validService);
+      setCurrentPage('service-detail');
+      window.history.pushState({}, '', `#services/${validService}`);
+      window.location.hash = `services/${validService}`;
+    } else if (page === 'quality-development') {
+      setSelectedTutorial(null);
+      setSelectedProductId(null);
+      setSelectedService('quality-development');
+      setCurrentPage('service-detail');
       window.history.pushState({}, '', '#services/quality-development');
       window.location.hash = 'services/quality-development';
     } else {
       setSelectedTutorial(null);
       setSelectedProductId(null);
+      setSelectedService(null);
       setCurrentPage(page);
       if (page === 'home') {
         window.history.pushState({}, '', '/');
@@ -240,8 +274,17 @@ function AppContent() {
           />
         )}
 
+        {currentPage === 'service-detail' && selectedService && (
+          <ServiceDetailPage
+            serviceId={selectedService}
+            onNavigate={handleNavigate}
+            onOpenInquiry={handleOpenInquiry}
+          />
+        )}
+
         {currentPage === 'quality-development' && (
-          <QualityDetailPage
+          <ServiceDetailPage
+            serviceId="quality-development"
             onNavigate={handleNavigate}
             onOpenInquiry={handleOpenInquiry}
           />
