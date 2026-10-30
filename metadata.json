@@ -1,0 +1,8 @@
+{
+  "name": "Remix CV Sentra Digimarket - Eyelash Product Catalog",
+  "description": "Professional no-brand eyelash product catalog showcasing cluster, magnetic, and regular lashes for brands, distributors, and wholesalers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

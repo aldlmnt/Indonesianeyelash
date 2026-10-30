@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Poppins", system-ui, -apple-system, sans-serif;
+  --font-serif: "Poppins", system-ui, -apple-system, sans-serif;
+  --color-warm-50: #FAF8F5;
+  --color-warm-100: #F4EFEB;
+  --color-warm-200: #EAE3DC;
+  --color-warm-300: #D8CECE;
+  --color-charcoal-900: #191817;
+  --color-charcoal-800: #292827;
+  --color-charcoal-700: #42403E;
+}
+
+html, body {
+  font-family: "Poppins", system-ui, -apple-system, sans-serif;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  width: 100%;
+}
+
+/* Ensure Poppins is consistently applied across all typography */
+h1, h2, h3, h4, h5, h6, p, span, a, button, input, select, textarea, label {
+  font-family: "Poppins", system-ui, -apple-system, sans-serif;
+}
+
+/* Linear Dropdown transitions without keyframes */
+.dropdown-panel-linear {
+  opacity: 0;
+  transform: translateY(-6px);
+  max-height: 0;
+  visibility: hidden;
+  pointer-events: none;
+  overflow: hidden;
+  transition:
+    opacity 200ms linear,
+    transform 200ms linear,
+    max-height 220ms linear,
+    visibility 200ms linear;
+}
+
+.dropdown-panel-linear.is-open {
+  opacity: 1;
+  transform: translateY(0);
+  max-height: calc(100dvh - 5rem);
+  visibility: visible;
+  pointer-events: auto;
+  overflow-y: auto;
+}
+
+/* Linear Entrance Reveal */
+.reveal-linear {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 350ms linear,
+    transform 350ms linear;
+}
+
+.reveal-linear.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hero Carousel Linear Transitions (No keyframes, pure linear timing) */
+.hero-carousel-slide {
+  transition:
+    opacity 500ms linear,
+    transform 500ms linear;
+  will-change: opacity, transform;
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .dropdown-panel-linear,
+  .dropdown-panel-linear.is-open,
+  .reveal-linear,
+  .reveal-linear.is-revealed,
+  .hero-carousel-slide,
+  .editorial-stack-card {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+    max-height: none !important;
+    visibility: visible !important;
+  }
+}
+
+/* Editorial Stacking Cards: Active on BOTH Desktop and Mobile */
+.editorial-stack-card {
+  position: sticky;
+  top: var(--mobile-top, 5.25rem);
+  will-change: transform;
+}
+
+@media (min-width: 640px) {
+  .editorial-stack-card {
+    top: var(--tablet-top, 6rem);
+  }
+}
+
+@media (min-width: 1024px) {
+  .editorial-stack-card {
+    top: var(--desktop-top, 7rem);
+  }
+}
+
