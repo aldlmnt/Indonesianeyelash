@@ -71,11 +71,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     <>
       <header
         ref={menuContainerRef}
-        aria-hidden={isModalOpen}
-        style={isModalOpen ? { display: 'none' } : undefined}
-        className={`fixed top-0 left-0 right-0 z-[60] bg-[#FAF8F5]/95 backdrop-blur-md border-b border-stone-200/80 transition-colors w-full font-sans ${
-          isModalOpen ? 'hidden opacity-0 pointer-events-none' : ''
-        }`}
+        className="fixed top-0 left-0 right-0 z-40 bg-[#FAF8F5]/95 backdrop-blur-md border-b border-stone-200/80 transition-colors w-full font-sans"
       >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20 gap-4 sm:gap-8">
