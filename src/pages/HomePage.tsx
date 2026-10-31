@@ -189,7 +189,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   ];
 
   return (
-    <div className="space-y-16 sm:space-y-24 pb-20 overflow-x-clip">
+    <div className="space-y-16 sm:space-y-24 pb-20">
       {/* =========================================================================
           SECTION A: HERO SECTION
           Headline: "Your Strategic Partner in Beauty Manufacturing"
@@ -339,7 +339,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
 
         {/* Sticky Stacking Cards Interaction (Desktop & Mobile) */}
-        <div className="relative">
+        <div className="relative pb-16 sm:pb-24 lg:pb-36">
           {stackingCards.map((card, index) => {
             const Icon = card.icon;
             const isLast = index === stackingCards.length - 1;
@@ -348,12 +348,10 @@ export const HomePage: React.FC<HomePageProps> = ({
               <div
                 key={card.id}
                 style={{
-                  '--card-offset-mobile': `${index * 12}px`,
-                  '--card-offset-desktop': `${index * 16}px`,
-                  '--card-z': 10 + index,
-                } as React.CSSProperties}
-                className={`service-sticky-card bg-white border border-stone-200/90 rounded-2xl sm:rounded-3xl p-5 sm:p-8 lg:p-10 shadow-md hover:shadow-lg transition-shadow ${
-                  isLast ? 'mb-0' : 'mb-12 sm:mb-16 lg:mb-20'
+                  zIndex: 10 + index,
+                }}
+                className={`service-sticky-card bg-white border border-stone-200/90 rounded-2xl sm:rounded-3xl p-5 sm:p-8 lg:p-10 shadow-md sm:hover:shadow-lg sm:transition-shadow lg:min-h-[360px] xl:min-h-[380px] ${
+                  isLast ? 'mb-8 sm:mb-12 lg:mb-16' : 'mb-24 sm:mb-32 lg:mb-40'
                 }`}
               >
                 {/* Unified Card Frame: Identical desktop dimensions & column proportions */}
@@ -404,7 +402,8 @@ export const HomePage: React.FC<HomePageProps> = ({
                           src={card.image}
                           alt={card.imageAlt}
                           className="w-full h-full object-cover object-center"
-                          loading="lazy"
+                          loading="eager"
+                          decoding="async"
                           referrerPolicy="no-referrer"
                         />
                         <div className="absolute inset-x-0 bottom-0 p-3 sm:p-4 bg-gradient-to-t from-black/85 via-black/45 to-transparent text-white">

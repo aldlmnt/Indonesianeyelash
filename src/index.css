@@ -12,11 +12,14 @@
   --color-charcoal-700: #42403E;
 }
 
-html, body {
+html {
   font-family: "Poppins", system-ui, -apple-system, sans-serif;
   scroll-behavior: smooth;
-  overflow-x: clip;
-  width: 100%;
+}
+
+body {
+  font-family: "Poppins", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
 /* Ensure Poppins is consistently applied across all typography */
@@ -70,19 +73,31 @@ h1, h2, h3, h4, h5, h6, p, span, a, button, input, select, textarea, label {
   will-change: opacity, transform;
 }
 
-/* Service Cards Sticky Stacking (Jitter-free pure CSS on desktop & mobile) */
+/* Service Cards Sticky (Clean single-slot sticky interaction on iOS Safari, Android & Desktop) */
 .service-sticky-card {
   position: -webkit-sticky;
   position: sticky;
-  top: calc(5rem + 0.75rem + var(--card-offset-mobile, 0px));
-  z-index: var(--card-z, 10);
+  top: calc(5rem + 1rem);
   background-color: #ffffff;
+  /* Prevent transform coordinate conflict on iOS Safari */
+  -webkit-transform: none;
+  transform: none;
   will-change: auto;
+  /* Ensure smooth momentum scrolling on iOS */
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
 }
 
 @media (min-width: 640px) {
   .service-sticky-card {
-    top: calc(5rem + 1.25rem + var(--card-offset-desktop, 0px));
+    top: calc(5rem + 1.5rem);
+  }
+}
+
+/* On devices that don't support hover (touch devices like iPhone), disable shadow transitions */
+@media (hover: none) {
+  .service-sticky-card {
+    transition: none !important;
   }
 }
 

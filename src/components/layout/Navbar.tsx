@@ -71,6 +71,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     <>
       <header
         ref={menuContainerRef}
+        style={{ transform: 'translateZ(0)', WebkitTransform: 'translateZ(0)' }}
         className="fixed top-0 left-0 right-0 z-40 bg-[#FAF8F5]/95 backdrop-blur-md border-b border-stone-200/80 transition-colors w-full font-sans"
       >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
