@@ -339,7 +339,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
 
         {/* Sticky Stacking Cards Interaction (Desktop & Mobile) */}
-        <div className="relative pb-16 sm:pb-24 lg:pb-36">
+        <div className="relative pb-0 sm:pb-2 lg:pb-4">
           {stackingCards.map((card, index) => {
             const Icon = card.icon;
             const isLast = index === stackingCards.length - 1;
@@ -351,7 +351,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   zIndex: 10 + index,
                 }}
                 className={`service-sticky-card bg-white border border-stone-200/90 rounded-2xl sm:rounded-3xl p-5 sm:p-8 lg:p-10 shadow-md sm:hover:shadow-lg sm:transition-shadow lg:min-h-[360px] xl:min-h-[380px] ${
-                  isLast ? 'mb-8 sm:mb-12 lg:mb-16' : 'mb-24 sm:mb-32 lg:mb-40'
+                  isLast ? 'mb-0' : 'mb-24 sm:mb-32 lg:mb-40'
                 }`}
               >
                 {/* Unified Card Frame: Identical desktop dimensions & column proportions */}

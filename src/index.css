@@ -101,13 +101,61 @@ h1, h2, h3, h4, h5, h6, p, span, a, button, input, select, textarea, label {
   }
 }
 
+/* Bottom Sheet Universal Slide-Up & Slide-Down Animation */
+.bottom-sheet-overlay {
+  opacity: 0;
+  transition: opacity 320ms linear;
+  pointer-events: none;
+}
+
+.bottom-sheet-overlay.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.bottom-sheet-overlay.is-closing {
+  opacity: 0;
+  transition: opacity 280ms linear;
+  pointer-events: none;
+}
+
+.bottom-sheet-card {
+  transform: translate3d(0, 100%, 0);
+  -webkit-transform: translate3d(0, 100%, 0);
+  transition:
+    transform 320ms linear,
+    -webkit-transform 320ms linear,
+    height 280ms linear,
+    max-height 280ms linear;
+  will-change: transform;
+}
+
+.bottom-sheet-card.is-open {
+  transform: translate3d(0, 0, 0);
+  -webkit-transform: translate3d(0, 0, 0);
+}
+
+.bottom-sheet-card.is-closing {
+  transform: translate3d(0, 100%, 0);
+  -webkit-transform: translate3d(0, 100%, 0);
+  transition:
+    transform 280ms linear,
+    -webkit-transform 280ms linear;
+}
+
 /* Respect prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
   .dropdown-panel-linear,
   .dropdown-panel-linear.is-open,
   .reveal-linear,
   .reveal-linear.is-revealed,
-  .hero-carousel-slide {
+  .hero-carousel-slide,
+  .bottom-sheet-overlay,
+  .bottom-sheet-overlay.is-open,
+  .bottom-sheet-overlay.is-closing,
+  .bottom-sheet-card,
+  .bottom-sheet-card.is-open,
+  .bottom-sheet-card.is-closing {
     transition: none !important;
     transform: none !important;
     opacity: 1 !important;
@@ -115,4 +163,5 @@ h1, h2, h3, h4, h5, h6, p, span, a, button, input, select, textarea, label {
     visibility: visible !important;
   }
 }
+
 

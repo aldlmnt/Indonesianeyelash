@@ -391,6 +391,15 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     // Modal
     'modal.title': 'Product & Manufacturing Inquiry',
     'modal.subtitle': 'Sentra Digimarket · OEM, ODM & Private Label Solutions',
+    'modal.expand': 'Expand to full screen',
+    'modal.collapse': 'Collapse view',
+    'modal.dragHint': 'Drag down to dismiss',
+    'form.discardDraft': 'Discard Draft',
+    'form.closeSave': 'Save & Close',
+    'form.discardTitle': 'Discard this inquiry draft?',
+    'form.discardDesc': 'All entered information will be permanently cleared. This action cannot be undone.',
+    'form.confirmDiscard': 'Yes, Discard',
+    'form.keepEditing': 'Keep Editing',
 
     // Footer
     'footer.desc': 'Your strategic partner in eyelash manufacturing, OEM, ODM, and Private Label solutions.',
@@ -945,6 +954,15 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     // Modal
     'modal.title': 'Permintaan Produk & Manufaktur',
     'modal.subtitle': 'Sentra Digimarket · Solusi OEM, ODM & Private Label',
+    'modal.expand': 'Perbesar layar penuh',
+    'modal.collapse': 'Kecilkan tampilan',
+    'modal.dragHint': 'Tarik ke bawah untuk menutup',
+    'form.discardDraft': 'Hapus Draf',
+    'form.closeSave': 'Simpan & Tutup',
+    'form.discardTitle': 'Hapus draf permintaan ini?',
+    'form.discardDesc': 'Semua data yang telah dimasukkan akan dihapus secara permanen. Tindakan ini tidak dapat dibatalkan.',
+    'form.confirmDiscard': 'Ya, Hapus',
+    'form.keepEditing': 'Lanjutkan Mengisi',
 
     // Footer
     'footer.desc': 'Mitra strategis Anda dalam manufaktur bulu mata, solusi OEM, ODM, dan Private Label.',
