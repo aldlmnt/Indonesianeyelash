@@ -64,7 +64,6 @@ export const Navbar: React.FC<NavbarProps> = ({
   const handleLinkClick = (id: string) => {
     onNavigate(id);
     setMenuOpen(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (

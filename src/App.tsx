@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 import { HomePage } from './pages/HomePage';
@@ -29,6 +29,79 @@ function AppContent() {
   // Inquiry Modal State
   const [inquiryModalOpen, setInquiryModalOpen] = useState(false);
   const [preselectedInquiryProduct, setPreselectedInquiryProduct] = useState<string>('');
+
+  // Track forward navigation vs. browser back/forward history navigation
+  const isForwardNavRef = useRef<boolean>(false);
+  // Store scroll positions of routes so browser back navigation can restore scroll faithfully
+  const routeScrollPositionsRef = useRef<Map<string, number>>(new Map());
+
+  // Helper to get current location signature
+  const getCurrentRouteKey = () => {
+    return window.location.pathname + window.location.hash;
+  };
+
+  // Robust iOS Safari compatible scroll-to-top execution
+  const forceScrollToTop = () => {
+    const html = document.documentElement;
+    const body = document.body;
+    const originalHtmlScroll = html.style.scrollBehavior;
+    const originalBodyScroll = body.style.scrollBehavior;
+
+    // 1. Temporarily disable smooth scroll so the jump to 0,0 is instantaneous
+    html.style.scrollBehavior = 'auto';
+    body.style.scrollBehavior = 'auto';
+
+    // 2. Set scrollRestoration to manual during forward transition
+    if ('scrollRestoration' in window.history) {
+      try {
+        window.history.scrollRestoration = 'manual';
+      } catch {
+        // ignore
+      }
+    }
+
+    const reset = () => {
+      window.scrollTo(0, 0);
+      html.scrollTop = 0;
+      body.scrollTop = 0;
+    };
+
+    // 3. Immediate reset
+    reset();
+
+    // 4. Reset on next animation frame
+    requestAnimationFrame(reset);
+
+    // 5. Scheduled resets to counter iOS Safari's delayed image/layout restoration
+    const t1 = setTimeout(reset, 50);
+    const t2 = setTimeout(reset, 150);
+    const t3 = setTimeout(() => {
+      reset();
+      html.style.scrollBehavior = originalHtmlScroll;
+      body.style.scrollBehavior = originalBodyScroll;
+      if ('scrollRestoration' in window.history) {
+        try {
+          window.history.scrollRestoration = 'auto';
+        } catch {
+          // ignore
+        }
+      }
+    }, 250);
+
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+      clearTimeout(t3);
+    };
+  };
+
+  // When route state changes, if this was a forward navigation, reset to top
+  useEffect(() => {
+    if (isForwardNavRef.current) {
+      forceScrollToTop();
+      isForwardNavRef.current = false;
+    }
+  }, [currentPage, selectedProductId, selectedService, selectedTutorial, selectedCategory]);
 
   // Routing synchronization for pathname and hash
   useEffect(() => {
@@ -135,19 +208,44 @@ function AppContent() {
       }
     };
 
+    const handlePopState = () => {
+      isForwardNavRef.current = false;
+      handleRouteChange();
+      const currentKey = getCurrentRouteKey();
+      const savedY = routeScrollPositionsRef.current.get(currentKey);
+      if (typeof savedY === 'number') {
+        requestAnimationFrame(() => {
+          window.scrollTo(0, savedY);
+        });
+        setTimeout(() => {
+          window.scrollTo(0, savedY);
+        }, 50);
+      }
+    };
+
     // Initial check
     handleRouteChange();
 
     window.addEventListener('hashchange', handleRouteChange);
-    window.addEventListener('popstate', handleRouteChange);
+    window.addEventListener('popstate', handlePopState);
     return () => {
       window.removeEventListener('hashchange', handleRouteChange);
-      window.removeEventListener('popstate', handleRouteChange);
+      window.removeEventListener('popstate', handlePopState);
     };
   }, []);
 
   // Navigation handler
   const handleNavigate = (page: string, extra?: string) => {
+    // 1. Record current scroll position for the current page before navigating away
+    const prevKey = getCurrentRouteKey();
+    const currentY = window.scrollY || document.documentElement.scrollTop || 0;
+    routeScrollPositionsRef.current.set(prevKey, currentY);
+
+    // 2. Mark as forward navigation and trigger immediate reset
+    isForwardNavRef.current = true;
+    forceScrollToTop();
+
+    // 3. Update route state and URL cleanly
     if (page === 'tutorial' || page.startsWith('tutorial')) {
       const cat =
         extra === 'magnetic' || extra === 'magnetic-lashes' || page === 'tutorial-magnetic'
@@ -159,7 +257,7 @@ function AppContent() {
       setCurrentPage('tutorial');
       const targetUrl = `/tutorials/${cat}-lashes`;
       if (window.location.pathname !== targetUrl) {
-        window.history.pushState({}, '', targetUrl);
+        window.history.pushState(null, '', targetUrl);
       }
     } else if (page === 'products') {
       setSelectedTutorial(null);
@@ -167,19 +265,16 @@ function AppContent() {
       setCurrentPage('products');
       if (extra && ['cluster', 'magnetic', 'regular', 'eyeliner-magnetic', 'all'].includes(extra)) {
         setSelectedCategory(extra as CategoryFilterType);
-        window.history.pushState({}, '', `/#products/${extra}`);
-        window.location.hash = `products/${extra}`;
+        window.history.pushState(null, '', `/#products/${extra}`);
       } else {
-        window.history.pushState({}, '', '/#products');
-        window.location.hash = 'products';
+        window.history.pushState(null, '', '/#products');
       }
     } else if (page === 'product-detail' && extra) {
       setSelectedTutorial(null);
       setSelectedProductId(extra);
       setSelectedService(null);
       setCurrentPage('product-detail');
-      window.history.pushState({}, '', `/#product/${extra}`);
-      window.location.hash = `product/${extra}`;
+      window.history.pushState(null, '', `/#product/${extra}`);
     } else if (page === 'service-detail' || page.startsWith('service') || page.startsWith('services/')) {
       const sId = (extra || (page.startsWith('services/') ? page.split('/')[1] : (page.startsWith('service-') ? page.replace('service-', '') : page))) as ServiceType;
       const validService: ServiceType = ['oem', 'odm', 'private-label', 'moq-production', 'quality-development'].includes(sId)
@@ -189,33 +284,24 @@ function AppContent() {
       setSelectedProductId(null);
       setSelectedService(validService);
       setCurrentPage('service-detail');
-      window.history.pushState({}, '', `#services/${validService}`);
-      window.location.hash = `services/${validService}`;
+      window.history.pushState(null, '', `/#services/${validService}`);
     } else if (page === 'quality-development') {
       setSelectedTutorial(null);
       setSelectedProductId(null);
       setSelectedService('quality-development');
       setCurrentPage('service-detail');
-      window.history.pushState({}, '', '#services/quality-development');
-      window.location.hash = 'services/quality-development';
+      window.history.pushState(null, '', '/#services/quality-development');
     } else {
       setSelectedTutorial(null);
       setSelectedProductId(null);
       setSelectedService(null);
       setCurrentPage(page);
       if (page === 'home') {
-        window.history.pushState({}, '', '/');
-        if (window.location.hash) {
-          window.history.replaceState(null, '', window.location.pathname);
-        }
+        window.history.pushState(null, '', '/');
       } else {
-        const targetHash = `#${page}`;
-        window.history.pushState({}, '', `/${targetHash}`);
-        window.location.hash = page;
+        window.history.pushState(null, '', `/#${page}`);
       }
     }
-
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleOpenInquiry = (productName?: string) => {

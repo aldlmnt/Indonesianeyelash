@@ -15,11 +15,11 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     'nav.language': 'Language',
 
     // Hero Section (Section A)
-    'hero.kicker': 'B2B False Eyelash Manufacturer',
+    'hero.kicker': 'SENTRA DIGIMARKET',
     'hero.title': 'Your Strategic Partner in Beauty Manufacturing',
-    'hero.subtitle': 'Sentra Digimarket manufactures and sources high-quality eyelashes with OEM, ODM, and Private Label services for beauty brands worldwide.',
-    'hero.cta.explore': 'Explore Our Products',
-    'hero.cta.contact': 'Contact Us',
+    'hero.subtitle': 'From product development to private label solutions, we help beauty brands create and source quality eyelash products for their markets.',
+    'hero.cta.explore': 'EXPLORE OUR PRODUCTS',
+    'hero.cta.contact': 'CONTACT US',
     'hero.trust.lines': '4 Core Product Categories',
     'hero.trust.format': 'OEM / ODM / Private Label',
     'hero.trust.samples': 'Free Samples Available',
@@ -569,11 +569,11 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     'nav.language': 'Bahasa',
 
     // Hero Section (Section A)
-    'hero.kicker': 'Produsen Bulu Mata Palsu B2B',
+    'hero.kicker': 'SENTRA DIGIMARKET',
     'hero.title': 'Mitra Strategis Anda dalam Manufaktur Kecantikan',
-    'hero.subtitle': 'Indonesianeyelash memproduksi bulu mata berkualitas tinggi dengan layanan OEM, ODM, dan Private Label untuk merek kecantikan di seluruh dunia.',
-    'hero.cta.explore': 'Jelajahi Produk Kami',
-    'hero.cta.contact': 'Hubungi Kami',
+    'hero.subtitle': 'Dari pengembangan produk hingga solusi private label, kami membantu brand kecantikan menciptakan dan memasok produk bulu mata berkualitas untuk pasar mereka.',
+    'hero.cta.explore': 'JELAJAHI PRODUK KAMI',
+    'hero.cta.contact': 'HUBUNGI KAMI',
     'hero.trust.lines': '4 Kategori Produk Utama',
     'hero.trust.format': 'OEM / ODM / Private Label',
     'hero.trust.samples': 'Tersedia Sampel Gratis',

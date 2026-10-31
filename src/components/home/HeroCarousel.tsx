@@ -1,93 +1,43 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
-import { HERO_IMAGE } from '../../data/products';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useLanguage } from '../../i18n/LanguageContext';
 
 interface HeroCarouselProps {
   onNavigate: (page: string, categoryOrProductId?: string) => void;
-  onOpenInquiry: (productName?: string) => void;
+  onOpenInquiry?: (productName?: string) => void;
   onScrollToCategories?: () => void;
 }
 
-interface SlideData {
+interface CarouselSlideImage {
   id: number;
-  kickerKey: string;
-  titleKey: string;
-  subtitleKey: string;
-  ctaPrimaryKey: string;
-  ctaSecondaryKey: string;
   imageSrc: string;
-  captionTitleKey?: string;
-  captionDescKey?: string;
-  badge1Key: string;
-  badge2Key: string;
-  badge3Key: string;
-  onPrimaryClick: () => void;
-  onSecondaryClick: () => void;
+  altText: string;
 }
 
 export const HeroCarousel: React.FC<HeroCarouselProps> = ({
   onNavigate,
-  onOpenInquiry,
-  onScrollToCategories,
 }) => {
   const { t } = useLanguage();
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Centralized slide configurations
-  const slides: SlideData[] = [
+  // Exact 3 existing carousel images in original order
+  const slides: CarouselSlideImage[] = [
     {
       id: 0,
-      kickerKey: 'hero.slide1.kicker',
-      titleKey: 'hero.slide1.title',
-      subtitleKey: 'hero.slide1.subtitle',
-      ctaPrimaryKey: 'hero.slide1.ctaPrimary',
-      ctaSecondaryKey: 'hero.slide1.ctaSecondary',
       imageSrc: 'https://res.cloudinary.com/apexk0bo/image/upload/v1793263351/WhatsApp_Image_2026-10-29_at_15.39.47.jpg',
-      captionTitleKey: 'hero.slide1.captionTitle',
-      badge1Key: 'hero.slide1.badge1',
-      badge2Key: 'hero.slide1.badge2',
-      badge3Key: 'hero.slide1.badge3',
-      onPrimaryClick: () => onNavigate('products'),
-      onSecondaryClick: () => onNavigate('contact'),
+      altText: 'Custom false eyelash craftsmanship and manufacturing',
     },
     {
       id: 1,
-      kickerKey: 'hero.slide2.kicker',
-      titleKey: 'hero.slide2.title',
-      subtitleKey: 'hero.slide2.subtitle',
-      ctaPrimaryKey: 'hero.slide2.ctaPrimary',
-      ctaSecondaryKey: 'hero.slide2.ctaSecondary',
       imageSrc: 'https://res.cloudinary.com/apexk0bo/image/upload/v1793263351/WhatsApp_Image_2026-10-29_at_15.39.48.jpg',
-      captionTitleKey: 'hero.slide2.captionTitle',
-      badge1Key: 'hero.slide2.badge1',
-      badge2Key: 'hero.slide2.badge2',
-      badge3Key: 'hero.slide2.badge3',
-      onPrimaryClick: () => onNavigate('products'),
-      onSecondaryClick: () => {
-        if (onScrollToCategories) {
-          onScrollToCategories();
-        } else {
-          onNavigate('products');
-        }
-      },
+      altText: 'Eyelash styles and precision production line',
     },
     {
       id: 2,
-      kickerKey: 'hero.slide3.kicker',
-      titleKey: 'hero.slide3.title',
-      subtitleKey: 'hero.slide3.subtitle',
-      ctaPrimaryKey: 'hero.slide3.ctaPrimary',
-      ctaSecondaryKey: 'hero.slide3.ctaSecondary',
       imageSrc: 'https://res.cloudinary.com/apexk0bo/image/upload/v1793263351/WhatsApp_Image_2026-10-29_at_15.39.48_1.jpg',
-      captionTitleKey: 'hero.slide3.captionTitle',
-      badge1Key: 'hero.slide3.badge1',
-      badge2Key: 'hero.slide3.badge2',
-      badge3Key: 'hero.slide3.badge3',
-      onPrimaryClick: () => onNavigate('contact'),
-      onSecondaryClick: () => onOpenInquiry(),
+      altText: 'Artisan eyelash quality inspection and private label packaging',
     },
   ];
 
@@ -107,7 +57,6 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
 
   // 5-second automatic progression with cleanup and hover-pause
   useEffect(() => {
-    // If reduced motion is requested, do not autoplay
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       return;
     }
@@ -137,58 +86,51 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
       onBlur={() => setIsPaused(false)}
       role="region"
       aria-roledescription="carousel"
-      aria-label="Indonesianeyelash Manufacturing Carousel"
+      aria-label="SENTRA DIGIMARKET Hero Presentation"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Main 12-column grid layout with clean mobile spacing */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center min-h-0 lg:min-h-[440px]">
-          {/* Left Column: Synchronized text content with linear transition */}
-          <div className="lg:col-span-6 flex flex-col justify-center">
-            {slides.map((slide, index) => {
-              const isActive = index === currentSlide;
-              return (
-                <div
-                  key={slide.id}
-                  className={`hero-carousel-slide space-y-4 sm:space-y-6 ${
-                    isActive
-                      ? 'opacity-100 translate-y-0 relative z-10'
-                      : 'opacity-0 -translate-y-2 pointer-events-none absolute inset-0 hidden'
-                  }`}
-                  aria-hidden={!isActive}
-                >
-                  {/* Slide Title */}
-                  <h1 className="font-sans text-3xl sm:text-4xl lg:text-5xl text-stone-900 tracking-tight font-semibold sm:font-bold leading-[1.15] text-balance">
-                    {t(slide.titleKey)}
-                  </h1>
+          {/* Left Column: Fixed, stationary brand content that remains identical across all slides */}
+          <div className="lg:col-span-6 flex flex-col justify-center space-y-4 sm:space-y-6">
+            {/* Eyebrow Label */}
+            <div className="inline-flex items-center gap-2">
+              <span className="text-xs uppercase tracking-[0.2em] font-bold text-stone-700 bg-stone-100 border border-stone-200/90 px-3 py-1 rounded-md inline-block">
+                {t('hero.kicker')}
+              </span>
+            </div>
 
-                  {/* Slide Subtitle */}
-                  <p className="text-stone-600 text-sm sm:text-base lg:text-lg leading-relaxed max-w-xl font-normal">
-                    {t(slide.subtitleKey)}
-                  </p>
+            {/* Main Headline */}
+            <h1 className="font-sans text-3xl sm:text-4xl lg:text-5xl text-stone-900 tracking-tight font-semibold sm:font-bold leading-[1.15] text-balance">
+              {t('hero.title')}
+            </h1>
 
-                  {/* CTAs with >= 44px tap targets */}
-                  <div className="pt-1 sm:pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                    <button
-                      onClick={slide.onPrimaryClick}
-                      className="min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-3.5 text-xs font-semibold tracking-wider uppercase text-white bg-stone-900 hover:bg-stone-800 rounded-md transition-colors cursor-pointer shadow-xs active:bg-stone-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-900"
-                    >
-                      <span>{t(slide.ctaPrimaryKey)}</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </button>
+            {/* Description */}
+            <p className="text-stone-600 text-sm sm:text-base lg:text-lg leading-relaxed max-w-xl font-normal">
+              {t('hero.subtitle')}
+            </p>
 
-                    <button
-                      onClick={slide.onSecondaryClick}
-                      className="min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-3.5 text-xs font-semibold tracking-wider uppercase text-stone-800 bg-white hover:bg-stone-50 border border-stone-200 rounded-md transition-colors cursor-pointer active:bg-stone-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-400"
-                    >
-                      <span>{t(slide.ctaSecondaryKey)}</span>
-                    </button>
-                  </div>
-                </div>
-              );
-            })}
+            {/* Fixed CTA Buttons */}
+            <div className="pt-1 sm:pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <button
+                type="button"
+                onClick={() => onNavigate('products')}
+                className="min-h-[44px] inline-flex items-center justify-center px-6 py-3.5 text-xs font-semibold tracking-wider uppercase text-white bg-stone-900 hover:bg-stone-800 rounded-md transition-colors cursor-pointer shadow-xs active:bg-stone-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-900 text-center"
+              >
+                <span>{t('hero.cta.explore')}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => onNavigate('contact')}
+                className="min-h-[44px] inline-flex items-center justify-center px-6 py-3.5 text-xs font-semibold tracking-wider uppercase text-stone-800 bg-white hover:bg-stone-50 border border-stone-200 rounded-md transition-colors cursor-pointer active:bg-stone-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 text-center"
+              >
+                <span>{t('hero.cta.contact')}</span>
+              </button>
+            </div>
           </div>
 
-          {/* Right Column: Hero Visual Studio Shot Carousel with Linear Crossfade */}
+          {/* Right Column: Hero Visual Carousel with Smooth Crossfade */}
           <div className="lg:col-span-6 flex flex-col space-y-3">
             <div className="relative aspect-[16/10] sm:aspect-[16/10] rounded-xl overflow-hidden bg-stone-200 border border-stone-200/80 shadow-md">
               {slides.map((slide, index) => {
@@ -196,13 +138,13 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
                 return (
                   <div
                     key={slide.id}
-                    className={`hero-carousel-slide absolute inset-0 w-full h-full ${
-                      isActive ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
+                    className={`hero-carousel-slide absolute inset-0 w-full h-full transition-opacity duration-500 ease-in-out ${
+                      isActive ? 'opacity-100 z-10 pointer-events-auto' : 'opacity-0 z-0 pointer-events-none'
                     }`}
                   >
                     <img
                       src={slide.imageSrc}
-                      alt={t(slide.titleKey)}
+                      alt={slide.altText}
                       className="w-full h-full object-cover object-center"
                       loading={index === 0 ? 'eager' : 'lazy'}
                     />
@@ -217,7 +159,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
               <div
                 className="flex items-center gap-2"
                 role="tablist"
-                aria-label="Slides"
+                aria-label="Hero Slides"
               >
                 {slides.map((_, idx) => {
                   const isActive = idx === currentSlide;
@@ -248,6 +190,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
               {/* Prev / Next Arrow Controls with >= 44x44px touch targets */}
               <div className="flex items-center gap-1">
                 <button
+                  type="button"
                   onClick={prevSlide}
                   className="min-h-[44px] min-w-[44px] flex items-center justify-center text-stone-600 hover:text-stone-900 hover:bg-stone-200/60 active:bg-stone-300/60 rounded-md transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-stone-800"
                   aria-label={t('hero.carousel.prev')}
@@ -255,6 +198,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
                   <ChevronLeft className="w-4 h-4 stroke-[2]" />
                 </button>
                 <button
+                  type="button"
                   onClick={nextSlide}
                   className="min-h-[44px] min-w-[44px] flex items-center justify-center text-stone-600 hover:text-stone-900 hover:bg-stone-200/60 active:bg-stone-300/60 rounded-md transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-stone-800"
                   aria-label={t('hero.carousel.next')}
