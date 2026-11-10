@@ -1,73 +1,276 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <!-- Root / Homepage (Default) -->
   <url>
     <loc>https://www.indonesianeyelash.my.id/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.indonesianeyelash.my.id/en/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.indonesianeyelash.my.id/id/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.indonesianeyelash.my.id/en/" />
     <lastmod>2026-11-10</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
+
+  <!-- Homepage English -->
   <url>
-    <loc>https://www.indonesianeyelash.my.id/products</loc>
+    <loc>https://www.indonesianeyelash.my.id/en/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.indonesianeyelash.my.id/en/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.indonesianeyelash.my.id/id/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.indonesianeyelash.my.id/en/" />
+    <lastmod>2026-11-10</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- Homepage Indonesian -->
+  <url>
+    <loc>https://www.indonesianeyelash.my.id/id/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.indonesianeyelash.my.id/en/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.indonesianeyelash.my.id/id/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.indonesianeyelash.my.id/en/" />
+    <lastmod>2026-11-10</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- Products Catalog English -->
+  <url>
+    <loc>https://www.indonesianeyelash.my.id/en/products</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.indonesianeyelash.my.id/en/products" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.indonesianeyelash.my.id/id/products" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.indonesianeyelash.my.id/en/products" />
     <lastmod>2026-11-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
+
+  <!-- Products Catalog Indonesian -->
   <url>
-    <loc>https://www.indonesianeyelash.my.id/services/oem</loc>
+    <loc>https://www.indonesianeyelash.my.id/id/products</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.indonesianeyelash.my.id/en/products" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.indonesianeyelash.my.id/id/products" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.indonesianeyelash.my.id/en/products" />
+    <lastmod>2026-11-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Services OEM English -->
+  <url>
+    <loc>https://www.indonesianeyelash.my.id/en/services/oem</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.indonesianeyelash.my.id/en/services/oem" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.indonesianeyelash.my.id/id/services/oem" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.indonesianeyelash.my.id/en/services/oem" />
     <lastmod>2026-11-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
+
+  <!-- Services OEM Indonesian -->
   <url>
-    <loc>https://www.indonesianeyelash.my.id/services/odm</loc>
+    <loc>https://www.indonesianeyelash.my.id/id/services/oem</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.indonesianeyelash.my.id/en/services/oem" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.indonesianeyelash.my.id/id/services/oem" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.indonesianeyelash.my.id/en/services/oem" />
     <lastmod>2026-11-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
+
+  <!-- Services ODM English -->
   <url>
-    <loc>https://www.indonesianeyelash.my.id/services/private-label</loc>
+    <loc>https://www.indonesianeyelash.my.id/en/services/odm</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.indonesianeyelash.my.id/en/services/odm" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.indonesianeyelash.my.id/id/services/odm" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.indonesianeyelash.my.id/en/services/odm" />
     <lastmod>2026-11-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
+
+  <!-- Services ODM Indonesian -->
   <url>
-    <loc>https://www.indonesianeyelash.my.id/services/moq-production</loc>
+    <loc>https://www.indonesianeyelash.my.id/id/services/odm</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.indonesianeyelash.my.id/en/services/odm" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.indonesianeyelash.my.id/id/services/odm" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.indonesianeyelash.my.id/en/services/odm" />
+    <lastmod>2026-11-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Services Private Label English -->
+  <url>
+    <loc>https://www.indonesianeyelash.my.id/en/services/private-label</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.indonesianeyelash.my.id/en/services/private-label" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.indonesianeyelash.my.id/id/services/private-label" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.indonesianeyelash.my.id/en/services/private-label" />
+    <lastmod>2026-11-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Services Private Label Indonesian -->
+  <url>
+    <loc>https://www.indonesianeyelash.my.id/id/services/private-label</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.indonesianeyelash.my.id/en/services/private-label" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.indonesianeyelash.my.id/id/services/private-label" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.indonesianeyelash.my.id/en/services/private-label" />
+    <lastmod>2026-11-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Services Flexible MOQ English -->
+  <url>
+    <loc>https://www.indonesianeyelash.my.id/en/services/moq-production</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.indonesianeyelash.my.id/en/services/moq-production" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.indonesianeyelash.my.id/id/services/moq-production" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.indonesianeyelash.my.id/en/services/moq-production" />
     <lastmod>2026-11-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+
+  <!-- Services Flexible MOQ Indonesian -->
   <url>
-    <loc>https://www.indonesianeyelash.my.id/services/quality-development</loc>
+    <loc>https://www.indonesianeyelash.my.id/id/services/moq-production</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.indonesianeyelash.my.id/en/services/moq-production" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.indonesianeyelash.my.id/id/services/moq-production" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.indonesianeyelash.my.id/en/services/moq-production" />
     <lastmod>2026-11-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+
+  <!-- Services Quality & Development English -->
   <url>
-    <loc>https://www.indonesianeyelash.my.id/tutorials/cluster-lashes</loc>
+    <loc>https://www.indonesianeyelash.my.id/en/services/quality-development</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.indonesianeyelash.my.id/en/services/quality-development" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.indonesianeyelash.my.id/id/services/quality-development" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.indonesianeyelash.my.id/en/services/quality-development" />
     <lastmod>2026-11-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+
+  <!-- Services Quality & Development Indonesian -->
   <url>
-    <loc>https://www.indonesianeyelash.my.id/tutorials/magnetic-lashes</loc>
+    <loc>https://www.indonesianeyelash.my.id/id/services/quality-development</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.indonesianeyelash.my.id/en/services/quality-development" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.indonesianeyelash.my.id/id/services/quality-development" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.indonesianeyelash.my.id/en/services/quality-development" />
     <lastmod>2026-11-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+
+  <!-- Tutorial Cluster Lashes English -->
   <url>
-    <loc>https://www.indonesianeyelash.my.id/about</loc>
+    <loc>https://www.indonesianeyelash.my.id/en/tutorials/cluster-lashes</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.indonesianeyelash.my.id/en/tutorials/cluster-lashes" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.indonesianeyelash.my.id/id/tutorials/cluster-lashes" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.indonesianeyelash.my.id/en/tutorials/cluster-lashes" />
+    <lastmod>2026-11-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Tutorial Cluster Lashes Indonesian -->
+  <url>
+    <loc>https://www.indonesianeyelash.my.id/id/tutorials/cluster-lashes</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.indonesianeyelash.my.id/en/tutorials/cluster-lashes" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.indonesianeyelash.my.id/id/tutorials/cluster-lashes" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.indonesianeyelash.my.id/en/tutorials/cluster-lashes" />
+    <lastmod>2026-11-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Tutorial Magnetic Lashes English -->
+  <url>
+    <loc>https://www.indonesianeyelash.my.id/en/tutorials/magnetic-lashes</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.indonesianeyelash.my.id/en/tutorials/magnetic-lashes" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.indonesianeyelash.my.id/id/tutorials/magnetic-lashes" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.indonesianeyelash.my.id/en/tutorials/magnetic-lashes" />
+    <lastmod>2026-11-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Tutorial Magnetic Lashes Indonesian -->
+  <url>
+    <loc>https://www.indonesianeyelash.my.id/id/tutorials/magnetic-lashes</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.indonesianeyelash.my.id/en/tutorials/magnetic-lashes" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.indonesianeyelash.my.id/id/tutorials/magnetic-lashes" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.indonesianeyelash.my.id/en/tutorials/magnetic-lashes" />
+    <lastmod>2026-11-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- About Us English -->
+  <url>
+    <loc>https://www.indonesianeyelash.my.id/en/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.indonesianeyelash.my.id/en/about" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.indonesianeyelash.my.id/id/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.indonesianeyelash.my.id/en/about" />
     <lastmod>2026-11-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+
+  <!-- About Us Indonesian -->
   <url>
-    <loc>https://www.indonesianeyelash.my.id/contact</loc>
+    <loc>https://www.indonesianeyelash.my.id/id/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.indonesianeyelash.my.id/en/about" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.indonesianeyelash.my.id/id/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.indonesianeyelash.my.id/en/about" />
+    <lastmod>2026-11-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Contact Us English -->
+  <url>
+    <loc>https://www.indonesianeyelash.my.id/en/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.indonesianeyelash.my.id/en/contact" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.indonesianeyelash.my.id/id/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.indonesianeyelash.my.id/en/contact" />
     <lastmod>2026-11-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+
+  <!-- Contact Us Indonesian -->
   <url>
-    <loc>https://www.indonesianeyelash.my.id/results</loc>
+    <loc>https://www.indonesianeyelash.my.id/id/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.indonesianeyelash.my.id/en/contact" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.indonesianeyelash.my.id/id/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.indonesianeyelash.my.id/en/contact" />
+    <lastmod>2026-11-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Results English -->
+  <url>
+    <loc>https://www.indonesianeyelash.my.id/en/results</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.indonesianeyelash.my.id/en/results" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.indonesianeyelash.my.id/id/results" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.indonesianeyelash.my.id/en/results" />
+    <lastmod>2026-11-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Results Indonesian -->
+  <url>
+    <loc>https://www.indonesianeyelash.my.id/id/results</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.indonesianeyelash.my.id/en/results" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.indonesianeyelash.my.id/id/results" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.indonesianeyelash.my.id/en/results" />
     <lastmod>2026-11-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

@@ -20,6 +20,32 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
 
   const handleSelect = (code: Language) => {
     setLanguage(code);
+
+    if (typeof window !== 'undefined') {
+      const targetLangPrefix = code === 'ID' ? '/id' : '/en';
+      const currentPath = window.location.pathname;
+      let newPath = currentPath;
+
+      if (currentPath.startsWith('/en/')) {
+        newPath = currentPath.replace(/^\/en\//, `${targetLangPrefix}/`);
+      } else if (currentPath === '/en') {
+        newPath = `${targetLangPrefix}/`;
+      } else if (currentPath.startsWith('/id/')) {
+        newPath = currentPath.replace(/^\/id\//, `${targetLangPrefix}/`);
+      } else if (currentPath === '/id') {
+        newPath = `${targetLangPrefix}/`;
+      } else if (currentPath === '/') {
+        newPath = `${targetLangPrefix}/`;
+      } else {
+        newPath = `${targetLangPrefix}${currentPath.startsWith('/') ? '' : '/'}${currentPath}`;
+      }
+
+      const newUrl = `${newPath}${window.location.search}${window.location.hash}`;
+      if (newUrl !== window.location.pathname + window.location.search + window.location.hash) {
+        window.history.pushState(null, '', newUrl);
+      }
+    }
+
     if (onLanguageSelected) {
       onLanguageSelected();
     }

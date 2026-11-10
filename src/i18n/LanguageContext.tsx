@@ -8,6 +8,15 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [language, setLanguageState] = useState<Language>(() => {
+    if (typeof window !== 'undefined') {
+      const path = window.location.pathname.toLowerCase();
+      if (path === '/id' || path.startsWith('/id/')) {
+        return 'ID';
+      }
+      if (path === '/en' || path.startsWith('/en/')) {
+        return 'ENG';
+      }
+    }
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved === 'ID' || saved === 'ENG') {
@@ -45,6 +54,21 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   useEffect(() => {
     document.documentElement.lang = language === 'ID' ? 'id' : 'en';
   }, [language]);
+
+  // Keep language in sync with popstate/URL navigation if user hits back/forward between language URLs
+  useEffect(() => {
+    const onLocationChange = () => {
+      const path = window.location.pathname.toLowerCase();
+      if (path === '/id' || path.startsWith('/id/')) {
+        setLanguageState('ID');
+      } else if (path === '/en' || path.startsWith('/en/')) {
+        setLanguageState('ENG');
+      }
+    };
+
+    window.addEventListener('popstate', onLocationChange);
+    return () => window.removeEventListener('popstate', onLocationChange);
+  }, []);
 
   return (
     <LanguageContext.Provider value={{ language, setLanguage, t }}>

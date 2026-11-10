@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import React, { useEffect } from 'react';
 
 export interface SEOProps {
   title: string;
@@ -7,6 +7,10 @@ export interface SEOProps {
   keywords?: string;
   ogType?: string;
   ogImage?: string;
+  lang?: 'en' | 'id';
+  enUrl?: string;
+  idUrl?: string;
+  xDefaultUrl?: string;
   jsonLd?: Record<string, unknown>;
 }
 
@@ -17,12 +21,17 @@ export function updatePageSEO({
   keywords = 'eyelash manufacturer indonesia, oem eyelashes, odm eyelashes, private label eyelashes, false eyelash factory, cluster lashes wholesale, magnetic eyelashes manufacturer, indonesian eyelash supplier',
   ogType = 'website',
   ogImage = 'https://res.cloudinary.com/apexk0bo/image/upload/v1793346372/Kemasan_Bulu_Mata_Premium_Minimalis.png',
+  lang = 'en',
+  enUrl,
+  idUrl,
+  xDefaultUrl,
   jsonLd,
 }: SEOProps) {
   if (typeof document === 'undefined') return;
 
-  // 1. Update Document Title
+  // 1. Update Document Title & Root Lang
   document.title = title;
+  document.documentElement.lang = lang;
 
   // 2. Helper to create or update meta tags
   const setMetaTag = (selector: string, attributeName: string, attributeValue: string, content: string) => {
@@ -46,6 +55,8 @@ export function updatePageSEO({
   setMetaTag('meta[property="og:type"]', 'property', 'og:type', ogType);
   setMetaTag('meta[property="og:image"]', 'property', 'og:image', ogImage);
   setMetaTag('meta[property="og:image:secure_url"]', 'property', 'og:image:secure_url', ogImage);
+  setMetaTag('meta[property="og:locale"]', 'property', 'og:locale', lang === 'id' ? 'id_ID' : 'en_US');
+  setMetaTag('meta[property="og:locale:alternate"]', 'property', 'og:locale:alternate', lang === 'id' ? 'en_US' : 'id_ID');
 
   // Twitter Tags
   setMetaTag('meta[name="twitter:title"]', 'name', 'twitter:title', title);
@@ -61,7 +72,27 @@ export function updatePageSEO({
   }
   canonicalEl.setAttribute('href', canonicalUrl);
 
-  // 4. Update Dynamic JSON-LD structured data (specific page schema)
+  // 4. Update Hreflang Alternates (hreflang="en", hreflang="id", hreflang="x-default")
+  const setHreflangLink = (hreflang: string, href: string) => {
+    let linkEl = document.querySelector(`link[rel="alternate"][hreflang="${hreflang}"]`) as HTMLLinkElement | null;
+    if (!linkEl) {
+      linkEl = document.createElement('link');
+      linkEl.setAttribute('rel', 'alternate');
+      linkEl.setAttribute('hreflang', hreflang);
+      document.head.appendChild(linkEl);
+    }
+    linkEl.setAttribute('href', href);
+  };
+
+  const resolvedEnUrl = enUrl || canonicalUrl;
+  const resolvedIdUrl = idUrl || (canonicalUrl.includes('/en/') ? canonicalUrl.replace('/en/', '/id/') : canonicalUrl);
+  const resolvedXDefaultUrl = xDefaultUrl || resolvedEnUrl;
+
+  setHreflangLink('en', resolvedEnUrl);
+  setHreflangLink('id', resolvedIdUrl);
+  setHreflangLink('x-default', resolvedXDefaultUrl);
+
+  // 5. Update Dynamic JSON-LD structured data (specific page schema)
   const scriptId = 'dynamic-page-schema';
   let scriptEl = document.getElementById(scriptId) as HTMLScriptElement | null;
   if (jsonLd) {
@@ -80,7 +111,19 @@ export function updatePageSEO({
 export const SEOHead: React.FC<SEOProps> = (props) => {
   useEffect(() => {
     updatePageSEO(props);
-  }, [props.title, props.description, props.canonicalUrl, props.keywords, props.ogType, props.ogImage, props.jsonLd]);
+  }, [
+    props.title,
+    props.description,
+    props.canonicalUrl,
+    props.keywords,
+    props.ogType,
+    props.ogImage,
+    props.lang,
+    props.enUrl,
+    props.idUrl,
+    props.xDefaultUrl,
+    props.jsonLd,
+  ]);
 
   return null;
 };

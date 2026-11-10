@@ -17,27 +17,36 @@ interface CarouselSlideImage {
 export const HeroCarousel: React.FC<HeroCarouselProps> = ({
   onNavigate,
 }) => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Exact 3 existing carousel images in original order
+  // Exact 3 existing carousel images in original order with bilingual alt texts
   const slides: CarouselSlideImage[] = [
     {
       id: 0,
       imageSrc: 'https://res.cloudinary.com/apexk0bo/image/upload/v1793263351/WhatsApp_Image_2026-10-29_at_15.39.47.jpg',
-      altText: 'Indonesian eyelash manufacturer handcrafted synthetic false eyelashes craftsmanship by Sentra Digimarket',
+      altText:
+        language === 'ID'
+          ? 'Pabrik produsen bulu mata palsu Indonesia buatan tangan pengrajin Purbalingga oleh Sentra Digimarket'
+          : 'Indonesian eyelash manufacturer handcrafted synthetic false eyelashes craftsmanship by Sentra Digimarket',
     },
     {
       id: 1,
       imageSrc: 'https://res.cloudinary.com/apexk0bo/image/upload/v1793263351/WhatsApp_Image_2026-10-29_at_15.39.48.jpg',
-      altText: 'OEM and ODM false eyelash production line with custom lash styles in Purbalingga Indonesia factory',
+      altText:
+        language === 'ID'
+          ? 'Lini produksi maklon OEM dan ODM bulu mata palsu di pabrik Purbalingga Jawa Tengah'
+          : 'OEM and ODM false eyelash production line with custom lash styles in Purbalingga Indonesia factory',
     },
     {
       id: 2,
       imageSrc: 'https://res.cloudinary.com/apexk0bo/image/upload/v1793263351/WhatsApp_Image_2026-10-29_at_15.39.48_1.jpg',
-      altText: 'Artisan eyelash quality control inspection and private label false eyelash packaging for global brands',
+      altText:
+        language === 'ID'
+          ? 'Pemeriksaan kontrol kualitas bulu mata palsu dan pengemasan private label untuk brand kosmetik global'
+          : 'Artisan eyelash quality control inspection and private label false eyelash packaging for global brands',
     },
   ];
 
