@@ -93,13 +93,6 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center min-h-0 lg:min-h-[440px]">
           {/* Left Column: Fixed, stationary brand content that remains identical across all slides */}
           <div className="lg:col-span-6 flex flex-col justify-center space-y-4 sm:space-y-6">
-            {/* Eyebrow Label */}
-            <div className="inline-flex items-center gap-2">
-              <span className="text-xs uppercase tracking-[0.2em] font-bold text-stone-700 bg-stone-100 border border-stone-200/90 px-3 py-1 rounded-md inline-block">
-                {t('hero.kicker')}
-              </span>
-            </div>
-
             {/* Main Headline */}
             <h1 className="font-sans text-3xl sm:text-4xl lg:text-5xl text-stone-900 tracking-tight font-semibold sm:font-bold leading-[1.15] text-balance">
               {t('hero.title')}

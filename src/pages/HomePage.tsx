@@ -208,12 +208,6 @@ export const HomePage: React.FC<HomePageProps> = ({
          ========================================================================= */}
       <section className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="space-y-4 max-w-4xl">
-          <div className="inline-flex items-center gap-2">
-            <span className="text-xs uppercase tracking-[0.2em] font-bold text-stone-700 bg-stone-100 border border-stone-200/90 px-3 py-1 rounded-md">
-              {t('home.part1.kicker')}
-            </span>
-          </div>
-
           <h2 className="font-sans text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-stone-900 tracking-tight text-balance">
             {t('home.part1.headline')}
           </h2>
