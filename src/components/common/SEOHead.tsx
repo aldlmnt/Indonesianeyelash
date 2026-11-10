@@ -93,12 +93,11 @@ export function updatePageSEO({
   setHreflangLink('x-default', resolvedXDefaultUrl);
 
   // 5. Update Dynamic JSON-LD structured data (specific page schema)
-  const scriptId = 'dynamic-page-schema';
-  let scriptEl = document.getElementById(scriptId) as HTMLScriptElement | null;
+  let scriptEl = (document.getElementById('initial-page-schema') || document.getElementById('dynamic-page-schema')) as HTMLScriptElement | null;
   if (jsonLd) {
     if (!scriptEl) {
       scriptEl = document.createElement('script');
-      scriptEl.id = scriptId;
+      scriptEl.id = 'initial-page-schema';
       scriptEl.type = 'application/ld+json';
       document.head.appendChild(scriptEl);
     }

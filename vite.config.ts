@@ -1,11 +1,22 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
-import {defineConfig} from 'vite';
+import { defineConfig, Plugin } from 'vite';
+import { injectSEOIntoHtml } from './src/seo/routesSEO';
+
+function bilingualDevPlugin(): Plugin {
+  return {
+    name: 'bilingual-dev-plugin',
+    transformIndexHtml(html, ctx) {
+      const reqUrl = ctx.originalUrl || ctx.path || '/';
+      return injectSEOIntoHtml(html, reqUrl);
+    },
+  };
+}
 
 export default defineConfig(() => {
   return {
-    plugins: [react(), tailwindcss()],
+    plugins: [react(), tailwindcss(), bilingualDevPlugin()],
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

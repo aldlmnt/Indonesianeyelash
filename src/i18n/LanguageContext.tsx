@@ -6,8 +6,14 @@ const STORAGE_KEY = 'csd_eyelash_language';
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
-export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+export const LanguageProvider: React.FC<{ children?: React.ReactNode; initialLanguage?: Language }> = ({
+  children,
+  initialLanguage,
+}) => {
   const [language, setLanguageState] = useState<Language>(() => {
+    if (initialLanguage) {
+      return initialLanguage;
+    }
     if (typeof window !== 'undefined') {
       const path = window.location.pathname.toLowerCase();
       if (path === '/id' || path.startsWith('/id/')) {

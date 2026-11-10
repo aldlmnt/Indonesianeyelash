@@ -1,0 +1,772 @@
+/**
+ * Centralized Bilingual SEO Metadata Definition and Injection
+ * Supports both build-time prerendering (SSG), Vite development server, and client-side hydration.
+ */
+
+export interface BilingualSEOData {
+  lang: 'en' | 'id';
+  title: string;
+  description: string;
+  canonicalUrl: string;
+  enUrl: string;
+  idUrl: string;
+  xDefaultUrl: string;
+  keywords: string;
+  ogType: string;
+  ogImage: string;
+  ogLocale: string;
+  ogLocaleAlternate: string;
+  jsonLd: Record<string, unknown>;
+}
+
+export const BASE_URL = 'https://www.indonesianeyelash.my.id';
+export const DEFAULT_OG_IMAGE = 'https://res.cloudinary.com/apexk0bo/image/upload/v1793346372/Kemasan_Bulu_Mata_Premium_Minimalis.png';
+
+export const ALL_24_ROUTES = [
+  // Homepage
+  '/en/',
+  '/id/',
+  // Catalog
+  '/en/products',
+  '/id/products',
+  // Services
+  '/en/services/oem',
+  '/id/services/oem',
+  '/en/services/odm',
+  '/id/services/odm',
+  '/en/services/private-label',
+  '/id/services/private-label',
+  '/en/services/moq-production',
+  '/id/services/moq-production',
+  '/en/services/quality-development',
+  '/id/services/quality-development',
+  // Tutorials
+  '/en/tutorials/cluster-lashes',
+  '/id/tutorials/cluster-lashes',
+  '/en/tutorials/magnetic-lashes',
+  '/id/tutorials/magnetic-lashes',
+  // Company & Engagement
+  '/en/about',
+  '/id/about',
+  '/en/contact',
+  '/id/contact',
+  '/en/results',
+  '/id/results',
+] as const;
+
+export function normalizeRoute(path: string): { lang: 'en' | 'id'; routeKey: string } {
+  let clean = path.replace(/[?#].*$/, '').toLowerCase();
+  clean = clean.replace(/\/index\.html$/, '');
+  if (!clean.startsWith('/')) clean = '/' + clean;
+
+  const isId = clean === '/id' || clean === '/id/' || clean.startsWith('/id/');
+  const lang: 'en' | 'id' = isId ? 'id' : 'en';
+
+  let stripped = clean;
+  if (clean.startsWith('/id/')) {
+    stripped = clean.substring(3);
+  } else if (clean === '/id') {
+    stripped = '/';
+  } else if (clean.startsWith('/en/')) {
+    stripped = clean.substring(3);
+  } else if (clean === '/en') {
+    stripped = '/';
+  }
+
+  // Normalize stripped route key
+  if (stripped !== '/' && stripped.endsWith('/')) {
+    stripped = stripped.substring(0, stripped.length - 1);
+  }
+
+  return { lang, routeKey: stripped };
+}
+
+export function getSEOForRoute(inputPath: string): BilingualSEOData {
+  const { lang, routeKey } = normalizeRoute(inputPath);
+  const isId = lang === 'id';
+  const ogLocale = isId ? 'id_ID' : 'en_US';
+  const ogLocaleAlternate = isId ? 'en_US' : 'id_ID';
+
+  // 1. PRODUCTS CATALOG
+  if (routeKey === '/products' || routeKey.startsWith('/products/')) {
+    const enUrl = `${BASE_URL}/en/products`;
+    const idUrl = `${BASE_URL}/id/products`;
+    const canonicalUrl = isId ? idUrl : enUrl;
+
+    const title = isId
+      ? 'Katalog Grosir Bulu Mata Palsu | Cluster, Magnet & Strip | SENTRA DIGIMARKET'
+      : 'Wholesale Eyelash Catalog | Cluster, Magnetic & Regular Lashes | SENTRA DIGIMARKET';
+
+    const description = isId
+      ? 'Jelajahi katalog bulu mata palsu B2B kami. Bulu mata cluster buatan tangan, bulu mata magnet, strip reguler, dan eyeliner magnet langsung dari pabrik Indonesia.'
+      : 'Explore our B2B false eyelash catalog. Premium handcrafted cluster lashes, magnetic eyelashes, regular strip lashes, and magnetic eyeliners direct from Indonesian factory.';
+
+    const keywords = isId
+      ? 'katalog bulu mata palsu, grosir bulu mata, pabrik bulu mata indonesia, maklon bulu mata cluster, bulu mata magnet oem'
+      : 'eyelash catalog wholesale, cluster lashes manufacturer, magnetic eyelashes oem, private label false lashes, indonesian lash factory';
+
+    return {
+      lang,
+      title,
+      description,
+      canonicalUrl,
+      enUrl,
+      idUrl,
+      xDefaultUrl: enUrl,
+      keywords,
+      ogType: 'website',
+      ogImage: DEFAULT_OG_IMAGE,
+      ogLocale,
+      ogLocaleAlternate,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: title,
+        description,
+        url: canonicalUrl,
+        inLanguage: lang,
+        publisher: {
+          '@type': 'Organization',
+          name: 'SENTRA DIGIMARKET',
+          url: BASE_URL,
+        },
+      },
+    };
+  }
+
+  // 2. SERVICES OEM
+  if (routeKey === '/services/oem' || routeKey === '/oem') {
+    const enUrl = `${BASE_URL}/en/services/oem`;
+    const idUrl = `${BASE_URL}/id/services/oem`;
+    const canonicalUrl = isId ? idUrl : enUrl;
+
+    const title = isId
+      ? 'Pabrik OEM Bulu Mata Palsu Indonesia | Maklon Kustom | SENTRA DIGIMARKET'
+      : 'OEM Eyelash Manufacturer Indonesia | Custom Lash Production | SENTRA DIGIMARKET';
+
+    const description = isId
+      ? 'Layanan manufaktur OEM bulu mata palsu di Indonesia. Desain kustom, serat sintetis PBT premium, cetakan khusus, dan kontrol kualitas ketat untuk brand kosmetik.'
+      : 'Full-service OEM false eyelash manufacturing in Indonesia. Custom lash styles, premium synthetic PBT fibers, private molding, and strict quality control for beauty brands.';
+
+    const keywords = isId
+      ? 'pabrik oem bulu mata, maklon bulu mata palsu, jasa pembuatan bulu mata kustom, pabrik bulu mata indonesia oem'
+      : 'oem eyelash manufacturer, custom false eyelashes, contract lash manufacturing indonesia, oem private label eyelashes';
+
+    return {
+      lang,
+      title,
+      description,
+      canonicalUrl,
+      enUrl,
+      idUrl,
+      xDefaultUrl: enUrl,
+      keywords,
+      ogType: 'website',
+      ogImage: DEFAULT_OG_IMAGE,
+      ogLocale,
+      ogLocaleAlternate,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        name: title,
+        description,
+        url: canonicalUrl,
+        inLanguage: lang,
+        provider: {
+          '@type': 'Organization',
+          name: 'SENTRA DIGIMARKET',
+          url: BASE_URL,
+        },
+        areaServed: 'Worldwide',
+        serviceType: 'Eyelash Manufacturing',
+      },
+    };
+  }
+
+  // 3. SERVICES ODM
+  if (routeKey === '/services/odm' || routeKey === '/odm') {
+    const enUrl = `${BASE_URL}/en/services/odm`;
+    const idUrl = `${BASE_URL}/id/services/odm`;
+    const canonicalUrl = isId ? idUrl : enUrl;
+
+    const title = isId
+      ? 'Layanan ODM Bulu Mata Palsu & Desain Produk | SENTRA DIGIMARKET'
+      : 'ODM Eyelash Solutions & Product Design | SENTRA DIGIMARKET';
+
+    const description = isId
+      ? 'Solusi ODM bulu mata palsu siap jual. Konsep tren kecantikan, formulasi katalog, rekayasa kemasan, dan produksi bulu mata siap edar untuk brand Anda.'
+      : 'Turnkey ODM eyelash solutions. Trend-driven lash concepts, catalog formula development, packaging engineering, and ready-to-market false eyelashes.';
+
+    const keywords = isId
+      ? 'layanan odm bulu mata, solusi bulu mata siap jual, desain bulu mata palsu, pabrik maklon kosmetik indonesia'
+      : 'odm eyelash solutions, turnkey false eyelashes, eyelash product design, custom lash manufacturer indonesia';
+
+    return {
+      lang,
+      title,
+      description,
+      canonicalUrl,
+      enUrl,
+      idUrl,
+      xDefaultUrl: enUrl,
+      keywords,
+      ogType: 'website',
+      ogImage: DEFAULT_OG_IMAGE,
+      ogLocale,
+      ogLocaleAlternate,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        name: title,
+        description,
+        url: canonicalUrl,
+        inLanguage: lang,
+        provider: {
+          '@type': 'Organization',
+          name: 'SENTRA DIGIMARKET',
+          url: BASE_URL,
+        },
+        areaServed: 'Worldwide',
+        serviceType: 'Eyelash Manufacturing',
+      },
+    };
+  }
+
+  // 4. SERVICES PRIVATE LABEL
+  if (routeKey === '/services/private-label' || routeKey === '/private-label') {
+    const enUrl = `${BASE_URL}/en/services/private-label`;
+    const idUrl = `${BASE_URL}/id/services/private-label`;
+    const canonicalUrl = isId ? idUrl : enUrl;
+
+    const title = isId
+      ? 'Pabrik Maklon & Private Label Bulu Mata Palsu | SENTRA DIGIMARKET'
+      : 'Private Label Eyelashes Manufacturer | Custom Branding | SENTRA DIGIMARKET';
+
+    const description = isId
+      ? 'Bangun brand bulu mata Anda sendiri dengan private label di Indonesia. Kemasan kustom, foil cetak logo, barcode ritel, dan kemasan siap jual berkualitas ekspor.'
+      : 'Launch your lash brand with private label eyelash manufacturing in Indonesia. Custom packaging palettes, logo foil stamping, barcoding, and retail-ready lash lines.';
+
+    const keywords = isId
+      ? 'private label bulu mata palsu, maklon brand bulu mata sendiri, cetak logo kemasan bulu mata, pabrik kemasan bulu mata'
+      : 'private label eyelashes, custom lash packaging, private label falsies manufacturer, indonesian lash factory branding';
+
+    return {
+      lang,
+      title,
+      description,
+      canonicalUrl,
+      enUrl,
+      idUrl,
+      xDefaultUrl: enUrl,
+      keywords,
+      ogType: 'website',
+      ogImage: DEFAULT_OG_IMAGE,
+      ogLocale,
+      ogLocaleAlternate,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        name: title,
+        description,
+        url: canonicalUrl,
+        inLanguage: lang,
+        provider: {
+          '@type': 'Organization',
+          name: 'SENTRA DIGIMARKET',
+          url: BASE_URL,
+        },
+        areaServed: 'Worldwide',
+        serviceType: 'Eyelash Manufacturing',
+      },
+    };
+  }
+
+  // 5. SERVICES FLEXIBLE MOQ
+  if (routeKey === '/services/moq-production' || routeKey === '/moq-production') {
+    const enUrl = `${BASE_URL}/en/services/moq-production`;
+    const idUrl = `${BASE_URL}/id/services/moq-production`;
+    const canonicalUrl = isId ? idUrl : enUrl;
+
+    const title = isId
+      ? 'Produksi Bulu Mata MOQ Fleksibel Mulai 100 Pcs | SENTRA DIGIMARKET'
+      : 'Flexible MOQ Eyelash Production | Scalable Factory | SENTRA DIGIMARKET';
+
+    const description = isId
+      ? 'Manufaktur bulu mata palsu dengan MOQ rendah mulai 100 unit. Kapasitas produksi terukur dari batch salon kecil hingga ekspor kontainer volume tinggi.'
+      : 'Low 100 MOQ false eyelash manufacturing. Scalable production capacity from small boutique orders to commercial high-volume container exports.';
+
+    const keywords = isId
+      ? 'moq rendah bulu mata palsu, maklon bulu mata moq kecil, pabrik bulu mata 100 pcs, suplai bulu mata grosir'
+      : 'low moq eyelash manufacturer, small batch false eyelashes, flexible lash production, wholesale lash supplier indonesia';
+
+    return {
+      lang,
+      title,
+      description,
+      canonicalUrl,
+      enUrl,
+      idUrl,
+      xDefaultUrl: enUrl,
+      keywords,
+      ogType: 'website',
+      ogImage: DEFAULT_OG_IMAGE,
+      ogLocale,
+      ogLocaleAlternate,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        name: title,
+        description,
+        url: canonicalUrl,
+        inLanguage: lang,
+        provider: {
+          '@type': 'Organization',
+          name: 'SENTRA DIGIMARKET',
+          url: BASE_URL,
+        },
+        areaServed: 'Worldwide',
+        serviceType: 'Eyelash Manufacturing',
+      },
+    };
+  }
+
+  // 6. SERVICES QUALITY & DEVELOPMENT
+  if (routeKey === '/services/quality-development' || routeKey === '/quality-development') {
+    const enUrl = `${BASE_URL}/en/services/quality-development`;
+    const idUrl = `${BASE_URL}/id/services/quality-development`;
+    const canonicalUrl = isId ? idUrl : enUrl;
+
+    const title = isId
+      ? 'Kontrol Kualitas & Pengembangan Produk Bulu Mata | SENTRA DIGIMARKET'
+      : 'Quality & Product Development | Eyelash Factory Indonesia | SENTRA DIGIMARKET';
+
+    const description = isId
+      ? 'Kontrol kualitas bulu mata bertingkat dan riset pengembangan produk. Keahlian pengrajin Purbalingga, uji ketahanan lengkung, dan standar ekspor internasional.'
+      : 'Rigorous multi-stage eyelash quality control and bespoke lash development. Artisan craftsmanship, curl retention testing, and export-grade false eyelashes.';
+
+    const keywords = isId
+      ? 'kontrol kualitas bulu mata, riset produk bulu mata palsu, pengrajin bulu mata purbalingga, bulu mata standar ekspor'
+      : 'eyelash quality control, lash product development, handcrafted eyelashes purbalingga, cosmetic grade false eyelashes';
+
+    return {
+      lang,
+      title,
+      description,
+      canonicalUrl,
+      enUrl,
+      idUrl,
+      xDefaultUrl: enUrl,
+      keywords,
+      ogType: 'website',
+      ogImage: DEFAULT_OG_IMAGE,
+      ogLocale,
+      ogLocaleAlternate,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        name: title,
+        description,
+        url: canonicalUrl,
+        inLanguage: lang,
+        provider: {
+          '@type': 'Organization',
+          name: 'SENTRA DIGIMARKET',
+          url: BASE_URL,
+        },
+        areaServed: 'Worldwide',
+        serviceType: 'Eyelash Manufacturing',
+      },
+    };
+  }
+
+  // 7. TUTORIAL CLUSTER LASHES
+  if (routeKey === '/tutorials/cluster-lashes' || routeKey === '/tutorial/cluster-lashes') {
+    const enUrl = `${BASE_URL}/en/tutorials/cluster-lashes`;
+    const idUrl = `${BASE_URL}/id/tutorials/cluster-lashes`;
+    const canonicalUrl = isId ? idUrl : enUrl;
+
+    const title = isId
+      ? 'Panduan Pemasangan & Maklon Bulu Mata Cluster | SENTRA DIGIMARKET'
+      : 'Cluster Lashes Application & Sourcing Guide | SENTRA DIGIMARKET';
+
+    const description = isId
+      ? 'Panduan lengkap cara pasang, merawat, dan memproduksi bulu mata cluster DIY dari Indonesia. Teknik aplikasi mudah dan kustomisasi volume bulu mata.'
+      : 'Professional guide on applying, styling, and sourcing DIY cluster lashes from Indonesia. Step-by-step application technique and volume customization.';
+
+    const keywords = isId
+      ? 'tutorial bulu mata cluster, cara pasang cluster lashes, diy lash extension, maklon bulu mata cluster indonesia'
+      : 'cluster lashes tutorial, how to apply cluster lashes, diy lash extensions, cluster lashes wholesale indonesia';
+
+    return {
+      lang,
+      title,
+      description,
+      canonicalUrl,
+      enUrl,
+      idUrl,
+      xDefaultUrl: enUrl,
+      keywords,
+      ogType: 'article',
+      ogImage: DEFAULT_OG_IMAGE,
+      ogLocale,
+      ogLocaleAlternate,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@type': 'HowTo',
+        name: title,
+        description,
+        inLanguage: lang,
+        url: canonicalUrl,
+      },
+    };
+  }
+
+  // 8. TUTORIAL MAGNETIC LASHES
+  if (routeKey === '/tutorials/magnetic-lashes' || routeKey === '/tutorial/magnetic-lashes') {
+    const enUrl = `${BASE_URL}/en/tutorials/magnetic-lashes`;
+    const idUrl = `${BASE_URL}/id/tutorials/magnetic-lashes`;
+    const canonicalUrl = isId ? idUrl : enUrl;
+
+    const title = isId
+      ? 'Panduan Bulu Mata Magnet & Eyeliner Magnet | SENTRA DIGIMARKET'
+      : 'Magnetic Eyelashes Application & Manufacturing Guide | SENTRA DIGIMARKET';
+
+    const description = isId
+      ? 'Panduan praktis penggunaan bulu mata magnet dan eyeliner magnet tanpa lem. Ketahui teknologi mikro-magnet presisi untuk kenyamanan pemakaian seharian.'
+      : 'Comprehensive guide to magnetic eyelashes and magnetic eyeliner application. Learn how high-grade micro-magnets provide secure, glue-free all-day wear.';
+
+    const keywords = isId
+      ? 'tutorial bulu mata magnet, cara pakai eyeliner magnet, bulu mata magnet tanpa lem, grosir bulu mata magnet indonesia'
+      : 'magnetic eyelashes tutorial, how to use magnetic lashes, magnetic eyeliner instructions, oem magnetic lashes';
+
+    return {
+      lang,
+      title,
+      description,
+      canonicalUrl,
+      enUrl,
+      idUrl,
+      xDefaultUrl: enUrl,
+      keywords,
+      ogType: 'article',
+      ogImage: DEFAULT_OG_IMAGE,
+      ogLocale,
+      ogLocaleAlternate,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@type': 'HowTo',
+        name: title,
+        description,
+        inLanguage: lang,
+        url: canonicalUrl,
+      },
+    };
+  }
+
+  // 9. ABOUT US
+  if (routeKey === '/about') {
+    const enUrl = `${BASE_URL}/en/about`;
+    const idUrl = `${BASE_URL}/id/about`;
+    const canonicalUrl = isId ? idUrl : enUrl;
+
+    const title = isId
+      ? 'Tentang Kami | Produsen Bulu Mata Purbalingga Indonesia | SENTRA DIGIMARKET'
+      : 'About Us | Eyelash Manufacturer in Purbalingga Indonesia | SENTRA DIGIMARKET';
+
+    const description = isId
+      ? 'Profil Sentra Digimarket, pabrik dan mitra manufaktur bulu mata palsu terpercaya di Purbalingga, Jawa Tengah. Kerajinan tangan presisi dan standar etis.'
+      : "Learn about Sentra Digimarket, Indonesia's trusted eyelash manufacturing partner in Purbalingga. Artisan handcrafting, ethical production, and global exports.";
+
+    const keywords = isId
+      ? 'tentang sentra digimarket, pabrik bulu mata purbalingga, perusahaan bulu mata indonesia, produsen bulu mata terpercaya'
+      : 'about sentra digimarket, purbalingga eyelash factory, indonesian eyelash company, ethical false eyelash manufacturer';
+
+    return {
+      lang,
+      title,
+      description,
+      canonicalUrl,
+      enUrl,
+      idUrl,
+      xDefaultUrl: enUrl,
+      keywords,
+      ogType: 'website',
+      ogImage: DEFAULT_OG_IMAGE,
+      ogLocale,
+      ogLocaleAlternate,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@type': 'AboutPage',
+        name: title,
+        description,
+        inLanguage: lang,
+        url: canonicalUrl,
+      },
+    };
+  }
+
+  // 10. CONTACT US
+  if (routeKey === '/contact') {
+    const enUrl = `${BASE_URL}/en/contact`;
+    const idUrl = `${BASE_URL}/id/contact`;
+    const canonicalUrl = isId ? idUrl : enUrl;
+
+    const title = isId
+      ? 'Hubungi Pabrik Bulu Mata | Permintaan Sampel & Penawaran | SENTRA DIGIMARKET'
+      : 'Contact Eyelash Manufacturer | Request Samples & Quotes | SENTRA DIGIMARKET';
+
+    const description = isId
+      ? 'Hubungi Sentra Digimarket untuk konsultasi maklon bulu mata, penawaran harga OEM/ODM, sampel produk, dan layanan private label. Respon cepat dari tim pabrik.'
+      : 'Contact Sentra Digimarket for wholesale eyelash inquiries, custom OEM/ODM quotes, free samples, and private label consultations. Fast response from our factory team.';
+
+    const keywords = isId
+      ? 'kontak pabrik bulu mata, permintaan sampel bulu mata, penawaran harga maklon bulu mata, alamat pabrik purbalingga'
+      : 'contact eyelash manufacturer, request eyelash samples, oem lash quote, indonesian eyelash supplier contact';
+
+    return {
+      lang,
+      title,
+      description,
+      canonicalUrl,
+      enUrl,
+      idUrl,
+      xDefaultUrl: enUrl,
+      keywords,
+      ogType: 'website',
+      ogImage: DEFAULT_OG_IMAGE,
+      ogLocale,
+      ogLocaleAlternate,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@type': 'ContactPage',
+        name: title,
+        description,
+        inLanguage: lang,
+        url: canonicalUrl,
+      },
+    };
+  }
+
+  // 11. RESULTS / PORTFOLIO
+  if (routeKey === '/results') {
+    const enUrl = `${BASE_URL}/en/results`;
+    const idUrl = `${BASE_URL}/id/results`;
+    const canonicalUrl = isId ? idUrl : enUrl;
+
+    const title = isId
+      ? 'Galeri Hasil Produksi & Portofolio Bulu Mata | SENTRA DIGIMARKET'
+      : 'Eyelash Gallery & Production Results | SENTRA DIGIMARKET';
+
+    const description = isId
+      ? 'Lihat portofolio foto hasil produksi bulu mata palsu kami: model cluster, bulu mata magnet, dan pengerjaan tangan presisi dari pabrik kami di Indonesia.'
+      : 'View high-resolution photography of our manufactured false eyelashes, cluster styles, magnetic lashes, and precision craftsmanship produced in Indonesia.';
+
+    const keywords = isId
+      ? 'galeri bulu mata palsu, portofolio hasil produksi bulu mata, contoh bulu mata cluster, pabrik bulu mata indonesia foto'
+      : 'eyelash look results, false eyelash portfolio, lash extension references, indonesian eyelash factory gallery';
+
+    return {
+      lang,
+      title,
+      description,
+      canonicalUrl,
+      enUrl,
+      idUrl,
+      xDefaultUrl: enUrl,
+      keywords,
+      ogType: 'website',
+      ogImage: DEFAULT_OG_IMAGE,
+      ogLocale,
+      ogLocaleAlternate,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: title,
+        description,
+        inLanguage: lang,
+        url: canonicalUrl,
+      },
+    };
+  }
+
+  // 12. DEFAULT: HOMEPAGE (handles /en/, /id/, and /)
+  const enUrl = `${BASE_URL}/en/`;
+  const idUrl = `${BASE_URL}/id/`;
+  const canonicalUrl = isId ? idUrl : enUrl;
+
+  const title = isId
+    ? 'Pabrik Bulu Mata Palsu Indonesia | Maklon & OEM ODM | SENTRA DIGIMARKET'
+    : 'Eyelash Manufacturer Indonesia | SENTRA DIGIMARKET';
+
+  const description = isId
+    ? 'Produsen dan pabrik bulu mata palsu terkemuka di Indonesia. Layanan maklon, OEM, ODM, private label, MOQ fleksibel, dan kualitas ekspor untuk brand kecantikan.'
+    : 'Leading eyelash manufacturer in Indonesia. We provide OEM, ODM, and private label false eyelash manufacturing, flexible MOQ, and export-grade quality for global beauty brands.';
+
+  const keywords = isId
+    ? 'pabrik bulu mata indonesia, maklon bulu mata, oem bulu mata, odm bulu mata, private label bulu mata palsu, pabrik bulu mata purbalingga, supplier bulu mata'
+    : 'eyelash manufacturer indonesia, oem eyelashes, odm eyelashes, private label eyelashes, false eyelash factory, cluster lashes wholesale, magnetic eyelashes manufacturer, indonesian eyelash supplier';
+
+  return {
+    lang,
+    title,
+    description,
+    canonicalUrl,
+    enUrl,
+    idUrl,
+    xDefaultUrl: enUrl,
+    keywords,
+    ogType: 'website',
+    ogImage: DEFAULT_OG_IMAGE,
+    ogLocale,
+    ogLocaleAlternate,
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Organization',
+          '@id': `${BASE_URL}/#organization`,
+          name: 'SENTRA DIGIMARKET',
+          alternateName: ['Sentra Digimarket', 'Indonesian Eyelash Manufacturer', 'CV Sentra Digimarket'],
+          url: BASE_URL,
+          logo: {
+            '@type': 'ImageObject',
+            url: DEFAULT_OG_IMAGE,
+            caption: 'SENTRA DIGIMARKET Eyelash Manufacturer',
+          },
+          image: DEFAULT_OG_IMAGE,
+          description,
+          address: {
+            '@type': 'PostalAddress',
+            addressLocality: 'Purbalingga',
+            addressRegion: 'Central Java',
+            addressCountry: 'ID',
+          },
+          contactPoint: [
+            {
+              '@type': 'ContactPoint',
+              telephone: '+62 822-2611-9226',
+              contactType: 'sales',
+              availableLanguage: ['English', 'Indonesian'],
+              areaServed: 'Worldwide',
+            },
+          ],
+        },
+        {
+          '@type': 'WebSite',
+          '@id': `${BASE_URL}/#website`,
+          name: 'SENTRA DIGIMARKET',
+          url: BASE_URL,
+          description,
+          publisher: {
+            '@id': `${BASE_URL}/#organization`,
+          },
+          inLanguage: lang,
+        },
+      ],
+    },
+  };
+}
+
+function escapeHtmlAttr(str: string): string {
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+export function injectSEOIntoHtml(html: string, path: string): string {
+  const seo = getSEOForRoute(path);
+
+  let output = html;
+
+  // 1. Update <html lang="...">
+  output = output.replace(/<html(?:\s+[^>]*?)>/i, `<html lang="${seo.lang}">`);
+
+  // 2. Update <title>
+  output = output.replace(/<title>[\s\S]*?<\/title>/i, `<title>${seo.title}</title>`);
+
+  // 3. Update or Replace <meta name="description" ...>
+  if (output.includes('name="description"')) {
+    output = output.replace(
+      /<meta\s+name="description"\s+content="[\s\S]*?"\s*\/?>/i,
+      `<meta name="description" content="${escapeHtmlAttr(seo.description)}" />`
+    );
+  }
+
+  // 4. Update or Replace <meta name="keywords" ...>
+  if (output.includes('name="keywords"')) {
+    output = output.replace(
+      /<meta\s+name="keywords"\s+content="[\s\S]*?"\s*\/?>/i,
+      `<meta name="keywords" content="${escapeHtmlAttr(seo.keywords)}" />`
+    );
+  }
+
+  // 5. Update or Replace <link rel="canonical" ...>
+  if (output.includes('rel="canonical"')) {
+    output = output.replace(
+      /<link\s+rel="canonical"\s+href="[\s\S]*?"\s*\/?>/i,
+      `<link rel="canonical" href="${seo.canonicalUrl}" />`
+    );
+  } else {
+    output = output.replace('</head>', `    <link rel="canonical" href="${seo.canonicalUrl}" />\n  </head>`);
+  }
+
+  // 6. Update or Replace Hreflang Alternates
+  const hreflangBlock = `    <link rel="alternate" hreflang="en" href="${seo.enUrl}" />\n    <link rel="alternate" hreflang="id" href="${seo.idUrl}" />\n    <link rel="alternate" hreflang="x-default" href="${seo.xDefaultUrl}" />`;
+
+  if (output.includes('hreflang="en"')) {
+    output = output.replace(/<link\s+rel="alternate"\s+hreflang="en"\s+href="[\s\S]*?"\s*\/?>/i, `<link rel="alternate" hreflang="en" href="${seo.enUrl}" />`);
+    output = output.replace(/<link\s+rel="alternate"\s+hreflang="id"\s+href="[\s\S]*?"\s*\/?>/i, `<link rel="alternate" hreflang="id" href="${seo.idUrl}" />`);
+    output = output.replace(/<link\s+rel="alternate"\s+hreflang="x-default"\s+href="[\s\S]*?"\s*\/?>/i, `<link rel="alternate" hreflang="x-default" href="${seo.xDefaultUrl}" />`);
+  } else {
+    output = output.replace('</head>', `${hreflangBlock}\n  </head>`);
+  }
+
+  // 7. Update Open Graph Tags
+  const updateMeta = (propName: string, content: string) => {
+    const regex = new RegExp(`<meta\\s+property="${propName}"\\s+content="[\\s\\S]*?"\\s*\\/?>`, 'i');
+    if (regex.test(output)) {
+      output = output.replace(regex, `<meta property="${propName}" content="${escapeHtmlAttr(content)}" />`);
+    } else {
+      output = output.replace('</head>', `    <meta property="${propName}" content="${escapeHtmlAttr(content)}" />\n  </head>`);
+    }
+  };
+
+  updateMeta('og:title', seo.title);
+  updateMeta('og:description', seo.description);
+  updateMeta('og:url', seo.canonicalUrl);
+  updateMeta('og:type', seo.ogType);
+  updateMeta('og:image', seo.ogImage);
+  updateMeta('og:image:secure_url', seo.ogImage);
+  updateMeta('og:locale', seo.ogLocale);
+  updateMeta('og:locale:alternate', seo.ogLocaleAlternate);
+
+  // 8. Update Twitter Tags
+  const updateTwitter = (name: string, content: string) => {
+    const regex = new RegExp(`<meta\\s+name="${name}"\\s+content="[\\s\\S]*?"\\s*\\/?>`, 'i');
+    if (regex.test(output)) {
+      output = output.replace(regex, `<meta name="${name}" content="${escapeHtmlAttr(content)}" />`);
+    } else {
+      output = output.replace('</head>', `    <meta name="${name}" content="${escapeHtmlAttr(content)}" />\n  </head>`);
+    }
+  };
+
+  updateTwitter('twitter:title', seo.title);
+  updateTwitter('twitter:description', seo.description);
+  updateTwitter('twitter:image', seo.ogImage);
+
+  // 9. Update JSON-LD structured data
+  const jsonLdString = JSON.stringify(seo.jsonLd);
+  const jsonLdTag = `<script type="application/ld+json" id="initial-page-schema">${jsonLdString}</script>`;
+
+  if (output.includes('id="initial-page-schema"')) {
+    output = output.replace(/<script\s+type="application\/ld\+json"\s+id="initial-page-schema">[\s\S]*?<\/script>/i, jsonLdTag);
+  } else if (output.includes('id="dynamic-page-schema"')) {
+    output = output.replace(/<script\s+type="application\/ld\+json"\s+id="dynamic-page-schema">[\s\S]*?<\/script>/i, jsonLdTag);
+  } else {
+    output = output.replace('</head>', `    ${jsonLdTag}\n  </head>`);
+  }
+
+  return output;
+}
