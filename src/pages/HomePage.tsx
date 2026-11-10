@@ -462,7 +462,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               >
                 <img
                   src={CATEGORY_METADATA.regular.heroImage}
-                  alt={t('categories.regular.title')}
+                  alt={`${t('categories.regular.title')} - Wholesale False Eyelashes Manufacturer Indonesia`}
                   className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
                   loading="lazy"
                   referrerPolicy="no-referrer"
@@ -504,7 +504,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               >
                 <img
                   src={CATEGORY_METADATA.cluster.heroImage}
-                  alt={t('categories.cluster.title')}
+                  alt={`${t('categories.cluster.title')} - Cluster False Eyelashes Manufacturer Indonesia`}
                   className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
                   loading="lazy"
                   referrerPolicy="no-referrer"
@@ -558,7 +558,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               >
                 <img
                   src={CATEGORY_METADATA.magnetic.heroImage}
-                  alt={t('categories.magnetic.title')}
+                  alt={`${t('categories.magnetic.title')} - OEM Magnetic Eyelashes Sourcing Indonesia`}
                   className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
                   loading="lazy"
                   referrerPolicy="no-referrer"
@@ -612,7 +612,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               >
                 <img
                   src={CATEGORY_METADATA['eyeliner-magnetic'].heroImage}
-                  alt={t('categories.eyeliner.title')}
+                  alt={`${t('categories.eyeliner.title')} - Private Label Magnetic Lash Adhesive & Eyeliner`}
                   className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
                   loading="lazy"
                   referrerPolicy="no-referrer"

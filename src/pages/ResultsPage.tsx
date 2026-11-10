@@ -84,6 +84,10 @@ export const ResultsPage: React.FC<ResultsPageProps> = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8 overflow-x-hidden">
+      {/* Semantic H1 for SEO Heading Hierarchy */}
+      <h1 className="sr-only">
+        Eyelash Look Results &amp; Manufacturing Gallery | SENTRA DIGIMARKET
+      </h1>
       {/* 
         Results Image Gallery:
         - 2 columns on mobile

@@ -59,7 +59,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
           <div className="relative aspect-[4/3] w-full rounded-lg overflow-hidden bg-stone-100 border border-stone-200 shadow-xs">
             <img
               src={activeImage}
-              alt={`${product.name} studio close-up view`}
+              alt={`${product.name} (${product.code}) - ${product.categoryLabel} manufactured by Sentra Digimarket Indonesia`}
               className="w-full h-full object-cover object-center"
             />
           </div>
@@ -80,7 +80,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                 >
                   <img
                     src={img}
-                    alt={`Thumbnail view ${idx + 1}`}
+                    alt={`${product.name} thumbnail view ${idx + 1} - Sentra Digimarket eyelash manufacturer`}
                     className="w-full h-full object-cover"
                   />
                 </button>
@@ -181,9 +181,9 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
             <span className="text-xs uppercase tracking-widest text-stone-500 font-medium">
               {t('detail.relatedKicker')}
             </span>
-            <h3 className="font-sans text-xl sm:text-2xl text-stone-900 font-bold">
+            <h2 className="font-sans text-xl sm:text-2xl text-stone-900 font-bold">
               {t('detail.moreIn')} {product.categoryLabel}
-            </h3>
+            </h2>
           </div>
 
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">

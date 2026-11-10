@@ -22,37 +22,37 @@ export const GALLERY_IMAGES: GalleryImage[] = [
   {
     id: 'img-01',
     imageUrl: 'https://res.cloudinary.com/apexk0bo/image/upload/v1793263540/WhatsApp_Image_2026-10-29_at_15.44.44_5.jpg',
-    alt: 'Eyelash look reference 01',
+    alt: 'Indonesian handmade false eyelash application and natural volume curl styling by Sentra Digimarket',
     aspectRatioClass: 'aspect-[4/5]',
   },
   {
     id: 'img-02',
     imageUrl: 'https://res.cloudinary.com/apexk0bo/image/upload/v1793263539/WhatsApp_Image_2026-10-29_at_15.44.44.jpg',
-    alt: 'Eyelash look reference 02',
+    alt: 'Cluster eyelash extensions volume styling manufactured in Purbalingga Indonesia factory',
     aspectRatioClass: 'aspect-[4/5]',
   },
   {
     id: 'img-03',
     imageUrl: 'https://res.cloudinary.com/apexk0bo/image/upload/v1793263539/WhatsApp_Image_2026-10-29_at_15.44.44_4.jpg',
-    alt: 'Eyelash look reference 03',
+    alt: 'OEM magnetic false eyelash strip result on model with precision micro-magnets',
     aspectRatioClass: 'aspect-[4/5]',
   },
   {
     id: 'img-04',
     imageUrl: 'https://res.cloudinary.com/apexk0bo/image/upload/v1793263538/WhatsApp_Image_2026-10-29_at_15.44.44_2.jpg',
-    alt: 'Eyelash look reference 04',
+    alt: 'Private label customized 3D faux mink eyelash look with clear lightweight band',
     aspectRatioClass: 'aspect-[4/5]',
   },
   {
     id: 'img-05',
     imageUrl: 'https://res.cloudinary.com/apexk0bo/image/upload/v1793263539/WhatsApp_Image_2026-10-29_at_15.44.44_3.jpg',
-    alt: 'Eyelash look reference 05',
+    alt: 'Artisan handcrafted Korean PBT synthetic fiber false eyelash style by Indonesian manufacturer',
     aspectRatioClass: 'aspect-[4/5]',
   },
   {
     id: 'img-06',
     imageUrl: 'https://res.cloudinary.com/apexk0bo/image/upload/v1793263538/WhatsApp_Image_2026-10-29_at_15.44.44_1.jpg',
-    alt: 'Eyelash look reference 06',
+    alt: 'Bespoke salon-grade false eyelashes manufactured in Purbalingga Indonesia for international beauty brands',
     aspectRatioClass: 'aspect-[4/5]',
   },
 ];

@@ -26,7 +26,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         {!imageError ? (
           <img
             src={product.imageUrl}
-            alt={`${product.name} - ${product.categoryLabel}`}
+            alt={`${product.name} (${product.code}) - ${product.categoryLabel} by Sentra Digimarket Eyelash Manufacturer`}
             referrerPolicy="no-referrer"
             onError={() => setImageError(true)}
             className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-105"

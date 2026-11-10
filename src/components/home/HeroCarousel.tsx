@@ -27,17 +27,17 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
     {
       id: 0,
       imageSrc: 'https://res.cloudinary.com/apexk0bo/image/upload/v1793263351/WhatsApp_Image_2026-10-29_at_15.39.47.jpg',
-      altText: 'Custom false eyelash craftsmanship and manufacturing',
+      altText: 'Indonesian eyelash manufacturer handcrafted synthetic false eyelashes craftsmanship by Sentra Digimarket',
     },
     {
       id: 1,
       imageSrc: 'https://res.cloudinary.com/apexk0bo/image/upload/v1793263351/WhatsApp_Image_2026-10-29_at_15.39.48.jpg',
-      altText: 'Eyelash styles and precision production line',
+      altText: 'OEM and ODM false eyelash production line with custom lash styles in Purbalingga Indonesia factory',
     },
     {
       id: 2,
       imageSrc: 'https://res.cloudinary.com/apexk0bo/image/upload/v1793263351/WhatsApp_Image_2026-10-29_at_15.39.48_1.jpg',
-      altText: 'Artisan eyelash quality inspection and private label packaging',
+      altText: 'Artisan eyelash quality control inspection and private label false eyelash packaging for global brands',
     },
   ];
 
