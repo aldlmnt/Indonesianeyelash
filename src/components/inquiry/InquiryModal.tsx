@@ -1,8 +1,10 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { X, CheckCircle, Copy, Check, Mail, AlertTriangle } from 'lucide-react';
+import { X, Send, Copy, Check, Mail, AlertTriangle } from 'lucide-react';
 import { InquiryFormData } from '../../types';
 import { COMPANY_INFO } from '../../data/company';
 import { useLanguage } from '../../i18n/LanguageContext';
+import { WhatsAppIcon } from '../common/WhatsAppIcon';
+import { inquiryWhatsAppUrl } from '../../utils/inquiry';
 import {
   getInquiryDraft,
   updateInquiryDraft,
@@ -313,8 +315,7 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
     const refId = `CSD-${Math.floor(100000 + Math.random() * 900000)}`;
     setSubmissionId(refId);
     setSubmitted(true);
-    // On explicit successful submission, clear the draft
-    clearInquiryDraft();
+    // Keep the draft: the WhatsApp, email, and copy buttons on the next screen still need it
   };
 
   const handleConfirmDiscard = () => {
@@ -486,7 +487,7 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
           ) : submitted ? (
             <div className="space-y-5">
               <div className="flex items-start gap-3.5 p-4 bg-stone-50 border border-stone-200 rounded-md">
-                <CheckCircle className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+                <Send className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
                 <div className="space-y-1">
                   <h4 className="text-sm font-semibold text-stone-900">
                     {t('confirm.title')}
@@ -550,6 +551,16 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
                     </>
                   )}
                 </button>
+
+                <a
+                  href={inquiryWhatsAppUrl(formData, submissionId, getVolumeLabel(formData.estimatedVolume))}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="min-h-[44px] flex-1 flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold uppercase tracking-wider bg-emerald-700 text-white hover:bg-emerald-800 rounded-md transition-colors cursor-pointer text-center"
+                >
+                  <WhatsAppIcon className="w-[18px] h-[18px]" />
+                  <span>{t('confirm.chatWhatsapp')}</span>
+                </a>
 
                 <a
                   href={`mailto:${COMPANY_INFO.email}?subject=${encodeURIComponent(

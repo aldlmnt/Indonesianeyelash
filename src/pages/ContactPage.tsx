@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
-import { Mail, Phone, MapPin, Copy, Check, Send, CheckCircle } from 'lucide-react';
+import { Mail, Phone, MapPin, Copy, Check, Send } from 'lucide-react';
 import { WhatsAppIcon } from '../components/common/WhatsAppIcon';
 import { COMPANY_INFO } from '../data/company';
 import { InquiryFormData } from '../types';
 import { useLanguage } from '../i18n/LanguageContext';
 import { useScrollReveal } from '../hooks/useScrollReveal';
+import { inquiryWhatsAppUrl } from '../utils/inquiry';
 
 export const ContactPage: React.FC = () => {
   const { t } = useLanguage();
@@ -237,7 +238,7 @@ export const ContactPage: React.FC = () => {
           {submitted ? (
             <div className="space-y-5 sm:space-y-6">
               <div className="flex items-start gap-3.5 p-4 bg-stone-50 border border-stone-200 rounded-md">
-                <CheckCircle className="w-6 h-6 text-emerald-600 shrink-0 mt-0.5" />
+                <Send className="w-6 h-6 text-amber-600 shrink-0 mt-0.5" />
                 <div className="space-y-1">
                   <h3 className="font-sans text-lg font-semibold text-stone-900">
                     {t('confirm.recorded')}
@@ -302,9 +303,7 @@ export const ContactPage: React.FC = () => {
                 </button>
 
                 <a
-                  href={`https://wa.me/6287823336560?text=${encodeURIComponent(
-                    `Hello Indonesianeyelash, I have submitted an inquiry.\nRef: ${submissionId}\nName: ${formData.fullName}\nCompany: ${formData.companyName}\nProduct: ${formData.productInterest}`
-                  )}`}
+                  href={inquiryWhatsAppUrl(formData, submissionId, getVolumeLabel(formData.estimatedVolume))}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="min-h-[44px] flex-1 flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold uppercase tracking-wider bg-emerald-700 text-white hover:bg-emerald-800 rounded-md transition-colors cursor-pointer text-center"

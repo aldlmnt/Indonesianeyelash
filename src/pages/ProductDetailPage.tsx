@@ -4,6 +4,8 @@ import { PRODUCTS, getLocalizedProduct } from '../data/products';
 import { ProductCard } from '../components/catalog/ProductCard';
 import { useLanguage } from '../i18n/LanguageContext';
 import { useScrollReveal } from '../hooks/useScrollReveal';
+import { NavLink } from '../components/common/NavLink';
+import { optimizedImage } from '../utils/image';
 
 interface ProductDetailPageProps {
   productId: string;
@@ -39,13 +41,13 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-12 space-y-12 sm:space-y-16 overflow-x-hidden">
       {/* Back Link / Breadcrumb */}
       <div>
-        <button
-          onClick={onBackToCatalog}
+        <NavLink
+          page="products" onNavigate={onBackToCatalog}
           className="min-h-[44px] inline-flex items-center gap-2 text-xs font-medium text-stone-600 hover:text-stone-900 transition-colors cursor-pointer group py-1"
         >
           <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-1" />
           <span>{t('detail.back')}</span>
-        </button>
+        </NavLink>
       </div>
 
       {/* Main Product Showcase Grid */}
@@ -58,7 +60,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
           {/* Main Large Image */}
           <div className="relative aspect-[4/3] w-full rounded-lg overflow-hidden bg-stone-100 border border-stone-200 shadow-xs">
             <img
-              src={activeImage}
+              src={optimizedImage(activeImage, 1200)}
               alt={`${product.name} (${product.code}) - ${product.categoryLabel} manufactured by Sentra Digimarket Indonesia`}
               className="w-full h-full object-cover object-center"
             />
@@ -79,7 +81,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                   aria-label={`View image thumbnail ${idx + 1}`}
                 >
                   <img
-                    src={img}
+                    src={optimizedImage(img, 200)}
                     alt={`${product.name} thumbnail view ${idx + 1} - Sentra Digimarket eyelash manufacturer`}
                     className="w-full h-full object-cover"
                   />
@@ -164,12 +166,12 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
               <ArrowUpRight className="w-4 h-4" />
             </button>
 
-            <button
-              onClick={onBackToCatalog}
+            <NavLink
+              page="products" onNavigate={onBackToCatalog}
               className="w-full min-h-[44px] flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-medium text-stone-600 hover:text-stone-900 transition-colors cursor-pointer"
             >
               {t('detail.backCTA')}
-            </button>
+            </NavLink>
           </div>
         </div>
       </div>

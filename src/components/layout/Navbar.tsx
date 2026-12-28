@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { LanguageSwitcher } from '../common/LanguageSwitcher';
+import { NavLink } from '../common/NavLink';
 
 interface NavbarProps {
   currentPage: string;
@@ -76,14 +77,14 @@ export const Navbar: React.FC<NavbarProps> = ({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20 gap-4 sm:gap-8">
           {/* Zone 1: Brand Wordmark (Single text element wordmark in Poppins) */}
-          <button
-            onClick={() => handleLinkClick('home')}
+          <NavLink
+            page="home" onNavigate={handleLinkClick}
             className="text-left group cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 rounded-sm py-1"
           >
             <span className="font-sans text-xl sm:text-2xl font-bold tracking-tight text-stone-900 group-hover:text-stone-700 transition-colors whitespace-nowrap block">
               SENTRA DIGIMARKET
             </span>
-          </button>
+          </NavLink>
 
           {/* Zone 2: Clean single-line text navigation links (Desktop) */}
           <nav className="hidden lg:flex items-center gap-8 text-sm font-medium text-stone-600 font-sans">
@@ -92,9 +93,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                 currentPage === link.id ||
                 (link.id === 'products' && currentPage === 'product-detail');
               return (
-                <button
+                <NavLink
                   key={link.id}
-                  onClick={() => handleLinkClick(link.id)}
+                  page={link.id} onNavigate={handleLinkClick}
                   className={`relative py-1 whitespace-nowrap shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-stone-800 rounded font-medium ${
                     isActive
                       ? 'text-stone-900 font-semibold'
@@ -105,7 +106,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   {isActive && (
                     <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-stone-900 rounded-full" />
                   )}
-                </button>
+                </NavLink>
               );
             })}
           </nav>
@@ -154,9 +155,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                 currentPage === link.id ||
                 (link.id === 'products' && currentPage === 'product-detail');
               return (
-                <button
+                <NavLink
                   key={link.id}
-                  onClick={() => handleLinkClick(link.id)}
+                  page={link.id} onNavigate={handleLinkClick}
                   className={`min-h-[44px] text-left px-3.5 py-2.5 text-sm sm:text-base font-medium rounded-md transition-colors cursor-pointer flex items-center justify-between ${
                     isActive
                       ? 'bg-stone-200/80 text-stone-900 font-semibold'
@@ -167,7 +168,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   {isActive && (
                     <span className="w-1.5 h-1.5 rounded-full bg-stone-900" />
                   )}
-                </button>
+                </NavLink>
               );
             })}
           </nav>

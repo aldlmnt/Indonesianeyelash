@@ -27,6 +27,8 @@ import { CATEGORY_METADATA } from '../data/products';
 import { COMPANY_INFO } from '../data/company';
 import { HeroCarousel } from '../components/home/HeroCarousel';
 import { useLanguage } from '../i18n/LanguageContext';
+import { NavLink } from '../components/common/NavLink';
+import { optimizedImage } from '../utils/image';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 
 interface HomePageProps {
@@ -128,7 +130,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       title: t('home.cards.oem.title'),
       description: t('home.cards.oem.desc'),
       ctaText: t('home.cards.oem.cta'),
-      onCtaClick: () => onNavigate('services/oem'),
+      ctaPage: 'services/oem',
       image: 'https://res.cloudinary.com/apexk0bo/image/upload/v1793259214/Kedip_Magnetic_Lashes_in_Bloom.png',
       imageAlt: 'OEM false eyelash manufacturing and curl precision',
       imageCaption: 'Client-specified curl curvatures, band engineering & volume density',
@@ -141,7 +143,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       title: t('home.cards.odm.title'),
       description: t('home.cards.odm.desc'),
       ctaText: t('home.cards.odm.cta'),
-      onCtaClick: () => onNavigate('services/odm'),
+      ctaPage: 'services/odm',
       image: 'https://res.cloudinary.com/apexk0bo/image/upload/v1793345475/Gemini_Generated_Image_u4w124u4w124u4w1.jpg',
       imageAlt: 'ODM turnkey eyelash innovations and trending designs',
       imageCaption: 'Ready-to-market silhouettes & trend-setting lash designs',
@@ -154,7 +156,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       title: t('home.cards.privateLabel.title'),
       description: t('home.cards.privateLabel.desc'),
       ctaText: t('home.cards.privateLabel.cta'),
-      onCtaClick: () => onNavigate('services/private-label'),
+      ctaPage: 'services/private-label',
       image: 'https://res.cloudinary.com/apexk0bo/image/upload/v1793345477/Set_Bulu_Mata_Magnetis_Premium.png',
       imageAlt: 'Custom private label eyelash packaging and bespoke branding',
       imageCaption: 'Custom packaging palettes, logo foil stamping & barcoding',
@@ -167,7 +169,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       title: t('home.cards.moq.title'),
       description: t('home.cards.moq.desc'),
       ctaText: t('home.cards.moq.cta'),
-      onCtaClick: () => onNavigate('services/moq-production'),
+      ctaPage: 'services/moq-production',
       image: 'https://res.cloudinary.com/apexk0bo/image/upload/v1793345476/Gemini_Generated_Image_31l1x931l1x931l1.jpg',
       imageAlt: 'Flexible false eyelash production lines and low MOQ fulfillment',
       imageCaption: 'Low 100 MOQ · Scalable factory capacity · Scheduled timelines',
@@ -180,7 +182,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       title: t('home.cards.quality.title'),
       description: t('home.cards.quality.desc'),
       ctaText: t('home.cards.quality.cta'),
-      onCtaClick: () => onNavigate('services/quality-development'),
+      ctaPage: 'services/quality-development',
       image: 'https://res.cloudinary.com/apexk0bo/image/upload/v1793263351/WhatsApp_Image_2026-10-29_at_15.39.48_1.jpg',
       imageAlt: 'Skilled artisan eyelash craftsmanship and rigorous quality inspection',
       imageCaption: 'Handcrafted precision · Multi-stage QC · Custom specifications',
@@ -378,13 +380,12 @@ export const HomePage: React.FC<HomePageProps> = ({
                       {/* Desktop CTA (Bottom-aligned in left column) */}
                       {card.ctaText && (
                         <div className="pt-2 sm:pt-4 hidden lg:block">
-                          <button
-                            type="button"
-                            onClick={card.onCtaClick}
+                          <NavLink
+                            page={card.ctaPage} onNavigate={onNavigate}
                             className="min-h-[44px] inline-flex items-center justify-center px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-white bg-stone-900 hover:bg-stone-800 rounded-md transition-colors cursor-pointer shadow-xs active:bg-stone-950 text-center"
                           >
                             <span>{card.ctaText}</span>
-                          </button>
+                          </NavLink>
                         </div>
                       )}
                     </div>
@@ -393,7 +394,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     <div className="lg:col-span-6">
                       <div className="relative rounded-xl overflow-hidden border border-stone-200/80 bg-stone-100 shadow-xs w-full aspect-[16/10] sm:aspect-[16/9] lg:h-[280px] xl:h-[300px]">
                         <img
-                          src={card.image}
+                          src={optimizedImage(card.image, 1000)}
                           alt={card.imageAlt}
                           className="w-full h-full object-cover object-center"
                           loading="eager"
@@ -415,13 +416,12 @@ export const HomePage: React.FC<HomePageProps> = ({
                   {/* Mobile CTA (Appears cleanly below image on mobile) */}
                   {card.ctaText && (
                     <div className="pt-4 lg:hidden block border-t border-stone-100 mt-4">
-                      <button
-                        type="button"
-                        onClick={card.onCtaClick}
+                      <NavLink
+                        page={card.ctaPage} onNavigate={onNavigate}
                         className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-white bg-stone-900 hover:bg-stone-800 rounded-md transition-colors cursor-pointer shadow-xs active:bg-stone-950 text-center"
                       >
                         <span>{card.ctaText}</span>
-                      </button>
+                      </NavLink>
                     </div>
                   )}
                 </div>
@@ -454,20 +454,19 @@ export const HomePage: React.FC<HomePageProps> = ({
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
             {/* Category 1: Full Strip Eyelashes */}
             <div className="group bg-white border border-stone-200/90 rounded-xl overflow-hidden flex flex-col transition-all hover:shadow-md">
-              <button
-                type="button"
-                onClick={() => onNavigate('products', 'regular')}
+              <NavLink
+                page="products" extra="regular" onNavigate={onNavigate}
                 aria-label={`View ${t('categories.regular.title')} collection`}
                 className="relative aspect-[4/3] bg-stone-100 overflow-hidden block w-full text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-900 focus-visible:ring-inset"
               >
                 <img
-                  src={CATEGORY_METADATA.regular.heroImage}
+                  src={optimizedImage(CATEGORY_METADATA.regular.heroImage, 600)}
                   alt={`${t('categories.regular.title')} - Wholesale False Eyelashes Manufacturer Indonesia`}
                   className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
                   loading="lazy"
                   referrerPolicy="no-referrer"
                 />
-              </button>
+              </NavLink>
 
               <div className="p-5 sm:p-6 flex flex-col flex-grow justify-between space-y-4">
                 <div className="space-y-2">
@@ -483,44 +482,42 @@ export const HomePage: React.FC<HomePageProps> = ({
                   </p>
                 </div>
                 <div className="pt-3 border-t border-stone-100">
-                  <button
-                    onClick={() => onNavigate('products', 'regular')}
+                  <NavLink
+                    page="products" extra="regular" onNavigate={onNavigate}
                     className="min-h-[40px] inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-stone-900 hover:text-stone-700 transition-colors cursor-pointer"
                   >
                     <span>{t('categories.regular.cta')}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
+                  </NavLink>
                 </div>
               </div>
             </div>
 
             {/* Category 2: DIY Cluster Lashes (With HOW TO USE button) */}
             <div className="group bg-white border border-stone-200/90 rounded-xl overflow-hidden flex flex-col transition-all hover:shadow-md">
-              <button
-                type="button"
-                onClick={() => onNavigate('products', 'cluster')}
+              <NavLink
+                page="products" extra="cluster" onNavigate={onNavigate}
                 aria-label={`View ${t('categories.cluster.title')} collection`}
                 className="relative aspect-[4/3] bg-stone-100 overflow-hidden block w-full text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-900 focus-visible:ring-inset"
               >
                 <img
-                  src={CATEGORY_METADATA.cluster.heroImage}
+                  src={optimizedImage(CATEGORY_METADATA.cluster.heroImage, 600)}
                   alt={`${t('categories.cluster.title')} - Cluster False Eyelashes Manufacturer Indonesia`}
                   className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
                   loading="lazy"
                   referrerPolicy="no-referrer"
                 />
-              </button>
+              </NavLink>
 
               {/* HOW TO USE Button directly below thumbnail */}
               <div className="px-5 sm:px-6 pt-4 pb-0">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('tutorial', 'cluster')}
+                <NavLink
+                  page="tutorial" extra="cluster" onNavigate={onNavigate}
                   className="w-full min-h-[42px] inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-stone-900 bg-stone-100 hover:bg-stone-900 hover:text-white border border-stone-200/90 rounded-md transition-all duration-200 cursor-pointer shadow-xs active:bg-stone-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-900"
                 >
                   <Play className="w-3.5 h-3.5 fill-current" />
                   <span>{t('tutorial.howToUse')}</span>
-                </button>
+                </NavLink>
               </div>
 
               <div className="p-5 sm:p-6 flex flex-col flex-grow justify-between space-y-4">
@@ -537,44 +534,42 @@ export const HomePage: React.FC<HomePageProps> = ({
                   </p>
                 </div>
                 <div className="pt-3 border-t border-stone-100">
-                  <button
-                    onClick={() => onNavigate('products', 'cluster')}
+                  <NavLink
+                    page="products" extra="cluster" onNavigate={onNavigate}
                     className="min-h-[40px] inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-stone-900 hover:text-stone-700 transition-colors cursor-pointer"
                   >
                     <span>{t('categories.cluster.cta')}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
+                  </NavLink>
                 </div>
               </div>
             </div>
 
             {/* Category 3: Magnetic Eyelashes (With HOW TO USE button) */}
             <div className="group bg-white border border-stone-200/90 rounded-xl overflow-hidden flex flex-col transition-all hover:shadow-md">
-              <button
-                type="button"
-                onClick={() => onNavigate('products', 'magnetic')}
+              <NavLink
+                page="products" extra="magnetic" onNavigate={onNavigate}
                 aria-label={`View ${t('categories.magnetic.title')} collection`}
                 className="relative aspect-[4/3] bg-stone-100 overflow-hidden block w-full text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-900 focus-visible:ring-inset"
               >
                 <img
-                  src={CATEGORY_METADATA.magnetic.heroImage}
+                  src={optimizedImage(CATEGORY_METADATA.magnetic.heroImage, 600)}
                   alt={`${t('categories.magnetic.title')} - OEM Magnetic Eyelashes Sourcing Indonesia`}
                   className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
                   loading="lazy"
                   referrerPolicy="no-referrer"
                 />
-              </button>
+              </NavLink>
 
               {/* HOW TO USE Button directly below thumbnail */}
               <div className="px-5 sm:px-6 pt-4 pb-0">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('tutorial', 'magnetic')}
+                <NavLink
+                  page="tutorial" extra="magnetic" onNavigate={onNavigate}
                   className="w-full min-h-[42px] inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-stone-900 bg-stone-100 hover:bg-stone-900 hover:text-white border border-stone-200/90 rounded-md transition-all duration-200 cursor-pointer shadow-xs active:bg-stone-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-900"
                 >
                   <Play className="w-3.5 h-3.5 fill-current" />
                   <span>{t('tutorial.howToUse')}</span>
-                </button>
+                </NavLink>
               </div>
 
               <div className="p-5 sm:p-6 flex flex-col flex-grow justify-between space-y-4">
@@ -591,33 +586,32 @@ export const HomePage: React.FC<HomePageProps> = ({
                   </p>
                 </div>
                 <div className="pt-3 border-t border-stone-100">
-                  <button
-                    onClick={() => onNavigate('products', 'magnetic')}
+                  <NavLink
+                    page="products" extra="magnetic" onNavigate={onNavigate}
                     className="min-h-[40px] inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-stone-900 hover:text-stone-700 transition-colors cursor-pointer"
                   >
                     <span>{t('categories.magnetic.cta')}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
+                  </NavLink>
                 </div>
               </div>
             </div>
 
             {/* Category 4: Magnetic Eyeliner (No HOW TO USE button) */}
             <div className="group bg-white border border-stone-200/90 rounded-xl overflow-hidden flex flex-col transition-all hover:shadow-md">
-              <button
-                type="button"
-                onClick={() => onNavigate('products', 'eyeliner-magnetic')}
+              <NavLink
+                page="products" extra="eyeliner-magnetic" onNavigate={onNavigate}
                 aria-label={`View ${t('categories.eyeliner.title')} collection`}
                 className="relative aspect-[4/3] bg-stone-100 overflow-hidden block w-full text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-900 focus-visible:ring-inset"
               >
                 <img
-                  src={CATEGORY_METADATA['eyeliner-magnetic'].heroImage}
+                  src={optimizedImage(CATEGORY_METADATA['eyeliner-magnetic'].heroImage, 600)}
                   alt={`${t('categories.eyeliner.title')} - Private Label Magnetic Lash Adhesive & Eyeliner`}
                   className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
                   loading="lazy"
                   referrerPolicy="no-referrer"
                 />
-              </button>
+              </NavLink>
 
               <div className="p-5 sm:p-6 flex flex-col flex-grow justify-between space-y-4">
                 <div className="space-y-2">
@@ -633,13 +627,13 @@ export const HomePage: React.FC<HomePageProps> = ({
                   </p>
                 </div>
                 <div className="pt-3 border-t border-stone-100">
-                  <button
-                    onClick={() => onNavigate('products', 'eyeliner-magnetic')}
+                  <NavLink
+                    page="products" extra="eyeliner-magnetic" onNavigate={onNavigate}
                     className="min-h-[40px] inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-stone-900 hover:text-stone-700 transition-colors cursor-pointer"
                   >
                     <span>{t('categories.eyeliner.cta')}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
+                  </NavLink>
                 </div>
               </div>
             </div>
@@ -650,11 +644,11 @@ export const HomePage: React.FC<HomePageProps> = ({
 
 
       {/* =========================================================================
-          SECTION F: MINIMUM ORDER QUANTITY (MOQ) AND FREE SAMPLES
+          SECTION F: MINIMUM ORDER QUANTITY (MOQ) AND SAMPLES
           Prominent B2B Commercial Policies:
           - Card 1: MOQ: 100 Lashes
-          - Card 2: Free Product Samples Available (shipping paid by customer)
-            + Button "Request Free Samples"
+          - Card 2: Paid sample packs (shipping paid by customer)
+            + Button "Request Samples"
          ========================================================================= */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div ref={moqRevealRef} className="reveal-linear space-y-8 sm:space-y-12">
@@ -716,7 +710,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               </div>
             </div>
 
-            {/* Policy Card 2: Free Product Samples Available */}
+            {/* Policy Card 2: Product Samples Available (paid) */}
             <div className="bg-white border border-stone-200/90 rounded-2xl p-6 sm:p-8 lg:p-10 flex flex-col justify-between shadow-xs">
               <div className="space-y-4">
                 <span className="text-xs uppercase tracking-widest text-stone-500 font-semibold block">
@@ -743,7 +737,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <div className="pt-6 mt-6 border-t border-stone-100">
                 <button
                   type="button"
-                  onClick={() => onOpenInquiry('Free Product Sample Evaluation Request')}
+                  onClick={() => onOpenInquiry('Product Sample Request')}
                   className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-3 text-xs font-semibold uppercase tracking-wider text-white bg-stone-900 hover:bg-stone-800 rounded-md transition-colors cursor-pointer shadow-xs active:bg-stone-950"
                 >
                   <Gift className="w-4 h-4" />

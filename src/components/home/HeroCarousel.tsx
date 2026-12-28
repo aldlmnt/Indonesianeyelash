@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useLanguage } from '../../i18n/LanguageContext';
+import { NavLink } from '../common/NavLink';
+import { optimizedImage } from '../../utils/image';
 
 interface HeroCarouselProps {
   onNavigate: (page: string, categoryOrProductId?: string) => void;
@@ -29,7 +31,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
       imageSrc: 'https://res.cloudinary.com/apexk0bo/image/upload/v1793263351/WhatsApp_Image_2026-10-29_at_15.39.47.jpg',
       altText:
         language === 'ID'
-          ? 'Pabrik produsen bulu mata palsu Indonesia buatan tangan pengrajin Purbalingga oleh Sentra Digimarket'
+          ? 'Pabrik produsen bulu mata palsu Indonesia buatan tangan oleh Sentra Digimarket Semarang'
           : 'Indonesian eyelash manufacturer handcrafted synthetic false eyelashes craftsmanship by Sentra Digimarket',
     },
     {
@@ -37,8 +39,8 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
       imageSrc: 'https://res.cloudinary.com/apexk0bo/image/upload/v1793263351/WhatsApp_Image_2026-10-29_at_15.39.48.jpg',
       altText:
         language === 'ID'
-          ? 'Lini produksi maklon OEM dan ODM bulu mata palsu di pabrik Purbalingga Jawa Tengah'
-          : 'OEM and ODM false eyelash production line with custom lash styles in Purbalingga Indonesia factory',
+          ? 'Lini produksi maklon OEM dan ODM bulu mata palsu oleh Sentra Digimarket, Semarang, Jawa Tengah'
+          : 'OEM and ODM false eyelash production line with custom lash styles by Sentra Digimarket, Semarang Indonesia',
     },
     {
       id: 2,
@@ -114,21 +116,19 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
 
             {/* Fixed CTA Buttons */}
             <div className="pt-1 sm:pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-              <button
-                type="button"
-                onClick={() => onNavigate('products')}
+              <NavLink
+                page="products" onNavigate={onNavigate}
                 className="min-h-[44px] inline-flex items-center justify-center px-6 py-3.5 text-xs font-semibold tracking-wider uppercase text-white bg-stone-900 hover:bg-stone-800 rounded-md transition-colors cursor-pointer shadow-xs active:bg-stone-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-900 text-center"
               >
                 <span>{t('hero.cta.explore')}</span>
-              </button>
+              </NavLink>
 
-              <button
-                type="button"
-                onClick={() => onNavigate('contact')}
+              <NavLink
+                page="contact" onNavigate={onNavigate}
                 className="min-h-[44px] inline-flex items-center justify-center px-6 py-3.5 text-xs font-semibold tracking-wider uppercase text-stone-800 bg-white hover:bg-stone-50 border border-stone-200 rounded-md transition-colors cursor-pointer active:bg-stone-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 text-center"
               >
                 <span>{t('hero.cta.contact')}</span>
-              </button>
+              </NavLink>
             </div>
           </div>
 
@@ -145,7 +145,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
                     }`}
                   >
                     <img
-                      src={slide.imageSrc}
+                      src={optimizedImage(slide.imageSrc, 1000)}
                       alt={slide.altText}
                       className="w-full h-full object-cover object-center"
                       loading={index === 0 ? 'eager' : 'lazy'}

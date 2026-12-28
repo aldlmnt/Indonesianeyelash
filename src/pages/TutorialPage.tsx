@@ -70,7 +70,7 @@ export const TutorialPage: React.FC<TutorialPageProps> = ({
 
         <div className="space-y-1">
           <h1 className="font-sans text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-stone-900">
-            {t('tutorial.howToUse')}
+            {isCluster ? t('tutorial.cluster.heading') : t('tutorial.magnetic.heading')}
           </h1>
           <p className="font-sans text-lg sm:text-xl font-medium text-stone-600">
             {isCluster

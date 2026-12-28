@@ -1,6 +1,8 @@
 import React from 'react';
 import { ArrowLeft, Sliders, FlaskConical, CheckCircle2, Palette, ShieldCheck, Layers, Sparkles, Tag, Boxes } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
+import { NavLink } from '../components/common/NavLink';
+import { optimizedImage } from '../utils/image';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 
 export type ServiceType = 'oem' | 'odm' | 'private-label' | 'moq-production' | 'quality-development';
@@ -94,7 +96,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
           title: t('serviceDetail.moq.title'),
           subtitle: t('serviceDetail.moq.subtitle'),
           image: 'https://res.cloudinary.com/apexk0bo/image/upload/v1793345476/Gemini_Generated_Image_31l1x931l1x931l1.jpg',
-          imageAlt: 'Flexible Low MOQ False Eyelash Production Factory in Purbalingga Indonesia',
+          imageAlt: 'Flexible Low MOQ False Eyelash Production by Sentra Digimarket, Semarang Indonesia',
           kickerBadge: 'Scalable Production',
           explanationHeadline: t('serviceDetail.moq.headline'),
           p1: t('serviceDetail.moq.p1'),
@@ -142,14 +144,13 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
       {/* Navigation Breadcrumb / Back to Home */}
       <nav aria-label="Breadcrumb" className="pt-2">
         <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-stone-500">
-          <button
-            type="button"
-            onClick={() => onNavigate('home')}
+          <NavLink
+            page="home" onNavigate={onNavigate}
             className="min-h-[44px] inline-flex items-center gap-1.5 text-stone-600 hover:text-stone-900 transition-colors font-medium cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>{t('serviceDetail.backToHome')}</span>
-          </button>
+          </NavLink>
           <span className="text-stone-300">/</span>
           <span className="text-stone-500 font-normal">{t('serviceDetail.breadcrumb.services')}</span>
           <span className="text-stone-300">/</span>
@@ -178,7 +179,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
       <section ref={imageRevealRef} className="reveal-linear">
         <div className="relative w-full aspect-[16/9] sm:aspect-[21/9] max-h-[520px] rounded-2xl sm:rounded-3xl overflow-hidden border border-stone-200/90 bg-stone-100 shadow-sm">
           <img
-            src={service.image}
+            src={optimizedImage(service.image, 1400)}
             alt={service.imageAlt}
             className="w-full h-full object-cover object-center"
             loading="eager"
