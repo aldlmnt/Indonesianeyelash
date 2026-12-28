@@ -4,12 +4,14 @@ import { fileURLToPath } from 'url';
 import React from 'react';
 import { renderToString } from 'react-dom/server';
 
-import { ALL_24_ROUTES, injectSEOIntoHtml, normalizeRoute } from '../src/seo/routesSEO';
+import { ALL_ROUTES, injectSEOIntoHtml, normalizeRoute } from '../src/seo/routesSEO';
 import { LanguageProvider } from '../src/i18n/LanguageContext';
 import { Navbar } from '../src/components/layout/Navbar';
 import { Footer } from '../src/components/layout/Footer';
 import { HomePage } from '../src/pages/HomePage';
 import { ProductsPage } from '../src/pages/ProductsPage';
+import { ProductDetailPage } from '../src/pages/ProductDetailPage';
+import { CategoryFilterType } from '../src/types';
 import { ServiceDetailPage, ServiceType } from '../src/pages/ServiceDetailPage';
 import { TutorialPage } from '../src/pages/TutorialPage';
 import { AboutPage } from '../src/pages/AboutPage';
@@ -21,10 +23,22 @@ const __dirname = path.dirname(__filename);
 const distDir = path.resolve(__dirname, '../dist');
 
 function getPageComponent(routeKey: string): { component: React.ReactElement; pageName: string } {
+  if (routeKey.startsWith('/product/')) {
+    return {
+      component: React.createElement(ProductDetailPage, {
+        productId: routeKey.replace('/product/', ''),
+        onBackToCatalog: () => {},
+        onSelectProduct: () => {},
+        onOpenInquiry: () => {},
+      }),
+      pageName: 'product-detail',
+    };
+  }
+
   if (routeKey === '/products' || routeKey.startsWith('/products/')) {
     return {
       component: React.createElement(ProductsPage, {
-        initialCategory: 'all',
+        initialCategory: (routeKey.split('/')[2] || 'all') as CategoryFilterType,
         onSelectProduct: () => {},
         onOpenInquiry: () => {},
         onNavigateTutorial: () => {},
@@ -131,10 +145,10 @@ export function prerender() {
 
   const baseTemplate = fs.readFileSync(templatePath, 'utf-8');
 
-  console.log(`Starting build-time prerendering for ${ALL_24_ROUTES.length} routes...`);
+  console.log(`Starting build-time prerendering for ${ALL_ROUTES.length} routes...`);
 
-  // 1. Prerender all 24 bilingual routes
-  for (const route of ALL_24_ROUTES) {
+  // 1. Prerender all bilingual routes
+  for (const route of ALL_ROUTES) {
     const renderedHtmlContent = renderFullPage(route);
 
     // Replace <div id="root"></div> with prerendered content
@@ -178,7 +192,7 @@ export function prerender() {
   fs.writeFileSync(templatePath, rootHtml, 'utf-8');
   console.log('✓ Updated root dist/index.html with canonical to /en/ and initial English render');
 
-  console.log('All 24 routes successfully prerendered!');
+  console.log(`All ${ALL_ROUTES.length} routes successfully prerendered!`);
 }
 
 prerender();

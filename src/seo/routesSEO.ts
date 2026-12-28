@@ -3,6 +3,8 @@
  * Supports both build-time prerendering (SSG), Vite development server, and client-side hydration.
  */
 
+import { CATEGORY_METADATA, PRODUCTS, getLocalizedProduct } from '../data/products';
+
 export interface BilingualSEOData {
   lang: 'en' | 'id';
   title: string;
@@ -22,7 +24,7 @@ export interface BilingualSEOData {
 export const BASE_URL = 'https://www.indonesianeyelash.my.id';
 export const DEFAULT_OG_IMAGE = 'https://res.cloudinary.com/apexk0bo/image/upload/v1793346372/Kemasan_Bulu_Mata_Premium_Minimalis.png';
 
-export const ALL_24_ROUTES = [
+const STATIC_ROUTES = [
   // Homepage
   '/en/',
   '/id/',
@@ -52,7 +54,49 @@ export const ALL_24_ROUTES = [
   '/id/contact',
   '/en/results',
   '/id/results',
-] as const;
+];
+
+// Category and product pages, generated from the catalog so new products are picked up automatically
+const CATALOG_ROUTES = [
+  ...Object.keys(CATEGORY_METADATA).map((id) => `/products/${id}`),
+  ...PRODUCTS.map((p) => `/product/${p.id}`),
+].flatMap((key) => [`/en${key}`, `/id${key}`]);
+
+/** Every route that is prerendered to static HTML at build time. */
+export const ALL_ROUTES: string[] = [...STATIC_ROUTES, ...CATALOG_ROUTES];
+
+const CATEGORY_SEO: Record<string, { en: [title: string, description: string]; id: [title: string, description: string] }> = {
+  cluster: {
+    en: [
+      'Cluster Lashes Manufacturer: Private Label, MOQ 100',
+      'Private label DIY cluster lashes made in Semarang, Indonesia. Custom packaging, MOQ from 100, 2-week standard production, samples available.',
+    ],
+    id: [
+      'Pabrik Bulu Mata Cluster: Maklon Mulai MOQ 100',
+      'Maklon bulu mata cluster DIY dari produksi sendiri di Semarang. Kemasan custom, MOQ mulai 100, produksi standar 2 minggu, sampel tersedia.',
+    ],
+  },
+  magnetic: {
+    en: [
+      'Magnetic Lashes Manufacturer: Private Label, MOQ 100',
+      'Private label magnetic eyelashes made in Semarang, Indonesia. Glue-free, reusable styles, MOQ from 100, 2-week standard production.',
+    ],
+    id: [
+      'Pabrik Bulu Mata Magnetik: Maklon Mulai MOQ 100',
+      'Maklon bulu mata magnetik dari produksi sendiri di Semarang. Dipakai tanpa lem, MOQ mulai 100, produksi standar 2 minggu.',
+    ],
+  },
+  regular: {
+    en: [
+      'Strip Lashes Manufacturer: Wholesale & Private Label',
+      'Wholesale full strip eyelashes made in Semarang, Indonesia. Natural, wispy and volume styles, MOQ from 100, private label packaging.',
+    ],
+    id: [
+      'Pabrik Bulu Mata Strip: Grosir & Private Label',
+      'Grosir bulu mata strip penuh dari produksi sendiri di Semarang. Model natural, wispy, dan volume, MOQ mulai 100, kemasan private label.',
+    ],
+  },
+};
 
 export function normalizeRoute(path: string): { lang: 'en' | 'id'; routeKey: string } {
   let clean = path.replace(/[?#].*$/, '').toLowerCase();
@@ -87,17 +131,61 @@ export function getSEOForRoute(inputPath: string): BilingualSEOData {
   const ogLocale = isId ? 'id_ID' : 'en_US';
   const ogLocaleAlternate = isId ? 'en_US' : 'id_ID';
 
+  // 0. PRODUCT DETAIL
+  const product = routeKey.startsWith('/product/')
+    ? PRODUCTS.find((p) => p.id === routeKey.split('/')[2])
+    : undefined;
+  if (product) {
+    const local = getLocalizedProduct(product, isId ? 'ID' : 'ENG');
+    const enUrl = `${BASE_URL}/en/product/${product.id}`;
+    const idUrl = `${BASE_URL}/id/product/${product.id}`;
+    const canonicalUrl = isId ? idUrl : enUrl;
+    const description = isId
+      ? `Grosir ${product.name}, gaya ${local.styleProfile}, ${local.bandType}. Tersedia untuk maklon OEM dan private label, MOQ mulai 100.`
+      : `Wholesale ${product.name}: ${local.styleProfile} style, ${local.bandType}. Available for OEM and private label production, MOQ from 100.`;
+
+    return {
+      lang,
+      title: isId ? `${product.name}: Grosir & Private Label` : `${product.name}: Wholesale & Private Label`,
+      description,
+      canonicalUrl,
+      enUrl,
+      idUrl,
+      xDefaultUrl: enUrl,
+      keywords: `${product.name}, ${local.categoryLabel}, ${local.styleProfile}`,
+      ogType: 'website',
+      ogImage: product.imageUrl,
+      ogLocale,
+      ogLocaleAlternate,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@type': 'Product',
+        name: product.name,
+        image: product.imageUrl,
+        description: local.description,
+        sku: product.code,
+        mpn: product.code,
+        url: canonicalUrl,
+        brand: { '@type': 'Brand', name: 'SENTRA DIGIMARKET' },
+      },
+    };
+  }
+
   // 1. PRODUCTS CATALOG
   if (routeKey === '/products' || routeKey.startsWith('/products/')) {
-    const enUrl = `${BASE_URL}/en/products`;
-    const idUrl = `${BASE_URL}/id/products`;
+    // Categories without products (magnetic eyeliner) keep the main catalog as their canonical page
+    const category = routeKey.split('/')[2];
+    const categorySeo = CATEGORY_SEO[category];
+    const suffix = categorySeo ? `/${category}` : '';
+    const enUrl = `${BASE_URL}/en/products${suffix}`;
+    const idUrl = `${BASE_URL}/id/products${suffix}`;
     const canonicalUrl = isId ? idUrl : enUrl;
 
-    const title = isId
+    const title = categorySeo ? categorySeo[lang][0] : isId
       ? 'Katalog Grosir Bulu Mata Palsu | Cluster, Magnet & Strip | SENTRA DIGIMARKET'
-      : 'Wholesale Eyelash Catalog | Cluster, Magnetic & Regular Lashes | SENTRA DIGIMARKET';
+      : 'Wholesale Eyelash Catalog: Cluster, Magnetic, Strip';
 
-    const description = isId
+    const description = categorySeo ? categorySeo[lang][1] : isId
       ? 'Jelajahi katalog bulu mata palsu B2B kami. Bulu mata cluster buatan tangan, bulu mata magnet, strip reguler, dan eyeliner magnet langsung dari pabrik Indonesia.'
       : 'Explore our B2B false eyelash catalog. Premium handcrafted cluster lashes, magnetic eyelashes, regular strip lashes, and magnetic eyeliners direct from Indonesian factory.';
 
@@ -142,7 +230,7 @@ export function getSEOForRoute(inputPath: string): BilingualSEOData {
 
     const title = isId
       ? 'Pabrik OEM Bulu Mata Palsu Indonesia | Maklon Kustom | SENTRA DIGIMARKET'
-      : 'OEM Eyelash Manufacturer Indonesia | Custom Lash Production | SENTRA DIGIMARKET';
+      : 'OEM Eyelash Manufacturer in Indonesia';
 
     const description = isId
       ? 'Layanan manufaktur OEM bulu mata palsu di Indonesia. Desain kustom, serat sintetis PBT premium, cetakan khusus, dan kontrol kualitas ketat untuk brand kosmetik.'
@@ -240,7 +328,7 @@ export function getSEOForRoute(inputPath: string): BilingualSEOData {
 
     const title = isId
       ? 'Pabrik Maklon & Private Label Bulu Mata Palsu | SENTRA DIGIMARKET'
-      : 'Private Label Eyelashes Manufacturer | Custom Branding | SENTRA DIGIMARKET';
+      : 'Private Label Eyelashes: Custom Logo & Packaging';
 
     const description = isId
       ? 'Bangun brand bulu mata Anda sendiri dengan private label di Indonesia. Kemasan kustom, foil cetak logo, barcode ritel, dan kemasan siap jual berkualitas ekspor.'
@@ -289,7 +377,7 @@ export function getSEOForRoute(inputPath: string): BilingualSEOData {
 
     const title = isId
       ? 'Produksi Bulu Mata MOQ Fleksibel Mulai 100 Pcs | SENTRA DIGIMARKET'
-      : 'Flexible MOQ Eyelash Production | Scalable Factory | SENTRA DIGIMARKET';
+      : 'Low MOQ Eyelash Manufacturer: Start From 100';
 
     const description = isId
       ? 'Manufaktur bulu mata palsu dengan MOQ rendah mulai 100 unit. Kapasitas produksi terukur dari batch salon kecil hingga ekspor kontainer volume tinggi.'
@@ -341,12 +429,12 @@ export function getSEOForRoute(inputPath: string): BilingualSEOData {
       : 'Quality & Product Development | Eyelash Factory Indonesia | SENTRA DIGIMARKET';
 
     const description = isId
-      ? 'Kontrol kualitas bulu mata bertingkat dan riset pengembangan produk. Keahlian pengrajin Purbalingga, uji ketahanan lengkung, dan standar ekspor internasional.'
+      ? 'Kontrol kualitas bulu mata bertingkat dan riset pengembangan produk. Keahlian pengrajin berpengalaman, uji ketahanan lengkung, dan standar ekspor internasional.'
       : 'Rigorous multi-stage eyelash quality control and bespoke lash development. Artisan craftsmanship, curl retention testing, and export-grade false eyelashes.';
 
     const keywords = isId
-      ? 'kontrol kualitas bulu mata, riset produk bulu mata palsu, pengrajin bulu mata purbalingga, bulu mata standar ekspor'
-      : 'eyelash quality control, lash product development, handcrafted eyelashes purbalingga, cosmetic grade false eyelashes';
+      ? 'kontrol kualitas bulu mata, riset produk bulu mata palsu, bulu mata standar ekspor'
+      : 'eyelash quality control, lash product development, cosmetic grade false eyelashes';
 
     return {
       lang,
@@ -387,7 +475,7 @@ export function getSEOForRoute(inputPath: string): BilingualSEOData {
 
     const title = isId
       ? 'Panduan Pemasangan & Maklon Bulu Mata Cluster | SENTRA DIGIMARKET'
-      : 'Cluster Lashes Application & Sourcing Guide | SENTRA DIGIMARKET';
+      : 'How to Apply DIY Cluster Lashes: Step by Step';
 
     const description = isId
       ? 'Panduan lengkap cara pasang, merawat, dan memproduksi bulu mata cluster DIY dari Indonesia. Teknik aplikasi mudah dan kustomisasi volume bulu mata.'
@@ -429,7 +517,7 @@ export function getSEOForRoute(inputPath: string): BilingualSEOData {
 
     const title = isId
       ? 'Panduan Bulu Mata Magnet & Eyeliner Magnet | SENTRA DIGIMARKET'
-      : 'Magnetic Eyelashes Application & Manufacturing Guide | SENTRA DIGIMARKET';
+      : 'How to Apply Magnetic Lashes and Eyeliner';
 
     const description = isId
       ? 'Panduan praktis penggunaan bulu mata magnet dan eyeliner magnet tanpa lem. Ketahui teknologi mikro-magnet presisi untuk kenyamanan pemakaian seharian.'
@@ -470,16 +558,16 @@ export function getSEOForRoute(inputPath: string): BilingualSEOData {
     const canonicalUrl = isId ? idUrl : enUrl;
 
     const title = isId
-      ? 'Tentang Kami | Produsen Bulu Mata Purbalingga Indonesia | SENTRA DIGIMARKET'
-      : 'About Us | Eyelash Manufacturer in Purbalingga Indonesia | SENTRA DIGIMARKET';
+      ? 'Tentang Kami | Produsen Bulu Mata Semarang Indonesia | SENTRA DIGIMARKET'
+      : 'About Us | Eyelash Manufacturer in Semarang, Indonesia | SENTRA DIGIMARKET';
 
     const description = isId
-      ? 'Profil Sentra Digimarket, pabrik dan mitra manufaktur bulu mata palsu terpercaya di Purbalingga, Jawa Tengah. Kerajinan tangan presisi dan standar etis.'
-      : "Learn about Sentra Digimarket, Indonesia's trusted eyelash manufacturing partner in Purbalingga. Artisan handcrafting, ethical production, and global exports.";
+      ? 'Profil Sentra Digimarket, pabrik dan mitra manufaktur bulu mata palsu terpercaya di Semarang, Jawa Tengah. Kerajinan tangan presisi dan standar etis.'
+      : "Learn about Sentra Digimarket, Indonesia's trusted eyelash manufacturing partner in Semarang. Artisan handcrafting, ethical production, and global exports.";
 
     const keywords = isId
-      ? 'tentang sentra digimarket, pabrik bulu mata purbalingga, perusahaan bulu mata indonesia, produsen bulu mata terpercaya'
-      : 'about sentra digimarket, purbalingga eyelash factory, indonesian eyelash company, ethical false eyelash manufacturer';
+      ? 'tentang sentra digimarket, perusahaan bulu mata indonesia, produsen bulu mata terpercaya'
+      : 'about sentra digimarket, indonesian eyelash company, ethical false eyelash manufacturer';
 
     return {
       lang,
@@ -517,10 +605,10 @@ export function getSEOForRoute(inputPath: string): BilingualSEOData {
 
     const description = isId
       ? 'Hubungi Sentra Digimarket untuk konsultasi maklon bulu mata, penawaran harga OEM/ODM, sampel produk, dan layanan private label. Respon cepat dari tim pabrik.'
-      : 'Contact Sentra Digimarket for wholesale eyelash inquiries, custom OEM/ODM quotes, free samples, and private label consultations. Fast response from our factory team.';
+      : 'Contact Sentra Digimarket for wholesale eyelash inquiries, custom OEM/ODM quotes, product samples, and private label consultations. Fast response from our factory team.';
 
     const keywords = isId
-      ? 'kontak pabrik bulu mata, permintaan sampel bulu mata, penawaran harga maklon bulu mata, alamat pabrik purbalingga'
+      ? 'kontak pabrik bulu mata, permintaan sampel bulu mata, penawaran harga maklon bulu mata'
       : 'contact eyelash manufacturer, request eyelash samples, oem lash quote, indonesian eyelash supplier contact';
 
     return {
@@ -595,15 +683,15 @@ export function getSEOForRoute(inputPath: string): BilingualSEOData {
   const canonicalUrl = isId ? idUrl : enUrl;
 
   const title = isId
-    ? 'Pabrik Bulu Mata Palsu Indonesia | Maklon & OEM ODM | SENTRA DIGIMARKET'
-    : 'Eyelash Manufacturer Indonesia | SENTRA DIGIMARKET';
+    ? 'Pabrik Bulu Mata Palsu Indonesia: Maklon & OEM'
+    : 'Eyelash Manufacturer Indonesia: OEM & Private Label';
 
   const description = isId
     ? 'Produsen dan pabrik bulu mata palsu terkemuka di Indonesia. Layanan maklon, OEM, ODM, private label, MOQ fleksibel, dan kualitas ekspor untuk brand kecantikan.'
-    : 'Leading eyelash manufacturer in Indonesia. We provide OEM, ODM, and private label false eyelash manufacturing, flexible MOQ, and export-grade quality for global beauty brands.';
+    : 'Indonesian eyelash manufacturer for OEM, ODM and private label brands. Cluster, magnetic and strip lashes, MOQ from 100, samples available. Request a quote.';
 
   const keywords = isId
-    ? 'pabrik bulu mata indonesia, maklon bulu mata, oem bulu mata, odm bulu mata, private label bulu mata palsu, pabrik bulu mata purbalingga, supplier bulu mata'
+    ? 'pabrik bulu mata indonesia, maklon bulu mata, oem bulu mata, odm bulu mata, private label bulu mata palsu, supplier bulu mata'
     : 'eyelash manufacturer indonesia, oem eyelashes, odm eyelashes, private label eyelashes, false eyelash factory, cluster lashes wholesale, magnetic eyelashes manufacturer, indonesian eyelash supplier';
 
   return {
@@ -637,14 +725,14 @@ export function getSEOForRoute(inputPath: string): BilingualSEOData {
           description,
           address: {
             '@type': 'PostalAddress',
-            addressLocality: 'Purbalingga',
+            addressLocality: 'Semarang',
             addressRegion: 'Central Java',
             addressCountry: 'ID',
           },
           contactPoint: [
             {
               '@type': 'ContactPoint',
-              telephone: '+62 822-2611-9226',
+              telephone: '+62 878-2333-6560',
               contactType: 'sales',
               availableLanguage: ['English', 'Indonesian'],
               areaServed: 'Worldwide',

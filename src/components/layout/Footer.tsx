@@ -2,6 +2,7 @@ import React from 'react';
 import { Mail, Phone, MapPin, ArrowRight } from 'lucide-react';
 import { COMPANY_INFO } from '../../data/company';
 import { useLanguage } from '../../i18n/LanguageContext';
+import { NavLink } from '../common/NavLink';
 
 interface FooterProps {
   onNavigate: (page: string, category?: string) => void;
@@ -37,44 +38,44 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenInquiry }) => 
             </h4>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <button
-                  onClick={() => onNavigate('products', 'cluster')}
+                <NavLink
+                  page="products" extra="cluster" onNavigate={onNavigate}
                   className="hover:text-white transition-colors cursor-pointer text-left"
                 >
                   {t('categories.cluster.title')}
-                </button>
+                </NavLink>
               </li>
               <li>
-                <button
-                  onClick={() => onNavigate('products', 'magnetic')}
+                <NavLink
+                  page="products" extra="magnetic" onNavigate={onNavigate}
                   className="hover:text-white transition-colors cursor-pointer text-left"
                 >
                   {t('categories.magnetic.title')}
-                </button>
+                </NavLink>
               </li>
               <li>
-                <button
-                  onClick={() => onNavigate('products', 'regular')}
+                <NavLink
+                  page="products" extra="regular" onNavigate={onNavigate}
                   className="hover:text-white transition-colors cursor-pointer text-left"
                 >
                   {t('categories.regular.title')}
-                </button>
+                </NavLink>
               </li>
               <li>
-                <button
-                  onClick={() => onNavigate('products', 'eyeliner-magnetic')}
+                <NavLink
+                  page="products" extra="eyeliner-magnetic" onNavigate={onNavigate}
                   className="hover:text-white transition-colors cursor-pointer text-left"
                 >
                   {t('categories.eyeliner.title')}
-                </button>
+                </NavLink>
               </li>
               <li>
-                <button
-                  onClick={() => onNavigate('products', 'all')}
+                <NavLink
+                  page="products" onNavigate={onNavigate}
                   className="hover:text-white transition-colors cursor-pointer text-left text-stone-400"
                 >
                   {t('footer.viewFull')}
-                </button>
+                </NavLink>
               </li>
             </ul>
           </div>
@@ -86,44 +87,49 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenInquiry }) => 
             </h4>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <button
-                  onClick={() => onNavigate('home')}
+                <NavLink
+                  page="home" onNavigate={onNavigate}
                   className="hover:text-white transition-colors cursor-pointer"
                 >
                   {t('nav.home')}
-                </button>
+                </NavLink>
               </li>
               <li>
-                <button
-                  onClick={() => onNavigate('products')}
+                <NavLink
+                  page="products" onNavigate={onNavigate}
                   className="hover:text-white transition-colors cursor-pointer"
                 >
                   {t('nav.products')}
-                </button>
+                </NavLink>
               </li>
               <li>
-                <button
-                  onClick={() => onNavigate('results')}
+                <NavLink
+                  page="results" onNavigate={onNavigate}
                   className="hover:text-white transition-colors cursor-pointer"
                 >
                   {t('nav.results')}
-                </button>
+                </NavLink>
               </li>
               <li>
-                <button
-                  onClick={() => onNavigate('about')}
+                <NavLink
+                  page="about" onNavigate={onNavigate}
                   className="hover:text-white transition-colors cursor-pointer"
                 >
                   {t('nav.about')}
-                </button>
+                </NavLink>
               </li>
               <li>
-                <button
-                  onClick={() => onNavigate('contact')}
+                <NavLink
+                  page="contact" onNavigate={onNavigate}
                   className="hover:text-white transition-colors cursor-pointer"
                 >
                   {t('nav.contact')}
-                </button>
+                </NavLink>
+              </li>
+              <li>
+                <a href="/en/blog" className="hover:text-white transition-colors">
+                  {t('nav.blog')}
+                </a>
               </li>
             </ul>
           </div>

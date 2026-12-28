@@ -18,7 +18,6 @@ import { InquiryModal } from './components/inquiry/InquiryModal';
 import { CategoryFilterType } from './types';
 import { LanguageProvider, useLanguage } from './i18n/LanguageContext';
 import { SEOHead, SEOProps } from './components/common/SEOHead';
-import { PRODUCTS } from './data/products';
 import { getSEOForRoute } from './seo/routesSEO';
 
 function AppContent() {
@@ -338,7 +337,7 @@ function AppContent() {
     let targetPath = `${langPrefix}/`;
 
     if (currentPage === 'products') {
-      targetPath = `${langPrefix}/products`;
+      targetPath = selectedCategory === 'all' ? `${langPrefix}/products` : `${langPrefix}/products/${selectedCategory}`;
     } else if (currentPage === 'service-detail' || currentPage === 'quality-development') {
       targetPath = `${langPrefix}/services/${selectedService || 'quality-development'}`;
     } else if (currentPage === 'tutorial') {
@@ -350,42 +349,7 @@ function AppContent() {
     } else if (currentPage === 'results') {
       targetPath = `${langPrefix}/results`;
     } else if (currentPage === 'product-detail' && selectedProductId) {
-      const product = PRODUCTS.find((p) => p.id === selectedProductId);
-      if (product) {
-        const isId = language === 'ID';
-        const langCode = isId ? 'id' : 'en';
-        const baseUrl = 'https://www.indonesianeyelash.my.id';
-        const enUrl = `${baseUrl}/en/product/${product.id}`;
-        const idUrl = `${baseUrl}/id/product/${product.id}`;
-        return {
-          title: isId
-            ? `${product.name} | Pabrik Bulu Mata Palsu Indonesia | SENTRA DIGIMARKET`
-            : `${product.name} | Eyelash Manufacturer Indonesia | SENTRA DIGIMARKET`,
-          description: isId
-            ? `Grosir ${product.name} (${product.code}). ${product.categoryLabel} gaya ${product.styleProfile} dengan tipe band ${product.bandType}. Tersedia untuk produksi maklon OEM, ODM, dan Private Label di Indonesia.`
-            : `Wholesale ${product.name} (${product.code}). ${product.categoryLabel} featuring ${product.styleProfile} style and ${product.bandType} band. Available for OEM, ODM, and Private Label production in Indonesia.`,
-          canonicalUrl: isId ? idUrl : enUrl,
-          enUrl,
-          idUrl,
-          xDefaultUrl: enUrl,
-          lang: langCode,
-          ogImage: product.imageUrl,
-          jsonLd: {
-            '@context': 'https://schema.org',
-            '@type': 'Product',
-            name: product.name,
-            image: product.imageUrl,
-            description: isId ? `Bulu mata palsu ${product.name}` : product.description,
-            sku: product.code,
-            mpn: product.code,
-            inLanguage: langCode,
-            brand: {
-              '@type': 'Brand',
-              name: 'SENTRA DIGIMARKET',
-            },
-          },
-        };
-      }
+      targetPath = `${langPrefix}/product/${selectedProductId}`;
     }
 
     const data = getSEOForRoute(targetPath);
@@ -432,6 +396,7 @@ function AppContent() {
             onSelectProduct={(id) => handleNavigate('product-detail', id)}
             onOpenInquiry={handleOpenInquiry}
             onNavigateTutorial={(cat) => handleNavigate('tutorial', cat)}
+            onSelectCategory={(cat) => handleNavigate('products', cat)}
           />
         )}
 

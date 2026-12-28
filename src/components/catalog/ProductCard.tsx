@@ -3,6 +3,8 @@ import { Eye, Sparkles } from 'lucide-react';
 import { Product } from '../../types';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { getLocalizedProduct } from '../../data/products';
+import { NavLink } from '../common/NavLink';
+import { optimizedImage } from '../../utils/image';
 
 interface ProductCardProps {
   product: Product;
@@ -25,7 +27,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       <div className="relative aspect-[4/3] w-full bg-stone-100 overflow-hidden shrink-0">
         {!imageError ? (
           <img
-            src={product.imageUrl}
+            src={optimizedImage(product.imageUrl, 600)}
             alt={`${product.name} (${product.code}) - ${product.categoryLabel} by Sentra Digimarket Eyelash Manufacturer`}
             referrerPolicy="no-referrer"
             onError={() => setImageError(true)}
@@ -43,13 +45,13 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
         {/* Hover/Tap Quick Action Overlay */}
         <div className="hidden sm:flex absolute inset-0 bg-stone-900/20 opacity-0 group-hover:opacity-100 transition-opacity duration-200 items-center justify-center p-3">
-          <button
-            onClick={() => onSelect(product.id)}
+          <NavLink
+            page="product-detail" extra={product.id} onNavigate={() => onSelect(product.id)}
             className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold uppercase tracking-wider text-stone-900 bg-white/95 hover:bg-white rounded-md shadow-xs transition-transform transform translate-y-1 group-hover:translate-y-0 cursor-pointer"
           >
             <Eye className="w-3.5 h-3.5" />
             <span>{t('card.viewDetails')}</span>
-          </button>
+          </NavLink>
         </div>
       </div>
 
@@ -66,11 +68,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           </div>
 
           {/* Product Name */}
-          <h3
-            onClick={() => onSelect(product.id)}
-            className="font-sans text-sm sm:text-base font-semibold text-stone-900 leading-snug group-hover:text-stone-700 transition-colors cursor-pointer line-clamp-2"
-          >
-            {product.name}
+          <h3 className="font-sans text-sm sm:text-base font-semibold text-stone-900 leading-snug group-hover:text-stone-700 transition-colors line-clamp-2">
+            <NavLink page="product-detail" extra={product.id} onNavigate={() => onSelect(product.id)}>
+              {product.name}
+            </NavLink>
           </h3>
 
           {/* Style & Band Characteristics */}
@@ -86,12 +87,12 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
         {/* Card Actions (Mobile friendly with comfortable touch targets) */}
         <div className="pt-2 sm:pt-3 border-t border-stone-100 flex items-center justify-between gap-1.5">
-          <button
-            onClick={() => onSelect(product.id)}
+          <NavLink
+            page="product-detail" extra={product.id} onNavigate={() => onSelect(product.id)}
             className="min-h-[36px] sm:min-h-[auto] py-1 text-xs font-medium text-stone-900 hover:text-stone-700 underline underline-offset-4 transition-colors cursor-pointer"
           >
             {t('card.overview')}
-          </button>
+          </NavLink>
           {onQuickInquire && (
             <button
               onClick={() => onQuickInquire(rawProduct)}

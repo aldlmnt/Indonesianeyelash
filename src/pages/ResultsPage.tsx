@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { optimizedImage } from '../utils/image';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { GALLERY_IMAGES, GalleryImage } from '../data/results';
 
@@ -111,7 +112,7 @@ export const ResultsPage: React.FC<ResultsPageProps> = () => {
                 className="relative w-full aspect-[4/5] overflow-hidden rounded-md sm:rounded-lg"
               >
                 <img
-                  src={item.imageUrl}
+                  src={optimizedImage(item.imageUrl, 800)}
                   alt={item.alt}
                   className="w-full h-full object-cover object-center transition-transform duration-200 ease-linear group-hover:scale-[1.03]"
                   loading={index < 4 ? 'eager' : 'lazy'}
@@ -180,7 +181,7 @@ export const ResultsPage: React.FC<ResultsPageProps> = () => {
             onClick={(e) => e.stopPropagation()}
           >
             <img
-              src={activeImage.imageUrl}
+              src={optimizedImage(activeImage.imageUrl, 1600)}
               alt={activeImage.alt}
               className="max-h-[90vh] max-w-[90vw] w-auto h-auto object-contain rounded-sm sm:rounded-md shadow-2xl transition-opacity duration-150 ease-linear"
             />

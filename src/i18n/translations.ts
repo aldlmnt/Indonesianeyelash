@@ -8,6 +8,7 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     'nav.products': 'Products',
     'nav.results': 'Results',
     'nav.contact': 'Contact Us',
+    'nav.blog': 'Blog',
     'nav.inquire': 'Get in Touch',
     'nav.subheading': 'Eyelash Product Catalog',
     'nav.close': 'Close navigation menu',
@@ -16,13 +17,13 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
 
     // Hero Section (Section A)
     'hero.kicker': 'SENTRA DIGIMARKET',
-    'hero.title': 'Your Strategic Partner in Beauty Manufacturing',
+    'hero.title': 'Eyelash Manufacturer in Indonesia for OEM & Private Label Brands',
     'hero.subtitle': 'From product development to private label solutions, we help beauty brands create and source quality eyelash products for their markets.',
     'hero.cta.explore': 'EXPLORE OUR PRODUCTS',
     'hero.cta.contact': 'CONTACT US',
     'hero.trust.lines': '4 Core Product Categories',
     'hero.trust.format': 'OEM / ODM / Private Label',
-    'hero.trust.samples': 'Free Samples Available',
+    'hero.trust.samples': 'Samples Available',
     'hero.image.captionTitle': 'Sentra Digimarket Manufacturing',
     'hero.image.captionDesc': 'Precision false eyelash production & OEM solutions',
 
@@ -41,7 +42,7 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     'hero.slide1.captionDesc': 'Tailored OEM and Private Label production for beauty brands',
     'hero.slide1.badge1': 'OEM & ODM Expert',
     'hero.slide1.badge2': 'MOQ 100 Lashes',
-    'hero.slide1.badge3': 'Free Evaluation Samples',
+    'hero.slide1.badge3': 'Evaluation Samples',
 
     // Carousel Slide 2: Four Core Product Categories
     'hero.slide2.kicker': 'Four Diverse Product Categories',
@@ -65,7 +66,7 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     'hero.slide3.captionDesc': 'From custom lash design to retail-ready packaging',
     'hero.slide3.badge1': 'Low MOQ 100 Units',
     'hero.slide3.badge2': 'Factory-Direct Pricing',
-    'hero.slide3.badge3': 'Free Samples Available',
+    'hero.slide3.badge3': 'Samples Available',
 
     // Section B: About Sentra Digimarket
     'home.about.kicker': 'About Sentra Digimarket',
@@ -106,13 +107,13 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     'home.part2.p1': 'Based in Semarang, Central Java, Indonesia, Sentra Digimarket operates as a trusted partner in beauty product manufacturing, specializing in false eyelashes and private label beauty solutions.',
     'home.part2.p2': 'We work closely with brand owners, distributors, beauty studios, and cosmetic entrepreneurs to provide reliable manufacturing support, private labeling, and seamless product sourcing.',
     'home.part2.p3': 'Our operations prioritize quality, reliability, and long-term business collaboration. We understand that your brand identity and product integrity are critical to your success.',
-    'home.part2.p4': "Therefore, we are committed to protecting our clients' intellectual property and commercial interests through strict confidentiality and professional business ethics.",
+    'home.part2.p4': "Therefore, we are committed to protecting our clients' designs and intellectual property through strict confidentiality and professional business ethics.",
     'home.part2.closing': 'Your brand stays yours. We provide the expertise and solutions to help it grow.',
 
     'home.part2.val1.title': 'Client Confidentiality',
     'home.part2.val1.desc': 'Your product concepts, designs, and business information remain fully confidential.',
     'home.part2.val2.title': 'Brand Ownership Protection',
-    'home.part2.val2.desc': 'We manufacture under your brand. We do not compete with our clients.',
+    'home.part2.val2.desc': 'Your designs stay yours. We never sell them under another brand.',
     'home.part2.val3.title': 'Dedicated B2B Partnership',
     'home.part2.val3.desc': 'Focused on long-term relationships, reliable communication, and consistent supply.',
     'home.part2.val4.title': 'Competitive Pricing',
@@ -203,9 +204,9 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     'why.pricing.title': 'Factory-Direct Pricing',
     'why.pricing.desc': 'Competitive wholesale pricing directly from the manufacturing source, eliminating intermediary markups to maximize your profit margins.',
 
-    // Section F: Minimum Order Quantity (MOQ) and Free Samples
+    // Section F: Minimum Order Quantity (MOQ) and Samples
     'commercial.kicker': 'Commercial Policies',
-    'commercial.title': 'MOQ & Free Samples',
+    'commercial.title': 'MOQ & Samples',
     'commercial.subtitle': 'Transparent and founder-friendly policies designed to minimize risk and accelerate brand growth.',
     'commercial.moq.badge': 'Low Barrier to Entry',
     'commercial.moq.heading': 'MOQ: 100 Lashes',
@@ -214,10 +215,10 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     'commercial.moq.p2': 'Flexible mix-and-match styles within batches',
     'commercial.moq.p3': 'Scalable volume discounts on bulk reorders',
     'commercial.samples.badge': 'Quality Verification',
-    'commercial.samples.heading': 'Free Product Samples Available',
-    'commercial.samples.desc': 'We believe in the superior quality of our craftsmanship. Product samples are provided 100% free of charge for commercial evaluation so you can examine fiber softness, band flexibility, and curl retention firsthand.',
-    'commercial.samples.terms': 'Samples are provided free of charge · Shipping costs covered by customer',
-    'commercial.samples.cta': 'Request Free Samples',
+    'commercial.samples.heading': 'Product Samples Available',
+    'commercial.samples.desc': 'We believe in the superior quality of our craftsmanship. Product samples are available for commercial evaluation so you can examine fiber softness, band flexibility, and curl retention firsthand.',
+    'commercial.samples.terms': 'Sample packs: IDR 100,000 for all cluster styles, IDR 100,000 for all magnetic styles with 1 magnetic eyeliner · Shipping costs covered by customer · Sample fees are not deducted from your first order',
+    'commercial.samples.cta': 'Request Samples',
 
     // Section: Frequently Asked Questions (FAQ)
     'faq.kicker': 'Got Questions?',
@@ -241,8 +242,16 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
 
     // Products Page
     'catalog.kicker': 'Catalog Overview · Unbranded Eyelashes',
-    'catalog.title': 'Explore Our Collection',
+    'catalog.title': 'Wholesale Eyelash Catalog',
     'catalog.subtitle': 'Review our complete collection of unbranded eyelash references across cluster, magnetic, and traditional strip categories. All product codes are standard catalog identifiers ready for client brand integration.',
+    'catalog.cluster.title': 'Private Label DIY Cluster Lashes',
+    'catalog.cluster.subtitle': 'Pre-cut DIY cluster lashes made in our own production in Semarang, Indonesia, ready for your brand and packaging. MOQ starts at 100, with a standard production time of 2 weeks.',
+    'catalog.magnetic.title': 'Private Label Magnetic Lashes',
+    'catalog.magnetic.subtitle': 'Magnetic eyelashes with micro-magnets along a flexible band, for glue-free and reusable wear. Made to order for your brand from an MOQ of 100, with a standard production time of 2 weeks.',
+    'catalog.regular.title': 'Wholesale Full Strip Lashes',
+    'catalog.regular.subtitle': 'Full strip eyelashes in natural, wispy, and volume styles on lightweight bands. Made to order for your brand from an MOQ of 100, with a standard production time of 2 weeks.',
+    'catalog.eyeliner-magnetic.title': 'Magnetic Eyeliner',
+    'catalog.eyeliner-magnetic.subtitle': 'Magnetic eyeliner that holds magnetic lashes without lash glue. Contact us for available options.',
     'catalog.tabs.all': 'All Products',
     'catalog.tabs.cluster': 'Cluster Lashes',
     'catalog.tabs.magnetic': 'Magnetic Lashes',
@@ -286,16 +295,16 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     // About Page
     'about.kicker': 'Company Overview · Sentra Digimarket',
     'about.title': 'About Sentra Digimarket',
-    'about.subtitle': 'Sentra Digimarket is a beauty product development and supply partner providing OEM, ODM, and Private Label solutions for cosmetics brands, wholesalers, and retail beauty distributors.',
+    'about.subtitle': 'Sentra Digimarket is an eyelash manufacturer in Semarang, Indonesia, providing OEM, ODM, and Private Label production for cosmetics brands, wholesalers, and retail beauty distributors.',
     'about.intro.num': '01. Company Introduction',
-    'about.intro.title': 'Facilitating Eyelash Manufacturing for Beauty Brands',
+    'about.intro.title': 'In-House Eyelash Manufacturing for Beauty Brands',
     'about.intro.p1': 'As beauty markets evolve toward individualized lashes and user-friendly magnetic systems, brands require flexible supply lines that do not lock them into rigid proprietary packaging.',
-    'about.intro.p2': 'Sentra Digimarket curates an extensive catalog of verified eyelash references—ready for brand owners to evaluate, customize, and brand under their own distinctive cosmetic labels.',
+    'about.intro.p2': 'Sentra Digimarket produces its own catalog of eyelash styles, ready for brand owners to evaluate, customize, and sell under their own labels.',
     'about.bg.num': '02. Company Background & Structure',
     'about.bg.title': 'Commercial Profile & Operational Scope',
-    'about.bg.p1': 'Located in Semarang, Indonesia with distribution capabilities targeted at domestic and regional beauty partners, Sentra Digimarket serves as a dedicated manufacturing and supply bridge between quality production lines and commercial buyers.',
+    'about.bg.p1': 'Located in Semarang, Indonesia, Sentra Digimarket manufactures its eyelashes in-house and supplies beauty brands, wholesalers, and distributors directly.',
     'about.bg.boxTitle': 'Official Corporate Registry & Historical Record',
-    'about.bg.boxDesc': 'CV Sentra Digimarket operates from Semarang, Indonesia, supporting partners with transparent communication, curated product lines, and consistent eyelash supply.',
+    'about.bg.boxDesc': 'CV Sentra Digimarket operates from Semarang, Indonesia, supporting partners with transparent communication, in-house production, and consistent eyelash supply.',
     'about.focus.num': '03. Core Business Focus',
     'about.focus.title': 'Where We Create Value for Clients',
     'about.focus.point1.title': 'OEM & ODM Manufacturing',
@@ -313,7 +322,7 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     'about.values.point3.title': 'Reliable Collaboration',
     'about.values.point3.desc': 'Building long-term supply relationships with international and domestic beauty businesses.',
     'about.cta.title': "Let's Work Together",
-    'about.cta.desc': 'Discuss your market requirements, request free product sample packs, or ask questions regarding catalog availability.',
+    'about.cta.desc': 'Discuss your market requirements, order product samples, or ask questions regarding catalog availability.',
     'about.cta.button': 'Get in Touch',
 
     // Contact Page
@@ -372,20 +381,20 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     'form.err.message': 'Please provide details about your inquiry (min 10 characters)',
 
     // Form Confirmation
-    'confirm.title': 'Inquiry Summary Generated',
-    'confirm.recorded': 'Inquiry Form Recorded',
-    'confirm.thankYou': 'Thank you, {name}. Your inquiry for {company} has been formatted and logged.',
+    'confirm.title': 'One More Step: Send Your Inquiry',
+    'confirm.recorded': 'One More Step: Send Your Inquiry',
+    'confirm.thankYou': 'Thank you, {name}. The inquiry for {company} is ready, but it has not been sent yet.',
     'confirm.refCode': 'Reference Code:',
     'confirm.productFocus': 'Product Focus:',
     'confirm.inquiryType': 'Inquiry Type:',
     'confirm.estVolume': 'Estimated Volume:',
     'confirm.contactEmail': 'Contact Email:',
-    'confirm.noticeTitle': 'Inquiry Processed Successfully:',
-    'confirm.noticeDesc': 'Your inquiry summary is ready. You can copy the summary, open an email directly, or chat with our team on WhatsApp.',
+    'confirm.noticeTitle': 'Your inquiry has not been sent yet',
+    'confirm.noticeDesc': 'Send it to our team with the WhatsApp or email button below. Your details are already filled in.',
     'confirm.copy': 'Copy Inquiry Summary',
     'confirm.copied': 'Copied to Clipboard',
-    'confirm.openEmail': 'Send via Email Client',
-    'confirm.chatWhatsapp': 'Chat on WhatsApp',
+    'confirm.openEmail': 'Send via Email',
+    'confirm.chatWhatsapp': 'Send via WhatsApp',
     'confirm.another': 'Close or Submit Another Inquiry',
 
     // Modal
@@ -425,6 +434,8 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
 
     // Tutorial Pages
     'tutorial.howToUse': 'HOW TO USE',
+    'tutorial.cluster.heading': 'How to Apply DIY Cluster Lashes',
+    'tutorial.magnetic.heading': 'How to Apply Magnetic Lashes',
     'tutorial.cluster.subtitle': 'Cluster Lashes',
     'tutorial.magnetic.subtitle': 'Magnetic Lashes',
     'tutorial.guideTitle': 'STEP-BY-STEP GUIDE',
@@ -493,12 +504,12 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     'serviceDetail.cta.button': 'DISCUSS YOUR PROJECT',
 
     // OEM
-    'serviceDetail.oem.title': 'OEM Manufacturing',
+    'serviceDetail.oem.title': 'OEM Eyelash Manufacturing',
     'serviceDetail.oem.subtitle': 'Manufacturing based on your product specifications, requirements, and brand standards.',
     'serviceDetail.oem.headline': 'Custom Contract False Eyelash Manufacturing',
     'serviceDetail.oem.p1': 'At Sentra Digimarket, our OEM manufacturing solutions enable beauty brands, wholesalers, and professional cosmetic studios to produce false eyelashes tailored strictly to their technical specifications. We handle everything from raw fiber curation to custom curvature setting.',
     'serviceDetail.oem.p2': 'Whether you require precise curl profiles (J, B, C, CC, D, L, M), specified lash lengths from 6mm to 25mm, or specialized band constructions including soft cotton bands, invisible clear bands, or micro-magnetic strips, our craftsmen engineer every detail with exact precision.',
-    'serviceDetail.oem.p3': 'Every production batch undergoes multi-point inspection to ensure curl retention, band flexibility, and uniform fiber alignment. We respect complete client confidentiality, protecting your proprietary specifications and commercial exclusivity.',
+    'serviceDetail.oem.p3': 'Every production batch undergoes multi-point inspection to ensure curl retention, band flexibility, and uniform fiber alignment. We respect complete client confidentiality, and your designs and specifications remain yours.',
     'serviceDetail.oem.focus1.title': 'Specification Compliance',
     'serviceDetail.oem.focus1.desc': 'Exact reproduction of client-provided curl curvature, length distributions, and density mapping.',
     'serviceDetail.oem.focus2.title': 'Premium Fiber Materials',
@@ -547,17 +558,17 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     'serviceDetail.privateLabel.cta.text': 'Elevate your product presentation with tailored private label packaging and custom branding.',
 
     // Flexible MOQ & Production
-    'serviceDetail.moq.title': 'Flexible MOQ & Production',
+    'serviceDetail.moq.title': 'Low MOQ Eyelash Production',
     'serviceDetail.moq.subtitle': 'Flexible order quantities and production planning to support your business needs.',
     'serviceDetail.moq.headline': 'Agile Batch Fulfillment & Scalable Production Planning',
     'serviceDetail.moq.p1': 'We believe that minimum order quantity should never be a roadblock to building a successful beauty brand. Sentra Digimarket offers flexible production tiers starting from just 100 units, making premium false eyelash manufacturing accessible to startups, studios, and expanding brands alike.',
     'serviceDetail.moq.p2': 'Our agile production setup allows clients to pilot new styles, test market reception, and expand inventory without burdensome upfront capital commitments. As your demand accelerates, our facility scales seamlessly to handle recurring wholesale volumes.',
-    'serviceDetail.moq.p3': 'With structured production pipelines, transparent lead times, and comprehensive export logistics support from Central Java to global destinations, we ensure dependable delivery schedules that keep your supply chain running smoothly.',
+    'serviceDetail.moq.p3': 'With structured production pipelines, a standard production time of 2 weeks, and comprehensive export logistics support from Central Java to global destinations, we ensure dependable delivery schedules that keep your supply chain running smoothly.',
     'serviceDetail.moq.focus1.title': 'Low 100 MOQ Threshold',
     'serviceDetail.moq.focus1.desc': 'Accessible minimum order starting point to validate new lash concepts and preserve working capital.',
     'serviceDetail.moq.focus2.title': 'Scalable Capacity',
     'serviceDetail.moq.focus2.desc': 'Seamless ramp-up from initial pilot runs to multi-thousand unit recurring wholesale production.',
-    'serviceDetail.moq.focus3.title': 'Transparent Lead Times',
+    'serviceDetail.moq.focus3.title': '2-Week Standard Production',
     'serviceDetail.moq.focus3.desc': 'Predictable production scheduling with proactive status updates from fiber curling to dispatch.',
     'serviceDetail.moq.focus4.title': 'Global Freight Coordination',
     'serviceDetail.moq.focus4.desc': 'Assistance with international shipping, customs documentation, and scheduled logistics.',
@@ -571,6 +582,7 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     'nav.products': 'Produk',
     'nav.results': 'Hasil',
     'nav.contact': 'Hubungi Kami',
+    'nav.blog': 'Blog (English)',
     'nav.inquire': 'Hubungi Kami',
     'nav.subheading': 'Katalog Produk Bulu Mata',
     'nav.close': 'Tutup menu navigasi',
@@ -579,13 +591,13 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
 
     // Hero Section (Section A)
     'hero.kicker': 'SENTRA DIGIMARKET',
-    'hero.title': 'Mitra Strategis Anda dalam Manufaktur Kecantikan',
+    'hero.title': 'Pabrik Bulu Mata Palsu untuk Maklon dan Private Label',
     'hero.subtitle': 'Dari pengembangan produk hingga solusi private label, kami membantu brand kecantikan menciptakan dan memasok produk bulu mata berkualitas untuk pasar mereka.',
     'hero.cta.explore': 'JELAJAHI PRODUK KAMI',
     'hero.cta.contact': 'HUBUNGI KAMI',
     'hero.trust.lines': '4 Kategori Produk Utama',
     'hero.trust.format': 'OEM / ODM / Private Label',
-    'hero.trust.samples': 'Tersedia Sampel Gratis',
+    'hero.trust.samples': 'Tersedia Sampel',
     'hero.image.captionTitle': 'Manufaktur Sentra Digimarket',
     'hero.image.captionDesc': 'Produksi bulu mata palsu presisi & solusi OEM',
 
@@ -604,7 +616,7 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     'hero.slide1.captionDesc': 'Produksi OEM dan Private Label untuk brand kecantikan',
     'hero.slide1.badge1': 'Spesialis OEM & ODM',
     'hero.slide1.badge2': 'MOQ 100 Bulu Mata',
-    'hero.slide1.badge3': 'Sampel Evaluasi Gratis',
+    'hero.slide1.badge3': 'Sampel Evaluasi',
 
     // Carousel Slide 2: Four Core Product Categories
     'hero.slide2.kicker': 'Empat Kategori Produk Lengkap',
@@ -628,7 +640,7 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     'hero.slide3.captionDesc': 'Dari desain bulu mata kustom hingga kemasan siap jual',
     'hero.slide3.badge1': 'MOQ Rendah 100 Unit',
     'hero.slide3.badge2': 'Harga Langsung dari Pabrik',
-    'hero.slide3.badge3': 'Tersedia Sampel Gratis',
+    'hero.slide3.badge3': 'Tersedia Sampel',
 
     // Section B: About Sentra Digimarket
     'home.about.kicker': 'Tentang Sentra Digimarket',
@@ -669,13 +681,13 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     'home.part2.p1': 'Berbasis di Semarang, Jawa Tengah, Indonesia, Sentra Digimarket beroperasi sebagai mitra terpercaya dalam manufaktur produk kecantikan, dengan spesialisasi pada bulu mata palsu dan solusi kecantikan private label.',
     'home.part2.p2': 'Kami bekerja erat dengan pemilik brand, distributor, studio kecantikan, dan pengusaha kosmetik untuk menyediakan dukungan manufaktur yang andal, pelabelan privat, dan pengadaan produk yang lancar.',
     'home.part2.p3': 'Operasional kami memprioritaskan kualitas, keandalan, dan kolaborasi bisnis jangka panjang. Kami memahami bahwa identitas brand dan integritas produk Anda sangat penting bagi kesuksesan Anda.',
-    'home.part2.p4': 'Oleh karena itu, kami berkomitmen untuk melindungi kekayaan intelektual dan kepentingan komersial klien kami melalui kerahasiaan ketat dan etika bisnis profesional.',
+    'home.part2.p4': 'Oleh karena itu, kami berkomitmen untuk melindungi desain dan kekayaan intelektual klien kami melalui kerahasiaan ketat dan etika bisnis profesional.',
     'home.part2.closing': 'Brand Anda tetap milik Anda. Kami menyediakan keahlian dan solusi untuk membantunya bertumbuh.',
 
     'home.part2.val1.title': 'Kerahasiaan Klien',
     'home.part2.val1.desc': 'Konsep produk, desain, dan informasi bisnis Anda tetap terjaga kerahasiaannya sepenuhnya.',
     'home.part2.val2.title': 'Perlindungan Kepemilikan Brand',
-    'home.part2.val2.desc': 'Kami memproduksi di bawah brand Anda. Kami tidak bersaing dengan klien kami.',
+    'home.part2.val2.desc': 'Desain Anda tetap milik Anda. Kami tidak pernah menjualnya dengan merek lain.',
     'home.part2.val3.title': 'Kemitraan B2B yang Berdedikasi',
     'home.part2.val3.desc': 'Fokus pada hubungan jangka panjang, komunikasi yang andal, dan pasokan yang konsisten.',
     'home.part2.val4.title': 'Harga Kompetitif',
@@ -766,9 +778,9 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     'why.pricing.title': 'Harga Langsung dari Pabrik',
     'why.pricing.desc': 'Harga grosir yang sangat kompetitif langsung dari sumber manufaktur, meniadakan biaya perantara untuk memaksimalkan margin keuntungan Anda.',
 
-    // Section F: Minimum Order Quantity (MOQ) and Free Samples
+    // Section F: Minimum Order Quantity (MOQ) and Samples
     'commercial.kicker': 'Kebijakan Komersial',
-    'commercial.title': 'MOQ & Sampel Gratis',
+    'commercial.title': 'MOQ & Sampel',
     'commercial.subtitle': 'Kebijakan bisnis transparan dan ramah brand yang dirancang untuk meminimalkan risiko dan mempercepat pertumbuhan bisnis Anda.',
     'commercial.moq.badge': 'Hambatan Awal Rendah',
     'commercial.moq.heading': 'MOQ: 100 Bulu Mata',
@@ -777,10 +789,10 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     'commercial.moq.p2': 'Fleksibilitas kombinasi berbagai model dalam batch',
     'commercial.moq.p3': 'Diskon volume bertingkat untuk pesanan grosir berulang',
     'commercial.samples.badge': 'Verifikasi Kualitas',
-    'commercial.samples.heading': 'Tersedia Sampel Produk Gratis',
-    'commercial.samples.desc': 'Kami yakin dengan keunggulan kualitas pengerjaan kami. Sampel produk disediakan 100% gratis untuk evaluasi komersial agar Anda dapat memeriksa kelembutan serat, kelenturan pita, dan ketahanan kelengkungan secara langsung.',
-    'commercial.samples.terms': 'Sampel disediakan gratis · Biaya pengiriman ditanggung oleh pemesan',
-    'commercial.samples.cta': 'Minta Sampel Gratis',
+    'commercial.samples.heading': 'Tersedia Sampel Produk',
+    'commercial.samples.desc': 'Kami yakin dengan keunggulan kualitas pengerjaan kami. Sampel produk tersedia untuk evaluasi komersial agar Anda dapat memeriksa kelembutan serat, kelenturan pita, dan ketahanan kelengkungan secara langsung.',
+    'commercial.samples.terms': 'Paket sampel: Rp100.000 berisi semua varian cluster, Rp100.000 berisi semua varian magnetic dan 1 eyeliner magnetic · Biaya pengiriman ditanggung oleh pemesan · Biaya sampel tidak dipotong dari pesanan pertama',
+    'commercial.samples.cta': 'Minta Sampel',
 
     // Section: Frequently Asked Questions (FAQ)
     'faq.kicker': 'Pertanyaan Umum',
@@ -804,8 +816,16 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
 
     // Products Page
     'catalog.kicker': 'Tinjauan Katalog · Koleksi Bulu Mata Tanpa Merek',
-    'catalog.title': 'Jelajahi Koleksi Kami',
+    'catalog.title': 'Katalog Grosir Bulu Mata Palsu',
     'catalog.subtitle': 'Tinjau koleksi lengkap referensi bulu mata tanpa merek kami pada kategori klaster, magnetik, dan strip tradisional. Semua kode produk adalah pengenal katalog standar yang siap diintegrasikan ke merek klien.',
+    'catalog.cluster.title': 'Bulu Mata Cluster DIY untuk Private Label',
+    'catalog.cluster.subtitle': 'Bulu mata cluster DIY pre-cut dari produksi kami sendiri di Semarang, siap memakai merek dan kemasan Anda. MOQ mulai 100 dengan waktu produksi standar 2 minggu.',
+    'catalog.magnetic.title': 'Bulu Mata Magnetik untuk Private Label',
+    'catalog.magnetic.subtitle': 'Bulu mata dengan mikro-magnet di sepanjang pita lentur, dipakai tanpa lem dan bisa digunakan berulang. MOQ mulai 100 dengan waktu produksi standar 2 minggu.',
+    'catalog.regular.title': 'Grosir Bulu Mata Strip Penuh',
+    'catalog.regular.subtitle': 'Bulu mata strip penuh model natural, wispy, dan volume dengan pita ringan. MOQ mulai 100 dengan waktu produksi standar 2 minggu.',
+    'catalog.eyeliner-magnetic.title': 'Eyeliner Magnetik',
+    'catalog.eyeliner-magnetic.subtitle': 'Eyeliner magnetik untuk memasang bulu mata magnetik tanpa lem. Hubungi kami untuk pilihan yang tersedia.',
     'catalog.tabs.all': 'Semua Produk',
     'catalog.tabs.cluster': 'Bulu Mata Klaster',
     'catalog.tabs.magnetic': 'Bulu Mata Magnetik',
@@ -849,16 +869,16 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     // About Page
     'about.kicker': 'Profil Perusahaan · Sentra Digimarket',
     'about.title': 'Tentang Sentra Digimarket',
-    'about.subtitle': 'Sentra Digimarket adalah mitra manufaktur kecantikan strategis yang menyediakan solusi OEM, ODM, dan Private Label untuk brand kosmetik, pedagang grosir, dan distributor ritel kecantikan.',
+    'about.subtitle': 'Sentra Digimarket adalah produsen bulu mata di Semarang yang menyediakan produksi OEM, ODM, dan Private Label untuk brand kosmetik, pedagang grosir, dan distributor ritel kecantikan.',
     'about.intro.num': '01. Pengenalan Perusahaan',
-    'about.intro.title': 'Memfasilitasi Manufaktur Bulu Mata untuk Brand Kecantikan',
+    'about.intro.title': 'Produksi Bulu Mata Sendiri untuk Brand Kecantikan',
     'about.intro.p1': 'Seiring perkembangan pasar kecantikan menuju bulu mata individual dan sistem magnetik praktis, brand membutuhkan rantai pasokan fleksibel tanpa terikat kemasan hak milik yang kaku.',
-    'about.intro.p2': 'Sentra Digimarket mengkurasi katalog lengkap referensi bulu mata teruji—siap dievaluasi, disesuaikan, dan diberi merek di bawah label kosmetik klien.',
+    'about.intro.p2': 'Sentra Digimarket memproduksi sendiri katalog bulu matanya, siap dievaluasi, disesuaikan, dan dijual dengan merek klien.',
     'about.bg.num': '02. Latar Belakang & Struktur Perusahaan',
     'about.bg.title': 'Profil Komersial & Cakupan Operasional',
-    'about.bg.p1': 'Berlokasi di Semarang, Indonesia dengan kapabilitas distribusi untuk mitra kecantikan domestik dan regional, Sentra Digimarket berperan sebagai jembatan manufaktur dan pasokan komersial antara lini produksi berkualitas dan pembeli bisnis.',
+    'about.bg.p1': 'Berlokasi di Semarang, Indonesia, Sentra Digimarket memproduksi bulu mata sendiri dan memasok langsung ke brand kecantikan, pedagang grosir, dan distributor.',
     'about.bg.boxTitle': 'Pendaftaran Perusahaan Resmi & Arsip',
-    'about.bg.boxDesc': 'Sentra Digimarket beroperasi dari Semarang, Indonesia, mendukung mitra bisnis dengan komunikasi transparan, lini produk terkurasi, dan pasokan produk kecantikan yang konsisten.',
+    'about.bg.boxDesc': 'Sentra Digimarket beroperasi dari Semarang, Indonesia, mendukung mitra bisnis dengan komunikasi transparan, produksi sendiri, dan pasokan produk kecantikan yang konsisten.',
     'about.focus.num': '03. Fokus Bisnis Utama',
     'about.focus.title': 'Nilai Tambah Kami untuk Klien',
     'about.focus.point1.title': 'Manufaktur OEM & ODM',
@@ -876,7 +896,7 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     'about.values.point3.title': 'Kolaborasi yang Andal',
     'about.values.point3.desc': 'Membangun hubungan pasokan jangka panjang dengan bisnis kecantikan domestik dan internasional.',
     'about.cta.title': 'Mari Bekerja Sama',
-    'about.cta.desc': 'Diskusikan kebutuhan pasar Anda, minta paket sampel produk gratis, atau tanyakan ketersediaan katalog.',
+    'about.cta.desc': 'Diskusikan kebutuhan pasar Anda, pesan sampel produk, atau tanyakan ketersediaan katalog.',
     'about.cta.button': 'Hubungi Kami',
 
     // Contact Page
@@ -935,20 +955,20 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     'form.err.message': 'Harap berikan detail mengenai permintaan Anda (minimal 10 karakter)',
 
     // Form Confirmation
-    'confirm.title': 'Ringkasan Permintaan Dibuat',
-    'confirm.recorded': 'Formulir Permintaan Tercatat',
-    'confirm.thankYou': 'Terima kasih, {name}. Permintaan Anda untuk {company} telah diformat dan dicatat.',
+    'confirm.title': 'Satu Langkah Lagi: Kirim Permintaan Anda',
+    'confirm.recorded': 'Satu Langkah Lagi: Kirim Permintaan Anda',
+    'confirm.thankYou': 'Terima kasih, {name}. Permintaan untuk {company} sudah siap, tetapi belum terkirim.',
     'confirm.refCode': 'Kode Referensi:',
     'confirm.productFocus': 'Fokus Produk:',
     'confirm.inquiryType': 'Tujuan Permintaan:',
     'confirm.estVolume': 'Estimasi Volume:',
     'confirm.contactEmail': 'Email Kontak:',
-    'confirm.noticeTitle': 'Permintaan Berhasil Diproses:',
-    'confirm.noticeDesc': 'Ringkasan permintaan Anda telah siap. Anda dapat menyalin ringkasan, membuka draf email langsung, atau menghubungi kami di WhatsApp.',
+    'confirm.noticeTitle': 'Permintaan Anda belum terkirim',
+    'confirm.noticeDesc': 'Kirim ke tim kami lewat tombol WhatsApp atau email di bawah. Data Anda sudah terisi otomatis.',
     'confirm.copy': 'Salin Ringkasan Permintaan',
     'confirm.copied': 'Tersalin ke Papan Klip',
-    'confirm.openEmail': 'Kirim via Aplikasi Email',
-    'confirm.chatWhatsapp': 'Chat di WhatsApp',
+    'confirm.openEmail': 'Kirim via Email',
+    'confirm.chatWhatsapp': 'Kirim via WhatsApp',
     'confirm.another': 'Tutup atau Ajukan Permintaan Lain',
 
     // Modal
@@ -988,6 +1008,8 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
 
     // Tutorial Pages
     'tutorial.howToUse': 'CARA PEMAKAIAN',
+    'tutorial.cluster.heading': 'Cara Memasang Bulu Mata Cluster',
+    'tutorial.magnetic.heading': 'Cara Memasang Bulu Mata Magnetik',
     'tutorial.cluster.subtitle': 'Bulu Mata Cluster',
     'tutorial.magnetic.subtitle': 'Bulu Mata Magnetik',
     'tutorial.guideTitle': 'PANDUAN LANGKAH DEMI LANGKAH',
@@ -1061,7 +1083,7 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     'serviceDetail.oem.headline': 'Manufaktur Kontrak Bulu Mata Palsu Kustom',
     'serviceDetail.oem.p1': 'Di Sentra Digimarket, solusi manufaktur OEM kami memungkinkan brand kecantikan, pedagang grosir, dan studio kosmetik profesional memproduksi bulu mata palsu yang disesuaikan secara ketat dengan spesifikasi teknis mereka.',
     'serviceDetail.oem.p2': 'Baik Anda memerlukan profil kelengkungan presisi (J, B, C, CC, D, L, M), panjang bulu mata mulai dari 6mm hingga 25mm, atau konstruksi pita khusus seperti pita katun lembut, pita transparan, atau strip mikro-magnetik, tim kami merekayasa setiap detail dengan presisi tinggi.',
-    'serviceDetail.oem.p3': 'Setiap batch produksi melalui inspeksi multi-titik untuk memastikan ketahanan kelengkungan, fleksibilitas pita, dan keselarasan serat. Kami menjunjung tinggi kerahasiaan klien dan melindungi hak kepemilikan komersial Anda.',
+    'serviceDetail.oem.p3': 'Setiap batch produksi melalui inspeksi multi-titik untuk memastikan ketahanan kelengkungan, fleksibilitas pita, dan keselarasan serat. Kami menjunjung tinggi kerahasiaan klien dan memastikan desain serta spesifikasi Anda tetap milik Anda.',
     'serviceDetail.oem.focus1.title': 'Kepatuhan Spesifikasi',
     'serviceDetail.oem.focus1.desc': 'Reproduksi presisi terhadap kelengkungan, distribusi panjang, dan pemetaan kerapatan sesuai arahan klien.',
     'serviceDetail.oem.focus2.title': 'Material Serat Premium',
@@ -1115,12 +1137,12 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     'serviceDetail.moq.headline': 'Fasilitas Batch Gesit & Perencanaan Produksi yang Dapat Ditingkatkan',
     'serviceDetail.moq.p1': 'Kami meyakini bahwa jumlah pesanan minimum tidak boleh menjadi kendala untuk membangun brand kecantikan yang sukses. Sentra Digimarket menawarkan tingkatan produksi fleksibel mulai dari hanya 100 unit untuk mendukung pemilik brand pemula maupun salon.',
     'serviceDetail.moq.p2': 'Sistem produksi kami memungkinkan klien menguji model baru dan membaca respons pasar tanpa beban modal awal yang besar. Seiring berkembangnya bisnis Anda, fasilitas kami siap meningkatkan kapasitas untuk pesanan grosir berulang.',
-    'serviceDetail.moq.p3': 'Dengan lini produksi yang terorganisir, waktu pengerjaan yang transparan, dan dukungan logistik ekspor terkoordinasi dari Jawa Tengah ke berbagai tujuan global, kami memastikan jadwal pasokan Anda selalu terjaga.',
+    'serviceDetail.moq.p3': 'Dengan lini produksi yang terorganisir, waktu produksi standar 2 minggu, dan dukungan logistik ekspor terkoordinasi dari Jawa Tengah ke berbagai tujuan global, kami memastikan jadwal pasokan Anda selalu terjaga.',
     'serviceDetail.moq.focus1.title': 'Batas Awal MOQ Rendah 100 Unit',
     'serviceDetail.moq.focus1.desc': 'Jumlah pesanan minimal yang terjangkau untuk memvalidasi konsep baru dan menjaga arus kas.',
     'serviceDetail.moq.focus2.title': 'Kapasitas yang Dapat Diskalakan',
     'serviceDetail.moq.focus2.desc': 'Transisi mulus dari uji pasar skala kecil menuju produksi grosir ribuan unit berulang.',
-    'serviceDetail.moq.focus3.title': 'Waktu Produksi Transparan',
+    'serviceDetail.moq.focus3.title': 'Waktu Produksi Standar 2 Minggu',
     'serviceDetail.moq.focus3.desc': 'Penjadwalan yang jelas dengan laporan berkala dari persiapan serat hingga tahap pengiriman.',
     'serviceDetail.moq.focus4.title': 'Koordinasi Logistik Global',
     'serviceDetail.moq.focus4.desc': 'Bantuan pengiriman kargo internasional, dokumen kepabeanan, dan pengantaran terjadwal.',

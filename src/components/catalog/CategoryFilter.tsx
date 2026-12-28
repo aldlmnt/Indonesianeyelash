@@ -2,6 +2,7 @@ import React from 'react';
 import { CategoryFilterType } from '../../types';
 import { Search } from 'lucide-react';
 import { useLanguage } from '../../i18n/LanguageContext';
+import { NavLink } from '../common/NavLink';
 
 interface CategoryFilterProps {
   currentCategory: CategoryFilterType;
@@ -42,9 +43,9 @@ export const CategoryFilter: React.FC<CategoryFilterProps> = ({
           {categories.map((cat) => {
             const isActive = currentCategory === cat.id;
             return (
-              <button
+              <NavLink
                 key={cat.id}
-                onClick={() => onSelectCategory(cat.id)}
+                page="products" extra={cat.id} onNavigate={() => onSelectCategory(cat.id)}
                 className={`min-h-[40px] flex items-center gap-2 px-3.5 py-2 text-xs font-medium rounded-md whitespace-nowrap transition-colors cursor-pointer ${
                   isActive
                     ? 'bg-white text-stone-900 shadow-xs font-semibold'
@@ -59,7 +60,7 @@ export const CategoryFilter: React.FC<CategoryFilterProps> = ({
                 >
                   ({cat.count})
                 </span>
-              </button>
+              </NavLink>
             );
           })}
         </div>

@@ -28,7 +28,7 @@ export const GALLERY_IMAGES: GalleryImage[] = [
   {
     id: 'img-02',
     imageUrl: 'https://res.cloudinary.com/apexk0bo/image/upload/v1793263539/WhatsApp_Image_2026-10-29_at_15.44.44.jpg',
-    alt: 'Cluster eyelash extensions volume styling manufactured in Purbalingga Indonesia factory',
+    alt: 'Cluster eyelash extensions volume styling by Sentra Digimarket, Semarang Indonesia',
     aspectRatioClass: 'aspect-[4/5]',
   },
   {
@@ -52,7 +52,7 @@ export const GALLERY_IMAGES: GalleryImage[] = [
   {
     id: 'img-06',
     imageUrl: 'https://res.cloudinary.com/apexk0bo/image/upload/v1793263538/WhatsApp_Image_2026-10-29_at_15.44.44_1.jpg',
-    alt: 'Bespoke salon-grade false eyelashes manufactured in Purbalingga Indonesia for international beauty brands',
+    alt: 'Bespoke salon-grade false eyelashes by Sentra Digimarket, Semarang Indonesia for international beauty brands',
     aspectRatioClass: 'aspect-[4/5]',
   },
 ];

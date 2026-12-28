@@ -12,6 +12,7 @@ interface ProductsPageProps {
   onSelectProduct: (productId: string) => void;
   onOpenInquiry: (productName?: string) => void;
   onNavigateTutorial?: (category: 'cluster' | 'magnetic') => void;
+  onSelectCategory?: (category: CategoryFilterType) => void;
 }
 
 export const ProductsPage: React.FC<ProductsPageProps> = ({
@@ -19,6 +20,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
   onSelectProduct,
   onOpenInquiry,
   onNavigateTutorial,
+  onSelectCategory,
 }) => {
   const { t } = useLanguage();
   const [selectedCategory, setSelectedCategory] = useState<CategoryFilterType>(initialCategory);
@@ -60,8 +62,13 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
     });
   }, [selectedCategory, searchQuery]);
 
+  const handleSelectCategory = (category: CategoryFilterType) => {
+    setSelectedCategory(category);
+    onSelectCategory?.(category);
+  };
+
   const handleResetFilters = () => {
-    setSelectedCategory('all');
+    if (selectedCategory !== 'all') handleSelectCategory('all');
     setSearchQuery('');
   };
 
@@ -76,7 +83,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
 
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <h1 className="font-sans text-3xl sm:text-4xl lg:text-5xl text-stone-900 font-bold tracking-tight">
-            {t('catalog.title')}
+            {selectedCategory === 'all' ? t('catalog.title') : t(`catalog.${selectedCategory}.title`)}
           </h1>
 
           {(selectedCategory === 'cluster' || selectedCategory === 'magnetic') && onNavigateTutorial && (
@@ -91,14 +98,14 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
         </div>
 
         <p className="text-xs sm:text-base text-stone-600 leading-relaxed font-normal">
-          {t('catalog.subtitle')}
+          {selectedCategory === 'all' ? t('catalog.subtitle') : t(`catalog.${selectedCategory}.subtitle`)}
         </p>
       </div>
 
       {/* Filter and Search Bar */}
       <CategoryFilter
         currentCategory={selectedCategory}
-        onSelectCategory={(cat) => setSelectedCategory(cat)}
+        onSelectCategory={handleSelectCategory}
         searchQuery={searchQuery}
         onSearchChange={(q) => setSearchQuery(q)}
         counts={counts}
