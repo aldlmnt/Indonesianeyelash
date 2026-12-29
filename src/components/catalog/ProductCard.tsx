@@ -80,7 +80,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               <span className="text-stone-400">{t('card.style')}:</span> {product.styleProfile}
             </div>
             <div className="line-clamp-1">
-              <span className="text-stone-400">{t('card.band')}:</span> {product.bandType}
+              {product.bandType ? (
+                <><span className="text-stone-400">{t('card.band')}:</span> {product.bandType}</>
+              ) : (
+                <><span className="text-stone-400">{t('detail.density')}:</span> {product.density}</>
+              )}
             </div>
           </div>
         </div>
@@ -95,7 +99,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           </NavLink>
           {onQuickInquire && (
             <button
-              onClick={() => onQuickInquire(rawProduct)}
+              onClick={() => onQuickInquire(product)}
               className="min-h-[36px] px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-medium text-stone-700 hover:text-stone-900 rounded bg-stone-100 hover:bg-stone-200 transition-colors cursor-pointer shrink-0"
             >
               {t('card.inquire')}

@@ -2,6 +2,7 @@ import React, { useState, useMemo, useEffect } from 'react';
 import { PRODUCTS } from '../data/products';
 import { CategoryFilterType, Product } from '../types';
 import { ProductCard } from '../components/catalog/ProductCard';
+import { ClusterTypeTable } from '../components/catalog/ClusterTypeTable';
 import { CategoryFilter } from '../components/catalog/CategoryFilter';
 import { Sparkles, RotateCcw, Play } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -51,12 +52,19 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
       const query = searchQuery.trim().toLowerCase();
       const matchesSearch =
         !query ||
-        product.name.toLowerCase().includes(query) ||
-        product.code.toLowerCase().includes(query) ||
-        product.styleProfile.toLowerCase().includes(query) ||
-        (product.styleProfileId && product.styleProfileId.toLowerCase().includes(query)) ||
-        product.bandType.toLowerCase().includes(query) ||
-        product.categoryLabel.toLowerCase().includes(query);
+        [
+          product.name,
+          product.nameId,
+          product.code,
+          product.styleProfile,
+          product.styleProfileId,
+          product.bandType,
+          product.density,
+          product.densityId,
+          product.shape,
+          product.shapeId,
+          product.categoryLabel,
+        ].some((text) => text?.toLowerCase().includes(query));
 
       return matchesCategory && matchesSearch;
     });
@@ -186,6 +194,8 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
           </button>
         </div>
       )}
+
+      {selectedCategory === 'cluster' && !searchQuery && <ClusterTypeTable onSelectProduct={onSelectProduct} />}
     </div>
   );
 };

@@ -1,5 +1,6 @@
 import { Product } from '../types';
 import { Language } from '../i18n/types';
+import { CLUSTER_TYPE_PRODUCTS } from './clusterTypes';
 
 export const HERO_IMAGE = 'https://res.cloudinary.com/apexk0bo/image/upload/v1793259157/Testimonial_nabi____.png';
 export const MACRO_IMAGE = 'https://res.cloudinary.com/apexk0bo/image/upload/v1793259632/DSCF5629.jpg';
@@ -48,6 +49,9 @@ export const CATEGORY_METADATA = {
 } as const;
 
 export const PRODUCTS: Product[] = [
+  // Cluster types 1 to 11
+  ...CLUSTER_TYPE_PRODUCTS,
+
   // Cluster Lashes (Pre-Cut)
   {
     id: 'cluster-c01',
@@ -323,10 +327,14 @@ export function getLocalizedProduct(product: Product, lang: Language): Product {
   if (lang === 'ID') {
     return {
       ...product,
+      name: product.nameId || product.name,
+      code: product.codeId || product.code,
       categoryLabel: product.categoryLabelId || product.categoryLabel,
       description: product.descriptionId || product.description,
       styleProfile: product.styleProfileId || product.styleProfile,
       bandType: product.bandTypeId || product.bandType,
+      density: product.densityId || product.density,
+      shape: product.shapeId || product.shape,
       format: product.formatId || product.format,
     };
   }
