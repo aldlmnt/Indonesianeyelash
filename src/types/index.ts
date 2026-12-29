@@ -5,7 +5,9 @@ export type CategoryFilterType = 'all' | ProductCategory;
 export interface Product {
   id: string;
   name: string;
+  nameId?: string;
   code: string;
+  codeId?: string;
   category: ProductCategory;
   categoryLabel: string;
   categoryLabelId?: string;
@@ -13,9 +15,13 @@ export interface Product {
   descriptionId?: string;
   styleProfile: string;
   styleProfileId?: string;
-  bandType: string;
+  bandType?: string;
   bandTypeId?: string;
-  format: string;
+  density?: string;
+  densityId?: string;
+  shape?: string;
+  shapeId?: string;
+  format?: string;
   formatId?: string;
   imageUrl: string;
   galleryImages: string[];

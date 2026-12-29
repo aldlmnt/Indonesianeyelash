@@ -32,10 +32,10 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
     setActiveImage(product.imageUrl);
   }, [product]);
 
-  // Related products from the same category
-  const relatedProducts = PRODUCTS.filter(
-    (p) => p.category === product.category && p.id !== product.id
-  ).slice(0, 3);
+  // The next three products in the same category, wrapping around, so every product gets linked
+  const sameCategory = PRODUCTS.filter((p) => p.category === product.category);
+  const position = sameCategory.findIndex((p) => p.id === product.id);
+  const relatedProducts = [...sameCategory.slice(position + 1), ...sameCategory.slice(0, position)].slice(0, 3);
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-12 space-y-12 sm:space-y-16 overflow-x-hidden">
@@ -134,14 +134,30 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                 <span className="text-stone-400 block mb-0.5">{t('detail.styleProfile')}</span>
                 <span className="font-medium text-stone-900">{product.styleProfile}</span>
               </div>
-              <div>
-                <span className="text-stone-400 block mb-0.5">{t('detail.bandConstruction')}</span>
-                <span className="font-medium text-stone-900">{product.bandType}</span>
-              </div>
-              <div className="col-span-1 sm:col-span-2">
-                <span className="text-stone-400 block mb-0.5">{t('detail.format')}</span>
-                <span className="font-medium text-stone-900">{product.format}</span>
-              </div>
+              {product.density && (
+                <div>
+                  <span className="text-stone-400 block mb-0.5">{t('detail.density')}</span>
+                  <span className="font-medium text-stone-900">{product.density}</span>
+                </div>
+              )}
+              {product.shape && (
+                <div>
+                  <span className="text-stone-400 block mb-0.5">{t('detail.shape')}</span>
+                  <span className="font-medium text-stone-900">{product.shape}</span>
+                </div>
+              )}
+              {product.bandType && (
+                <div>
+                  <span className="text-stone-400 block mb-0.5">{t('detail.bandConstruction')}</span>
+                  <span className="font-medium text-stone-900">{product.bandType}</span>
+                </div>
+              )}
+              {product.format && (
+                <div className="col-span-1 sm:col-span-2">
+                  <span className="text-stone-400 block mb-0.5">{t('detail.format')}</span>
+                  <span className="font-medium text-stone-900">{product.format}</span>
+                </div>
+              )}
             </div>
           </div>
 

@@ -69,11 +69,11 @@ const CATEGORY_SEO: Record<string, { en: [title: string, description: string]; i
   cluster: {
     en: [
       'Cluster Lashes Manufacturer: Private Label, MOQ 100',
-      'Private label DIY cluster lashes made in Semarang, Indonesia. Custom packaging, MOQ from 100, 2-week standard production, samples available.',
+      'Private label DIY cluster lashes made in Semarang, Indonesia. Compare 11 catalog types by density and shape. MOQ from 100, 2-week standard production.',
     ],
     id: [
       'Pabrik Bulu Mata Cluster: Maklon Mulai MOQ 100',
-      'Maklon bulu mata cluster DIY dari produksi sendiri di Semarang. Kemasan custom, MOQ mulai 100, produksi standar 2 minggu, sampel tersedia.',
+      'Maklon bulu mata cluster dari produksi sendiri di Semarang. Bandingkan 11 tipe menurut kepadatan dan bentuk. MOQ mulai 100, produksi standar 2 minggu.',
     ],
   },
   magnetic: {
@@ -189,28 +189,31 @@ export function getSEOForRoute(inputPath: string): BilingualSEOData {
     const enUrl = `${BASE_URL}/en/product/${product.id}`;
     const idUrl = `${BASE_URL}/id/product/${product.id}`;
     const canonicalUrl = isId ? idUrl : enUrl;
+    // Cluster types 1 to 11 have photos on this site and a density and shape instead of a band type
+    const image = product.imageUrl.startsWith('/') ? `${BASE_URL}${product.imageUrl}` : product.imageUrl;
+    const detail = local.bandType || (isId ? `kepadatan ${local.density?.toLowerCase()}` : `${local.density?.toLowerCase()} density`);
     const description = isId
-      ? `Grosir ${product.name}, gaya ${local.styleProfile}, ${local.bandType}. Tersedia untuk maklon OEM dan private label, MOQ mulai 100.`
-      : `Wholesale ${product.name}: ${local.styleProfile} style, ${local.bandType}. Available for OEM and private label production, MOQ from 100.`;
+      ? `Grosir ${local.name}, gaya ${local.styleProfile}, ${detail}. Tersedia untuk maklon OEM dan private label, MOQ mulai 100.`
+      : `Wholesale ${local.name}: ${local.styleProfile} style, ${detail}. Available for OEM and private label production, MOQ from 100.`;
 
     return {
       lang,
-      title: isId ? `${product.name}: Grosir & Private Label` : `${product.name}: Wholesale & Private Label`,
+      title: isId ? `${local.name}: Grosir & Private Label` : `${product.name}: Wholesale & Private Label`,
       description,
       canonicalUrl,
       enUrl,
       idUrl,
       xDefaultUrl: enUrl,
-      keywords: `${product.name}, ${local.categoryLabel}, ${local.styleProfile}`,
+      keywords: `${local.name}, ${local.categoryLabel}, ${local.styleProfile}`,
       ogType: 'website',
-      ogImage: product.imageUrl,
+      ogImage: image,
       ogLocale,
       ogLocaleAlternate,
       jsonLd: {
         '@context': 'https://schema.org',
         '@type': 'Product',
-        name: product.name,
-        image: product.imageUrl,
+        name: local.name,
+        image,
         description: local.description,
         sku: product.code,
         mpn: product.code,
