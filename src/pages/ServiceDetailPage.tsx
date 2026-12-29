@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowLeft, Sliders, FlaskConical, CheckCircle2, Palette, ShieldCheck, Layers, Sparkles, Tag, Boxes } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { NavLink } from '../components/common/NavLink';
+import { SERVICE_FAQS } from '../data/serviceFaqs';
 import { optimizedImage } from '../utils/image';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 
@@ -18,7 +19,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
   onNavigate,
   onOpenInquiry,
 }) => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const headerRevealRef = useScrollReveal<HTMLDivElement>();
   const imageRevealRef = useScrollReveal<HTMLDivElement>();
   const explanationRevealRef = useScrollReveal<HTMLDivElement>();
@@ -138,6 +139,18 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
   };
 
   const service = getServiceData();
+  const faqs = SERVICE_FAQS[serviceId][language];
+
+  const relatedLinks: { page: string; extra?: string; label: string }[] = [
+    { page: 'products', extra: 'cluster', label: t('serviceDetail.related.cluster') },
+    { page: 'products', extra: 'magnetic', label: t('serviceDetail.related.magnetic') },
+    { page: 'products', extra: 'regular', label: t('serviceDetail.related.regular') },
+    { page: 'services/oem', label: t('serviceDetail.oem.title') },
+    { page: 'services/odm', label: t('serviceDetail.odm.title') },
+    { page: 'services/private-label', label: t('serviceDetail.privateLabel.title') },
+    { page: 'services/moq-production', label: t('serviceDetail.moq.title') },
+    { page: 'services/quality-development', label: t('quality.title') },
+  ].filter((link) => link.page !== `services/${serviceId}`);
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-14 space-y-12 sm:space-y-16 overflow-x-hidden font-sans">
@@ -183,6 +196,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
             alt={service.imageAlt}
             className="w-full h-full object-cover object-center"
             loading="eager"
+            fetchPriority="high"
             referrerPolicy="no-referrer"
           />
         </div>
@@ -217,7 +231,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
       <section ref={focusRevealRef} className="reveal-linear space-y-6 sm:space-y-8">
         <div>
           <span className="text-xs uppercase tracking-widest text-stone-500 font-semibold block mb-2">
-            Service Capabilities
+            {t('serviceDetail.capabilities')}
           </span>
           <h2 className="font-sans text-2xl sm:text-3xl font-bold text-stone-900 tracking-tight">
             {t('serviceDetail.focusTitle')}
@@ -254,14 +268,50 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
         </div>
       </section>
 
-      {/* Section 5: Contact CTA (Text only, centered, no decorative arrow) */}
+      {/* Section 5: Buyer questions, always visible so the answers can be read and indexed */}
+      <section className="space-y-6 sm:space-y-8">
+        <h2 className="font-sans text-2xl sm:text-3xl font-bold text-stone-900 tracking-tight">
+          {t('faq.title')}
+        </h2>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-10 gap-y-8">
+          {faqs.map((faq) => (
+            <div key={faq.q} className="space-y-2">
+              <h3 className="font-sans text-base sm:text-lg font-bold text-stone-900 tracking-tight">{faq.q}</h3>
+              <p className="text-sm sm:text-base text-stone-600 leading-relaxed">{faq.a}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Section 6: Related products and services */}
+      <nav aria-label={t('serviceDetail.related.title')} className="space-y-4">
+        <h2 className="font-sans text-xl sm:text-2xl font-bold text-stone-900 tracking-tight">
+          {t('serviceDetail.related.title')}
+        </h2>
+        <ul className="flex flex-wrap gap-3">
+          {relatedLinks.map((link) => (
+            <li key={`${link.page}/${link.extra ?? ''}`}>
+              <NavLink
+                page={link.page}
+                extra={link.extra}
+                onNavigate={onNavigate}
+                className="min-h-[44px] inline-flex items-center px-4 py-2 text-sm font-medium text-stone-800 bg-white border border-stone-200 rounded-md hover:bg-stone-50 transition-colors"
+              >
+                {link.label}
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      {/* Section 7: Contact CTA (Text only, centered, no decorative arrow) */}
       <section
         ref={ctaRevealRef}
         className="reveal-linear bg-stone-900 text-white rounded-2xl sm:rounded-3xl p-8 sm:p-12 lg:p-14 shadow-md"
       >
         <div className="max-w-2xl space-y-4">
           <span className="text-xs uppercase tracking-[0.2em] font-semibold text-stone-400 block">
-            Start Your Project
+            {t('serviceDetail.startProject')}
           </span>
           <h2 className="font-sans text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white text-balance">
             {service.ctaTitle}

@@ -192,6 +192,11 @@ export function prerender() {
   fs.writeFileSync(templatePath, rootHtml, 'utf-8');
   console.log('✓ Updated root dist/index.html with canonical to /en/ and initial English render');
 
+  // 3. Plain-text copy of sitemap.xml, as a second format to submit in Search Console
+  const sitemapXml = fs.readFileSync(path.join(distDir, 'sitemap.xml'), 'utf-8');
+  const sitemapUrls = [...sitemapXml.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
+  fs.writeFileSync(path.join(distDir, 'sitemap.txt'), `${sitemapUrls.join('\n')}\n`, 'utf-8');
+
   console.log(`All ${ALL_ROUTES.length} routes successfully prerendered!`);
 }
 

@@ -501,6 +501,12 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     'serviceDetail.breadcrumb.services': 'Services',
     'serviceDetail.backToHome': 'Back to Home',
     'serviceDetail.focusTitle': 'Key Focus Areas',
+    'serviceDetail.capabilities': 'Service Capabilities',
+    'serviceDetail.startProject': 'Start Your Project',
+    'serviceDetail.related.title': 'Related Products and Services',
+    'serviceDetail.related.cluster': 'Cluster Lashes',
+    'serviceDetail.related.magnetic': 'Magnetic Lashes',
+    'serviceDetail.related.regular': 'Strip Lashes',
     'serviceDetail.cta.button': 'DISCUSS YOUR PROJECT',
 
     // OEM
@@ -522,7 +528,7 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     'serviceDetail.oem.cta.text': 'Have specific design blueprints or technical requirements? Contact our manufacturing team to begin production.',
 
     // ODM
-    'serviceDetail.odm.title': 'ODM Solutions',
+    'serviceDetail.odm.title': 'ODM Eyelash Solutions',
     'serviceDetail.odm.subtitle': 'Customized product concepts, designs, and development tailored to your business.',
     'serviceDetail.odm.headline': 'Turnkey Product Concepts & Market-Ready Innovations',
     'serviceDetail.odm.p1': 'Our ODM services are designed for beauty entrepreneurs and established retailers looking for ready-to-launch false eyelash collections. We combine ongoing trend analysis with ergonomic engineering to develop innovative, high-performing silhouettes.',
@@ -540,7 +546,7 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     'serviceDetail.odm.cta.text': 'Discover trendsetting lash designs ready for your brand logo and custom retail packaging.',
 
     // Private Label
-    'serviceDetail.privateLabel.title': 'Private Label',
+    'serviceDetail.privateLabel.title': 'Private Label Eyelashes',
     'serviceDetail.privateLabel.subtitle': 'Build your own beauty brand with customized branding and packaging.',
     'serviceDetail.privateLabel.headline': 'Complete Private Label Brand Packaging & Presentation',
     'serviceDetail.privateLabel.p1': 'Sentra Digimarket provides end-to-end private label solutions, transforming premium false eyelashes into distinctive, retail-ready branded assets. We manage structural box design, premium printing finishes, and regulatory labeling.',
@@ -1075,10 +1081,16 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     'serviceDetail.breadcrumb.services': 'Layanan',
     'serviceDetail.backToHome': 'Kembali ke Beranda',
     'serviceDetail.focusTitle': 'Area Fokus Utama',
+    'serviceDetail.capabilities': 'Kemampuan Layanan',
+    'serviceDetail.startProject': 'Mulai Proyek Anda',
+    'serviceDetail.related.title': 'Produk dan Layanan Terkait',
+    'serviceDetail.related.cluster': 'Bulu Mata Cluster',
+    'serviceDetail.related.magnetic': 'Bulu Mata Magnetik',
+    'serviceDetail.related.regular': 'Bulu Mata Strip',
     'serviceDetail.cta.button': 'DISKUSIKAN PROYEK ANDA',
 
     // OEM (ID)
-    'serviceDetail.oem.title': 'Manufaktur OEM',
+    'serviceDetail.oem.title': 'Maklon OEM Bulu Mata',
     'serviceDetail.oem.subtitle': 'Produksi berdasarkan spesifikasi produk, kebutuhan, dan standar brand Anda.',
     'serviceDetail.oem.headline': 'Manufaktur Kontrak Bulu Mata Palsu Kustom',
     'serviceDetail.oem.p1': 'Di Sentra Digimarket, solusi manufaktur OEM kami memungkinkan brand kecantikan, pedagang grosir, dan studio kosmetik profesional memproduksi bulu mata palsu yang disesuaikan secara ketat dengan spesifikasi teknis mereka.',
@@ -1096,7 +1108,7 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     'serviceDetail.oem.cta.text': 'Memiliki cetak biru desain atau persyaratan teknis khusus? Hubungi tim manufaktur kami untuk memulai.',
 
     // ODM (ID)
-    'serviceDetail.odm.title': 'Solusi ODM',
+    'serviceDetail.odm.title': 'Solusi ODM Bulu Mata',
     'serviceDetail.odm.subtitle': 'Konsep produk kustom, desain, dan pengembangan yang disesuaikan untuk bisnis Anda.',
     'serviceDetail.odm.headline': 'Konsep Produk Siap Pasarkan & Inovasi Terdepan',
     'serviceDetail.odm.p1': 'Layanan ODM kami dirancang untuk pengusaha kecantikan dan peritel yang mencari koleksi bulu mata palsu siap luncur. Kami menggabungkan riset tren global terkini dengan rekayasa ergonomis untuk mengembangkan model bulu mata yang diminati pasar.',
@@ -1114,7 +1126,7 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     'serviceDetail.odm.cta.text': 'Temukan siluet bulu mata terpopuler yang siap disematkan logo dan kemasan kustom brand Anda.',
 
     // Private Label (ID)
-    'serviceDetail.privateLabel.title': 'Private Label',
+    'serviceDetail.privateLabel.title': 'Private Label Bulu Mata',
     'serviceDetail.privateLabel.subtitle': 'Bangun brand kecantikan Anda sendiri dengan branding dan kemasan kustom.',
     'serviceDetail.privateLabel.headline': 'Kemasan Brand & Penyajian Produk Siap Jual Lengkap',
     'serviceDetail.privateLabel.p1': 'Sentra Digimarket menyediakan solusi private label menyeluruh, mengubah bulu mata palsu premium menjadi aset brand yang siap dipajang di rak ritel. Kami menangani desain struktur kotak, teknik cetak mewah, hingga pelabelan regulasi.',
@@ -1132,7 +1144,7 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     'serviceDetail.privateLabel.cta.text': 'Tingkatkan nilai produk Anda dengan kemasan private label berkualitas tinggi dan branding kustom.',
 
     // Flexible MOQ & Production (ID)
-    'serviceDetail.moq.title': 'MOQ & Produksi Fleksibel',
+    'serviceDetail.moq.title': 'Produksi Bulu Mata MOQ Rendah',
     'serviceDetail.moq.subtitle': 'Kuantitas pesanan fleksibel dan perencanaan produksi untuk mendukung kebutuhan bisnis Anda.',
     'serviceDetail.moq.headline': 'Fasilitas Batch Gesit & Perencanaan Produksi yang Dapat Ditingkatkan',
     'serviceDetail.moq.p1': 'Kami meyakini bahwa jumlah pesanan minimum tidak boleh menjadi kendala untuk membangun brand kecantikan yang sukses. Sentra Digimarket menawarkan tingkatan produksi fleksibel mulai dari hanya 100 unit untuk mendukung pemilik brand pemula maupun salon.',
