@@ -735,12 +735,12 @@ export function getSEOForRoute(inputPath: string): BilingualSEOData {
   const canonicalUrl = isId ? idUrl : enUrl;
 
   const title = isId
-    ? 'Pabrik Bulu Mata Palsu Indonesia: Maklon & OEM'
-    : 'Eyelash Manufacturer Indonesia: OEM & Private Label';
+    ? 'Pabrik & Maklon Bulu Mata Palsu | Indonesian Eyelash'
+    : 'Eyelash Manufacturer Indonesia | Indonesian Eyelash';
 
   const description = isId
-    ? 'Produsen dan pabrik bulu mata palsu terkemuka di Indonesia. Layanan maklon, OEM, ODM, private label, MOQ fleksibel, dan kualitas ekspor untuk brand kecantikan.'
-    : 'Indonesian eyelash manufacturer for OEM, ODM and private label brands. Cluster, magnetic and strip lashes, MOQ from 100, samples available. Request a quote.';
+    ? 'Indonesian Eyelash, pabrik dan supplier bulu mata palsu di Semarang. Jasa maklon bulu mata, OEM, dan private label, MOQ mulai 100, sampel tersedia.'
+    : 'Indonesian Eyelash makes cluster, magnetic and strip lashes in Semarang for OEM, ODM and private label brands. MOQ from 100, samples available.';
 
   const keywords = isId
     ? 'pabrik bulu mata indonesia, maklon bulu mata, oem bulu mata, odm bulu mata, private label bulu mata palsu, supplier bulu mata'
@@ -766,7 +766,7 @@ export function getSEOForRoute(inputPath: string): BilingualSEOData {
           '@type': 'Organization',
           '@id': `${BASE_URL}/#organization`,
           name: 'SENTRA DIGIMARKET',
-          alternateName: ['Sentra Digimarket', 'Indonesian Eyelash Manufacturer', 'CV Sentra Digimarket'],
+          alternateName: ['Indonesian Eyelash', 'Sentra Digimarket', 'Indonesian Eyelash Manufacturer', 'CV Sentra Digimarket'],
           url: BASE_URL,
           logo: {
             '@type': 'ImageObject',
@@ -794,7 +794,8 @@ export function getSEOForRoute(inputPath: string): BilingualSEOData {
         {
           '@type': 'WebSite',
           '@id': `${BASE_URL}/#website`,
-          name: 'SENTRA DIGIMARKET',
+          name: 'Indonesian Eyelash',
+          alternateName: ['IndonesianEyelash', 'Sentra Digimarket'],
           url: BASE_URL,
           description,
           publisher: {

@@ -18,7 +18,7 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     // Hero Section (Section A)
     'hero.kicker': 'SENTRA DIGIMARKET',
     'hero.title': 'Eyelash Manufacturer in Indonesia for OEM & Private Label Brands',
-    'hero.subtitle': 'From product development to private label solutions, we help beauty brands create and source quality eyelash products for their markets.',
+    'hero.subtitle': 'Indonesian Eyelash by Sentra Digimarket makes cluster, magnetic and strip lashes in Semarang, and helps beauty brands build their own private label products.',
     'hero.cta.explore': 'EXPLORE OUR PRODUCTS',
     'hero.cta.contact': 'CONTACT US',
     'hero.trust.lines': '4 Core Product Categories',
@@ -417,7 +417,7 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     'form.keepEditing': 'Keep Editing',
 
     // Footer
-    'footer.desc': 'Your strategic partner in eyelash manufacturing, OEM, ODM, and Private Label solutions.',
+    'footer.desc': 'Indonesian Eyelash by Sentra Digimarket. Your strategic partner in eyelash manufacturing, OEM, ODM, and Private Label solutions.',
     'footer.tradeFocus': 'Core Lines: Full Strip Lashes, DIY Cluster Lashes, Magnetic Lashes & Magnetic Eyeliner.',
     'footer.rights': 'All rights reserved.',
     'footer.collections': 'Product Collections',
@@ -603,8 +603,8 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
 
     // Hero Section (Section A)
     'hero.kicker': 'SENTRA DIGIMARKET',
-    'hero.title': 'Pabrik Bulu Mata Palsu untuk Maklon dan Private Label',
-    'hero.subtitle': 'Dari pengembangan produk hingga solusi private label, kami membantu brand kecantikan menciptakan dan memasok produk bulu mata berkualitas untuk pasar mereka.',
+    'hero.title': 'Pabrik dan Jasa Maklon Bulu Mata Palsu di Indonesia',
+    'hero.subtitle': 'Indonesian Eyelash dari Sentra Digimarket adalah pabrik dan supplier bulu mata palsu di Semarang. Kami menerima maklon bulu mata cluster, magnetik, dan strip untuk brand Anda sendiri.',
     'hero.cta.explore': 'JELAJAHI PRODUK KAMI',
     'hero.cta.contact': 'HUBUNGI KAMI',
     'hero.trust.lines': '4 Kategori Produk Utama',
@@ -1003,7 +1003,7 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     'form.keepEditing': 'Lanjutkan Mengisi',
 
     // Footer
-    'footer.desc': 'Mitra strategis Anda dalam manufaktur bulu mata, solusi OEM, ODM, dan Private Label.',
+    'footer.desc': 'Indonesian Eyelash dari Sentra Digimarket. Mitra strategis Anda dalam manufaktur bulu mata, solusi OEM, ODM, dan Private Label.',
     'footer.tradeFocus': 'Lini Utama: Bulu Mata Strip Penuh, Klaster DIY, Bulu Mata Magnetik & Eyeliner Magnetik.',
     'footer.rights': 'Hak cipta dilindungi undang-undang.',
     'footer.collections': 'Koleksi Produk',
