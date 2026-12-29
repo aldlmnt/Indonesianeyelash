@@ -98,6 +98,55 @@ const CATEGORY_SEO: Record<string, { en: [title: string, description: string]; i
   },
 };
 
+type RouteLang = 'en' | 'id';
+const BREADCRUMB_LABELS: Record<string, Record<RouteLang, string>> = {
+  '/products': { en: 'Products', id: 'Produk' },
+  '/products/cluster': { en: 'Cluster Lashes', id: 'Bulu Mata Cluster' },
+  '/products/magnetic': { en: 'Magnetic Lashes', id: 'Bulu Mata Magnetik' },
+  '/products/regular': { en: 'Strip Lashes', id: 'Bulu Mata Strip' },
+  '/services/oem': { en: 'OEM Eyelash Manufacturing', id: 'Maklon OEM Bulu Mata' },
+  '/services/odm': { en: 'ODM Eyelash Solutions', id: 'Solusi ODM Bulu Mata' },
+  '/services/private-label': { en: 'Private Label Eyelashes', id: 'Private Label Bulu Mata' },
+  '/services/moq-production': { en: 'Low MOQ Production', id: 'Produksi MOQ Rendah' },
+  '/services/quality-development': { en: 'Quality & Development', id: 'Kualitas & Pengembangan' },
+  '/tutorials/cluster-lashes': { en: 'How to Apply Cluster Lashes', id: 'Cara Memasang Bulu Mata Cluster' },
+  '/tutorials/magnetic-lashes': { en: 'How to Apply Magnetic Lashes', id: 'Cara Memakai Bulu Mata Magnet' },
+  '/about': { en: 'About', id: 'Tentang Kami' },
+  '/contact': { en: 'Contact', id: 'Kontak' },
+  '/results': { en: 'Results', id: 'Hasil' },
+};
+
+/** Breadcrumb structured data for a page, or null for the homepage and unknown routes. */
+export function getBreadcrumbSchema(inputPath: string): Record<string, unknown> | null {
+  const { lang, routeKey } = normalizeRoute(inputPath);
+  const trail: { name: string; key: string }[] = [];
+
+  const product = routeKey.startsWith('/product/')
+    ? PRODUCTS.find((p) => p.id === routeKey.split('/')[2])
+    : undefined;
+  if (product) {
+    const categoryKey = `/products/${product.category}`;
+    trail.push({ name: BREADCRUMB_LABELS['/products'][lang], key: '/products' });
+    if (BREADCRUMB_LABELS[categoryKey]) trail.push({ name: BREADCRUMB_LABELS[categoryKey][lang], key: categoryKey });
+    trail.push({ name: product.name, key: routeKey });
+  } else if (BREADCRUMB_LABELS[routeKey]) {
+    if (routeKey.startsWith('/products/')) trail.push({ name: BREADCRUMB_LABELS['/products'][lang], key: '/products' });
+    trail.push({ name: BREADCRUMB_LABELS[routeKey][lang], key: routeKey });
+  }
+  if (trail.length === 0) return null;
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [{ name: lang === 'id' ? 'Beranda' : 'Home', key: '/' }, ...trail].map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      item: `${BASE_URL}/${lang}${item.key}`,
+    })),
+  };
+}
+
 export function normalizeRoute(path: string): { lang: 'en' | 'id'; routeKey: string } {
   let clean = path.replace(/[?#].*$/, '').toLowerCase();
   clean = clean.replace(/\/index\.html$/, '');
@@ -185,7 +234,7 @@ export function getSEOForRoute(inputPath: string): BilingualSEOData {
     const canonicalUrl = isId ? idUrl : enUrl;
 
     const title = categorySeo ? categorySeo[lang][0] : isId
-      ? 'Katalog Grosir Bulu Mata Palsu | Cluster, Magnet & Strip | SENTRA DIGIMARKET'
+      ? 'Grosir Bulu Mata Palsu: Cluster, Magnet, Strip'
       : 'Wholesale Eyelash Catalog: Cluster, Magnetic, Strip';
 
     const description = categorySeo ? categorySeo[lang][1] : isId
@@ -232,7 +281,7 @@ export function getSEOForRoute(inputPath: string): BilingualSEOData {
     const canonicalUrl = isId ? idUrl : enUrl;
 
     const title = isId
-      ? 'Pabrik OEM Bulu Mata Palsu Indonesia | Maklon Kustom | SENTRA DIGIMARKET'
+      ? 'Pabrik OEM Bulu Mata Indonesia: Maklon Kustom'
       : 'OEM Eyelash Manufacturer in Indonesia';
 
     const description = isId
@@ -281,7 +330,7 @@ export function getSEOForRoute(inputPath: string): BilingualSEOData {
     const canonicalUrl = isId ? idUrl : enUrl;
 
     const title = isId
-      ? 'Layanan ODM Bulu Mata Palsu & Desain Produk | SENTRA DIGIMARKET'
+      ? 'Jasa ODM Bulu Mata: Model Siap Pakai Brand Anda'
       : 'ODM Eyelash Solutions & Product Design | SENTRA DIGIMARKET';
 
     const description = isId
@@ -330,7 +379,7 @@ export function getSEOForRoute(inputPath: string): BilingualSEOData {
     const canonicalUrl = isId ? idUrl : enUrl;
 
     const title = isId
-      ? 'Pabrik Maklon & Private Label Bulu Mata Palsu | SENTRA DIGIMARKET'
+      ? 'Private Label Bulu Mata: Logo & Kemasan Sendiri'
       : 'Private Label Eyelashes: Custom Logo & Packaging';
 
     const description = isId
@@ -379,7 +428,7 @@ export function getSEOForRoute(inputPath: string): BilingualSEOData {
     const canonicalUrl = isId ? idUrl : enUrl;
 
     const title = isId
-      ? 'Produksi Bulu Mata MOQ Fleksibel Mulai 100 Pcs | SENTRA DIGIMARKET'
+      ? 'Pabrik Bulu Mata MOQ Rendah Mulai 100 Unit'
       : 'Low MOQ Eyelash Manufacturer: Start From 100';
 
     const description = isId
@@ -428,8 +477,8 @@ export function getSEOForRoute(inputPath: string): BilingualSEOData {
     const canonicalUrl = isId ? idUrl : enUrl;
 
     const title = isId
-      ? 'Kontrol Kualitas & Pengembangan Produk Bulu Mata | SENTRA DIGIMARKET'
-      : 'Quality & Product Development | Eyelash Factory Indonesia | SENTRA DIGIMARKET';
+      ? 'Kontrol Kualitas & Pengembangan Bulu Mata'
+      : 'Eyelash Quality Control & Product Development';
 
     const description = isId
       ? 'Kontrol kualitas bulu mata bertingkat dan riset pengembangan produk. Keahlian pengrajin berpengalaman, uji ketahanan lengkung, dan standar ekspor internasional.'
@@ -477,7 +526,7 @@ export function getSEOForRoute(inputPath: string): BilingualSEOData {
     const canonicalUrl = isId ? idUrl : enUrl;
 
     const title = isId
-      ? 'Panduan Pemasangan & Maklon Bulu Mata Cluster | SENTRA DIGIMARKET'
+      ? 'Cara Memasang Bulu Mata Cluster: Panduan Lengkap'
       : 'How to Apply DIY Cluster Lashes: Step by Step';
 
     const description = isId
@@ -519,7 +568,7 @@ export function getSEOForRoute(inputPath: string): BilingualSEOData {
     const canonicalUrl = isId ? idUrl : enUrl;
 
     const title = isId
-      ? 'Panduan Bulu Mata Magnet & Eyeliner Magnet | SENTRA DIGIMARKET'
+      ? 'Cara Memakai Bulu Mata Magnet dan Eyeliner'
       : 'How to Apply Magnetic Lashes and Eyeliner';
 
     const description = isId
@@ -561,8 +610,8 @@ export function getSEOForRoute(inputPath: string): BilingualSEOData {
     const canonicalUrl = isId ? idUrl : enUrl;
 
     const title = isId
-      ? 'Tentang Kami | Produsen Bulu Mata Semarang Indonesia | SENTRA DIGIMARKET'
-      : 'About Us | Eyelash Manufacturer in Semarang, Indonesia | SENTRA DIGIMARKET';
+      ? 'Tentang Sentra Digimarket, Pabrik Bulu Mata Semarang'
+      : 'About Sentra Digimarket: Eyelash Factory in Semarang';
 
     const description = isId
       ? 'Profil Sentra Digimarket, pabrik dan mitra manufaktur bulu mata palsu terpercaya di Semarang, Jawa Tengah. Kerajinan tangan presisi dan standar etis.'
@@ -603,8 +652,8 @@ export function getSEOForRoute(inputPath: string): BilingualSEOData {
     const canonicalUrl = isId ? idUrl : enUrl;
 
     const title = isId
-      ? 'Hubungi Pabrik Bulu Mata | Permintaan Sampel & Penawaran | SENTRA DIGIMARKET'
-      : 'Contact Eyelash Manufacturer | Request Samples & Quotes | SENTRA DIGIMARKET';
+      ? 'Hubungi Pabrik Bulu Mata: Sampel & Penawaran'
+      : 'Contact Our Eyelash Factory: Samples & Quotes';
 
     const description = isId
       ? 'Hubungi Sentra Digimarket untuk konsultasi maklon bulu mata, penawaran harga OEM/ODM, sampel produk, dan layanan private label. Respon cepat dari tim pabrik.'
@@ -645,7 +694,7 @@ export function getSEOForRoute(inputPath: string): BilingualSEOData {
     const canonicalUrl = isId ? idUrl : enUrl;
 
     const title = isId
-      ? 'Galeri Hasil Produksi & Portofolio Bulu Mata | SENTRA DIGIMARKET'
+      ? 'Galeri Hasil Produksi Bulu Mata Sentra Digimarket'
       : 'Eyelash Gallery & Production Results | SENTRA DIGIMARKET';
 
     const description = isId
@@ -857,6 +906,15 @@ export function injectSEOIntoHtml(html: string, path: string): string {
     output = output.replace(/<script\s+type="application\/ld\+json"\s+id="dynamic-page-schema">[\s\S]*?<\/script>/i, jsonLdTag);
   } else {
     output = output.replace('</head>', `    ${jsonLdTag}\n  </head>`);
+  }
+
+  // 10. Breadcrumb structured data
+  const breadcrumb = getBreadcrumbSchema(path);
+  if (breadcrumb) {
+    output = output.replace(
+      '</head>',
+      `    <script type="application/ld+json" id="breadcrumb-schema">${JSON.stringify(breadcrumb)}</script>\n  </head>`
+    );
   }
 
   return output;

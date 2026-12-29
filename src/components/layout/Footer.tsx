@@ -10,7 +10,7 @@ interface FooterProps {
 }
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenInquiry }) => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   return (
     <footer className="bg-stone-900 text-stone-300 pt-16 pb-12 border-t border-stone-800">
@@ -127,7 +127,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenInquiry }) => 
                 </NavLink>
               </li>
               <li>
-                <a href="/en/blog" className="hover:text-white transition-colors">
+                <a href={language === 'ID' ? '/id/blog' : '/en/blog'} className="hover:text-white transition-colors">
                   {t('nav.blog')}
                 </a>
               </li>
