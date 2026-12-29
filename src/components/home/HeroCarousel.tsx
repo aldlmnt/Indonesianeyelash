@@ -146,9 +146,12 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
                   >
                     <img
                       src={optimizedImage(slide.imageSrc, 1000)}
+                      srcSet={`${optimizedImage(slide.imageSrc, 500)} 500w, ${optimizedImage(slide.imageSrc, 1000)} 1000w`}
+                      sizes="(min-width: 1024px) 50vw, 100vw"
                       alt={slide.altText}
                       className="w-full h-full object-cover object-center"
                       loading={index === 0 ? 'eager' : 'lazy'}
+                      fetchPriority={index === 0 ? 'high' : 'auto'}
                     />
                   </div>
                 );

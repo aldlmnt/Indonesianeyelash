@@ -397,7 +397,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                           src={optimizedImage(card.image, 1000)}
                           alt={card.imageAlt}
                           className="w-full h-full object-cover object-center"
-                          loading="eager"
+                          loading="lazy"
                           decoding="async"
                           referrerPolicy="no-referrer"
                         />
