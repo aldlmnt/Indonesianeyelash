@@ -582,7 +582,7 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     'nav.products': 'Produk',
     'nav.results': 'Hasil',
     'nav.contact': 'Hubungi Kami',
-    'nav.blog': 'Blog (English)',
+    'nav.blog': 'Blog',
     'nav.inquire': 'Hubungi Kami',
     'nav.subheading': 'Katalog Produk Bulu Mata',
     'nav.close': 'Tutup menu navigasi',
